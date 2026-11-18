@@ -315,6 +315,7 @@ nav = [
           { "EC2 Instance Families, Purchasing Options & Placement Groups" = "cloud-devops/ec2-instance-types-and-purchasing-options.md" },
           { "Auto Scaling Groups & Scaling Policies" = "cloud-devops/auto-scaling-groups.md" },
       ] },
+      { "AWS WorkSpaces" = "cloud-devops/aws-workspaces-desktop-as-a-service.md" },
       { "Load Balancing & DNS" = "cloud-devops/load-balancing-and-dns.md" },
       { "Databases" = [
           { "RDS Operations" = "cloud-devops/databases-rds-operations.md" },

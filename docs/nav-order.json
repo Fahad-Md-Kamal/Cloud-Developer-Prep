@@ -808,6 +808,10 @@
     "url": "cloud-devops/auto-scaling-groups/"
   },
   {
+    "title": "AWS WorkSpaces",
+    "url": "cloud-devops/aws-workspaces-desktop-as-a-service/"
+  },
+  {
     "title": "Load Balancing & DNS",
     "url": "cloud-devops/load-balancing-and-dns/"
   },

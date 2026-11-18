@@ -577,6 +577,7 @@ mistakes and fixes kept in as teaching material.
     - [EC2, AMIs & Launch Templates](cloud-devops/compute-and-scaling.md)
     - [EC2 Instance Families, Purchasing Options & Placement Groups](cloud-devops/ec2-instance-types-and-purchasing-options.md)
     - [Auto Scaling Groups & Scaling Policies](cloud-devops/auto-scaling-groups.md)
+- [AWS WorkSpaces](cloud-devops/aws-workspaces-desktop-as-a-service.md) — Desktop-as-a-Service: bundles, running mode, directories
 - [Load Balancing & DNS](cloud-devops/load-balancing-and-dns.md) — includes ALB, NLB & Gateway Load Balancer
 - **Databases**
     - [RDS Operations](cloud-devops/databases-rds-operations.md)
