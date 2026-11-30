@@ -13,6 +13,10 @@ command below was run against a real account, not copied from docs.
 
 ## S3 Deep Dive
 
+For what S3 is, why it exists, and how it compares with EBS and EFS, see
+[Block, File & Object Storage](storage-block-file-object-ebs-efs-s3.md#4-what-is-s3-why-does-it-exist-and-what-are-its-trade-offs).
+This section covers the hands-on parts.
+
 ### Storage Classes
 
 | Class | Availability | Min. storage duration | Retrieval | Use for |

@@ -4,8 +4,11 @@ title: "Storage Options: EBS, EFS, FSx & Data Transfer"
 
 # Storage Options: EBS, EFS, FSx & Data Transfer
 
-[S3 Deep Dive](storage-and-observability.md#s3-deep-dive) covers object
-storage. This page covers the storage an EC2 instance actually attaches
+New to block, file and object storage? Start with
+[Block, File & Object Storage: Why EBS, EFS and S3 Exist](storage-block-file-object-ebs-efs-s3.md)
+(what each is, why it exists, pros and cons). The
+[S3 Deep Dive](storage-and-observability.md#s3-deep-dive) covers S3's
+storage classes and CLI. This page covers the storage an EC2 instance actually attaches
 to — block, file, and specialized — plus the services that move large
 amounts of data into or out of AWS.
 

@@ -516,6 +516,10 @@
     "url": "distributed-systems/api-gateway-architecture/"
   },
   {
+    "title": "Request Lifecycle & Patterns",
+    "url": "distributed-systems/api-gateway-request-lifecycle-and-patterns/"
+  },
+  {
     "title": "Rate Limiting Strategies",
     "url": "distributed-systems/rate-limiting-strategies/"
   },
@@ -530,6 +534,10 @@
   {
     "title": "Kong API Gateway",
     "url": "distributed-systems/kong-api-gateway/"
+  },
+  {
+    "title": "AWS API Gateway vs Kong",
+    "url": "distributed-systems/aws-api-gateway-vs-kong/"
   },
   {
     "title": "Structured Logging",
@@ -826,6 +834,10 @@
   {
     "title": "DynamoDB & ElastiCache",
     "url": "cloud-devops/dynamodb-and-elasticache/"
+  },
+  {
+    "title": "EBS, EFS & S3 Fundamentals",
+    "url": "cloud-devops/storage-block-file-object-ebs-efs-s3/"
   },
   {
     "title": "S3, Secrets & Observability",
@@ -1142,6 +1154,30 @@
   {
     "title": "Design",
     "url": "dsa/2-13-design/"
+  },
+  {
+    "title": "Easy",
+    "url": "coding-practice/arrays-hashing/easy/"
+  },
+  {
+    "title": "Medium",
+    "url": "coding-practice/arrays-hashing/medium/"
+  },
+  {
+    "title": "Hard",
+    "url": "coding-practice/arrays-hashing/hard/"
+  },
+  {
+    "title": "Easy",
+    "url": "coding-practice/two-pointers/easy/"
+  },
+  {
+    "title": "Medium",
+    "url": "coding-practice/two-pointers/medium/"
+  },
+  {
+    "title": "Hard",
+    "url": "coding-practice/two-pointers/hard/"
   },
   {
     "title": "Behavioral Interview Prep",

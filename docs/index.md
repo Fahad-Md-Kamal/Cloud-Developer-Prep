@@ -381,10 +381,12 @@ many communicating services rather than any single one.
     - [Data & Capacity Scaling](distributed-systems/data-and-capacity-scaling.md)
 - **API Gateway & Resilience**
     - [API Gateway Architecture](distributed-systems/api-gateway-architecture.md)
+    - [Request Lifecycle & Patterns](distributed-systems/api-gateway-request-lifecycle-and-patterns.md) — 7-stage pipeline, 5 deployment patterns, anti-patterns
     - [Rate Limiting Strategies](distributed-systems/rate-limiting-strategies.md)
     - [Circuit Breakers, Retries & Bulkheads](distributed-systems/circuit-breakers-retries-and-bulkheads.md)
     - [API Management & Versioning](distributed-systems/api-management-and-versioning.md)
     - [Kong API Gateway](distributed-systems/kong-api-gateway.md) — the concrete product behind "API Gateway (Kong)" in a JD
+    - [AWS API Gateway vs Kong](distributed-systems/aws-api-gateway-vs-kong.md) — API types, Kong deployment modes, how to choose
 - **Observability**
     - [Structured Logging](distributed-systems/structured-logging.md)
     - [Metrics & Prometheus](distributed-systems/metrics-and-prometheus.md)
@@ -584,6 +586,7 @@ mistakes and fixes kept in as teaching material.
     - [Aurora & RDS Proxy](cloud-devops/aurora-and-rds-proxy.md)
     - [DynamoDB & ElastiCache](cloud-devops/dynamodb-and-elasticache.md)
 - **Storage**
+    - [EBS, EFS & S3 Fundamentals](cloud-devops/storage-block-file-object-ebs-efs-s3.md) — why each exists, pros and cons, how to choose
     - [S3, Secrets & Observability](cloud-devops/storage-and-observability.md) — includes CloudWatch vs. Prometheus/Grafana/Nagios
     - [EBS, EFS, FSx & Data Transfer](cloud-devops/storage-options-ebs-efs-fsx.md)
 - [Cost Management: Cost Explorer, CUR & Data Transfer](cloud-devops/cost-management-tools.md)
@@ -753,6 +756,22 @@ usually practiced alongside everything else, not saved for last.
 - [Graphs](dsa/2-11-graphs.md)
 - [Dynamic Programming](dsa/2-12-dynamic-programming.md)
 - [Design](dsa/2-13-design.md)
+
+### Coding Practice
+
+Drill problems by topic and difficulty — a condensed statement,
+approach, solution, and complexity per entry, cross-linked back to the
+deeper pattern walkthroughs in [Algorithms](#algorithms) where one
+already exists.
+
+- **Arrays & Hashing**
+    - [Easy](coding-practice/arrays-hashing/easy.md)
+    - [Medium](coding-practice/arrays-hashing/medium.md)
+    - [Hard](coding-practice/arrays-hashing/hard.md)
+- **Two Pointers**
+    - [Easy](coding-practice/two-pointers/easy.md)
+    - [Medium](coding-practice/two-pointers/medium.md)
+    - [Hard](coding-practice/two-pointers/hard.md)
 
 ### Interview Prep
 

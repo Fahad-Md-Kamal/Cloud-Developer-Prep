@@ -79,16 +79,16 @@ The power of these lists isn't the specific problems themselves, but the pattern
 Here's the complete list of all 75 essential problems from the original Blind 75, organized by category with direct links to LeetCode — use this list as the full checklist to work through, grouped the way the original list groups them (by data structure/topic).
 
 ### Array
-- [Two Sum](https://leetcode.com/problems/two-sum/)
+- [Two Sum](https://leetcode.com/problems/two-sum/) — [practice](../coding-practice/arrays-hashing/easy.md#1-two-sum)
 - [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
-- [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
-- [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/)
+- [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) — [practice](../coding-practice/arrays-hashing/easy.md#2-contains-duplicate)
+- [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) — [practice](../coding-practice/arrays-hashing/medium.md#3-product-of-array-except-self)
 - [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/)
 - [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/)
 - [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/)
 - [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/)
-- [3Sum](https://leetcode.com/problems/3sum/)
-- [Container With Most Water](https://leetcode.com/problems/container-with-most-water/)
+- [3Sum](https://leetcode.com/problems/3sum/) — [practice](../coding-practice/two-pointers/medium.md#2-3sum)
+- [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) — [practice](../coding-practice/two-pointers/medium.md#4-container-with-most-water)
 
 ### Binary
 - [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/)
@@ -115,7 +115,7 @@ Here's the complete list of all 75 essential problems from the original Blind 75
 - [Course Schedule](https://leetcode.com/problems/course-schedule/)
 - [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/)
 - [Number of Islands](https://leetcode.com/problems/number-of-islands/)
-- [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/)
+- [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) — [practice](../coding-practice/arrays-hashing/medium.md#4-longest-consecutive-sequence)
 - [Alien Dictionary](https://leetcode.com/problems/alien-dictionary/) *(LeetCode Premium)*
 - [Graph Valid Tree](https://leetcode.com/problems/graph-valid-tree/) *(LeetCode Premium)*
 - [Number of Connected Components in an Undirected Graph](https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/) *(LeetCode Premium)*
@@ -145,13 +145,13 @@ Here's the complete list of all 75 essential problems from the original Blind 75
 - [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
 - [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/)
 - [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
-- [Valid Anagram](https://leetcode.com/problems/valid-anagram/)
-- [Group Anagrams](https://leetcode.com/problems/group-anagrams/)
+- [Valid Anagram](https://leetcode.com/problems/valid-anagram/) — [practice](../coding-practice/arrays-hashing/easy.md#4-valid-anagram)
+- [Group Anagrams](https://leetcode.com/problems/group-anagrams/) — [practice](../coding-practice/arrays-hashing/medium.md#1-group-anagrams)
 - [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/)
-- [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
+- [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) — [practice](../coding-practice/two-pointers/easy.md#1-valid-palindrome)
 - [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/)
 - [Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/)
-- [Encode and Decode Strings](https://leetcode.com/problems/encode-and-decode-strings/) *(LeetCode Premium)*
+- [Encode and Decode Strings](https://leetcode.com/problems/encode-and-decode-strings/) *(LeetCode Premium)* — [practice](../coding-practice/arrays-hashing/medium.md#6-encode-and-decode-strings)
 
 ### Tree
 - [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
@@ -171,7 +171,7 @@ Here's the complete list of all 75 essential problems from the original Blind 75
 
 ### Heap
 - [Merge K Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/)
-- [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/)
+- [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) — [practice](../coding-practice/arrays-hashing/medium.md#2-top-k-frequent-elements)
 - [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/)
 
 ### 2.2 Grind 75 Problems
@@ -179,7 +179,7 @@ Here's the complete list of all 75 essential problems from the original Blind 75
 Grind 75 includes many problems from Blind 75 but with some substitutions and additions. Here are the key differences and notable problems unique to Grind 75:
 
 **Problems in Grind 75 but NOT in Blind 75:**
-- [Majority Element](https://leetcode.com/problems/majority-element/)
+- [Majority Element](https://leetcode.com/problems/majority-element/) — [practice](../coding-practice/arrays-hashing/easy.md#3-majority-element)
 - [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
 - [Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/)
 - [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) - with different approach
@@ -260,14 +260,14 @@ section 3, as a short, pattern-specific drill set rather than a
 duplicate of section 2's full checklist.
 
 ### Arrays & Hashing
-- [Two Sum](https://leetcode.com/problems/two-sum/)
-- [Group Anagrams](https://leetcode.com/problems/group-anagrams/)
-- [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/)
+- [Two Sum](https://leetcode.com/problems/two-sum/) — [practice](../coding-practice/arrays-hashing/easy.md#1-two-sum)
+- [Group Anagrams](https://leetcode.com/problems/group-anagrams/) — [practice](../coding-practice/arrays-hashing/medium.md#1-group-anagrams)
+- [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) — [practice](../coding-practice/arrays-hashing/medium.md#2-top-k-frequent-elements)
 
 ### Two Pointers
-- [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
-- [3Sum](https://leetcode.com/problems/3sum/)
-- [Container With Most Water](https://leetcode.com/problems/container-with-most-water/)
+- [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) — [practice](../coding-practice/two-pointers/easy.md#1-valid-palindrome)
+- [3Sum](https://leetcode.com/problems/3sum/) — [practice](../coding-practice/two-pointers/medium.md#2-3sum)
+- [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) — [practice](../coding-practice/two-pointers/medium.md#4-container-with-most-water)
 
 ### Sliding Window
 - [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
