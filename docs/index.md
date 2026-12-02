@@ -566,6 +566,12 @@ mistakes and fixes kept in as teaching material.
       processes/signals, systemd, disk/filesystem and networking troubleshooting
 - **Docker**
     - [Production Container Images](cloud-devops/docker/docker-production-images.md) — what a container is, multi-stage builds, non-root, health checks, tagging, ECR scanning
+    - [Architecture & Runtimes](cloud-devops/docker/docker-architecture-and-runtimes.md) — dockerd, containerd, runc, the OCI, live-restore
+    - [Images, Layers & BuildKit](cloud-devops/docker/images-layers-and-buildkit.md) — image anatomy, digests, build cache, cache/secret mounts, multi-platform builds
+    - [Networking](cloud-devops/docker/docker-networking.md) — bridges, veth, port publishing, container DNS
+    - [Compose in Depth](cloud-devops/docker/docker-compose-in-depth.md) — startup order, profiles, overrides, watch, limits of Compose
+    - [Security Hardening](cloud-devops/docker/container-security-hardening.md) — capabilities, seccomp, rootless, secrets, supply chain
+    - [Troubleshooting & Debugging](cloud-devops/docker/troubleshooting-and-debugging-containers.md) — exit codes, PID 1 and signals, debug containers, disk and logs
 - **AWS**
     - **Security & Governance**
         - [AWS Accounts & IAM](cloud-devops/aws/security-and-governance/aws-accounts-and-iam.md)

@@ -302,6 +302,12 @@ nav = [
       ] },
       { "Docker" = [
           { "Production Container Images" = "cloud-devops/docker/docker-production-images.md" },
+          { "Architecture & Runtimes" = "cloud-devops/docker/docker-architecture-and-runtimes.md" },
+          { "Images, Layers & BuildKit" = "cloud-devops/docker/images-layers-and-buildkit.md" },
+          { "Networking" = "cloud-devops/docker/docker-networking.md" },
+          { "Compose in Depth" = "cloud-devops/docker/docker-compose-in-depth.md" },
+          { "Security Hardening" = "cloud-devops/docker/container-security-hardening.md" },
+          { "Troubleshooting & Debugging" = "cloud-devops/docker/troubleshooting-and-debugging-containers.md" },
       ] },
       { "AWS" = [
           { "Security & Governance" = [
