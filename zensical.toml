@@ -26,10 +26,21 @@ nav = [
       { "Language Fundamentals" = [
           { "Python's Execution Model" = "python/language-fundamentals/pythons-execution-model.md" },
           { "Python Implementations: CPython, PyPy, GraalPy & Beyond" = "python/language-fundamentals/python-implementations.md" },
-          { "Typing & Generics" = "python/language-fundamentals/typing-and-generics.md" },
           { "Syntax Idioms & Expressions" = "python/language-fundamentals/syntax-idioms-and-expressions.md" },
+          { "Iterators, Generators & Coroutines" = "python/language-fundamentals/iterators-generators-and-coroutines.md" },
+          { "Exceptions & Error Handling" = "python/language-fundamentals/exceptions-and-error-handling.md" },
           { "Python Internals & Advanced OOP" = "python/language-fundamentals/python-internals-and-advanced-oop.md" },
           { "Practical Patterns" = "python/language-fundamentals/practical-patterns.md" },
+          { "Python 3.13 & 3.14 Features" = "python/language-fundamentals/modern-python-3-13-and-3-14.md" },
+      ] },
+      { "Types & Data Modeling" = [
+          { "Data Modeling: Dataclasses & Pydantic" = "python/types-and-data-modeling/data-modeling-dataclasses-and-pydantic.md" },
+          { "Static Typing in Depth" = "python/types-and-data-modeling/static-typing-in-depth.md" },
+          { "Typing & Generics" = "python/types-and-data-modeling/typing-and-generics.md" },
+      ] },
+      { "Modules & Packaging" = [
+          { "The Import System" = "python/modules-and-packaging/python-import-system.md" },
+          { "Packaging & Dependencies" = "python/modules-and-packaging/packaging-and-dependency-management.md" },
       ] },
       { "Performance & Memory" = [
           { "Bit Manipulation Basics" = "python/performance-and-memory/bit-manipulation-basics.md" },
@@ -44,6 +55,10 @@ nav = [
           { "Worker Pools & Backpressure" = "python/concurrency/worker-pools-and-backpressure.md" },
           { "Multiprocessing in Practice" = "python/concurrency/multiprocessing-in-practice.md" },
           { "Capstone: A Concurrent Data Pipeline" = "python/concurrency/concurrent-data-pipeline-capstone.md" },
+      ] },
+      { "Testing & Logging" = [
+          { "pytest in Depth" = "python/testing-and-logging/pytest-in-depth.md" },
+          { "Logging in Depth" = "python/testing-and-logging/logging-in-depth.md" },
       ] },
       { "Web Frameworks" = [
           { "Choosing a Python Web Framework" = "python/web-frameworks/choosing-a-python-web-framework.md" },

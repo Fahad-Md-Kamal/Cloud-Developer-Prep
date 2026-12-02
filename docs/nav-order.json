@@ -40,12 +40,16 @@
     "url": "python/language-fundamentals/python-implementations/"
   },
   {
-    "title": "Typing & Generics",
-    "url": "python/language-fundamentals/typing-and-generics/"
-  },
-  {
     "title": "Syntax Idioms & Expressions",
     "url": "python/language-fundamentals/syntax-idioms-and-expressions/"
+  },
+  {
+    "title": "Iterators, Generators & Coroutines",
+    "url": "python/language-fundamentals/iterators-generators-and-coroutines/"
+  },
+  {
+    "title": "Exceptions & Error Handling",
+    "url": "python/language-fundamentals/exceptions-and-error-handling/"
   },
   {
     "title": "Python Internals & Advanced OOP",
@@ -54,6 +58,30 @@
   {
     "title": "Practical Patterns",
     "url": "python/language-fundamentals/practical-patterns/"
+  },
+  {
+    "title": "Python 3.13 & 3.14 Features",
+    "url": "python/language-fundamentals/modern-python-3-13-and-3-14/"
+  },
+  {
+    "title": "Data Modeling: Dataclasses & Pydantic",
+    "url": "python/types-and-data-modeling/data-modeling-dataclasses-and-pydantic/"
+  },
+  {
+    "title": "Static Typing in Depth",
+    "url": "python/types-and-data-modeling/static-typing-in-depth/"
+  },
+  {
+    "title": "Typing & Generics",
+    "url": "python/types-and-data-modeling/typing-and-generics/"
+  },
+  {
+    "title": "The Import System",
+    "url": "python/modules-and-packaging/python-import-system/"
+  },
+  {
+    "title": "Packaging & Dependencies",
+    "url": "python/modules-and-packaging/packaging-and-dependency-management/"
   },
   {
     "title": "Bit Manipulation Basics",
@@ -94,6 +122,14 @@
   {
     "title": "Capstone: A Concurrent Data Pipeline",
     "url": "python/concurrency/concurrent-data-pipeline-capstone/"
+  },
+  {
+    "title": "pytest in Depth",
+    "url": "python/testing-and-logging/pytest-in-depth/"
+  },
+  {
+    "title": "Logging in Depth",
+    "url": "python/testing-and-logging/logging-in-depth/"
   },
   {
     "title": "Choosing a Python Web Framework",

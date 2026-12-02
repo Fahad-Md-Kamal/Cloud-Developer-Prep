@@ -143,7 +143,7 @@ genuinely harder for Python than for C/Rust, because Python defers
 almost everything —
 types, even what a name refers to — to runtime. Every tool below works
 around that the same general way: either you add
-[type hints](typing-and-generics.md), it falls back to the normal
+[type hints](../types-and-data-modeling/typing-and-generics.md), it falls back to the normal
 interpreter for anything too dynamic, or it only supports a narrower,
 less dynamic slice of the language.
 

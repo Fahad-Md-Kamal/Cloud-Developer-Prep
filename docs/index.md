@@ -126,12 +126,21 @@ or otherwise), not just Django/FastAPI.
     - [Python's Execution Model](python/language-fundamentals/pythons-execution-model.md)
     - [Python Implementations: CPython, PyPy, GraalPy & Beyond](python/language-fundamentals/python-implementations.md) —
       what PyPy's JIT actually speeds up, GraalVM interop, why Jython/IronPython stalled, MicroPython for embedded
-    - [Typing & Generics](python/language-fundamentals/typing-and-generics.md)
     - [Syntax Idioms & Expressions](python/language-fundamentals/syntax-idioms-and-expressions.md) —
       conditional expressions, list/dict/set/generator comprehensions,
       the walrus operator, unpacking, `match`/`case`, f-strings
+    - [Iterators, Generators & Coroutines](python/language-fundamentals/iterators-generators-and-coroutines.md) — the iterator protocol, generators, lazy pipelines, coroutines
+    - [Exceptions & Error Handling](python/language-fundamentals/exceptions-and-error-handling.md) — propagation, chaining, designing errors, exception groups
     - [Python Internals & Advanced OOP](python/language-fundamentals/python-internals-and-advanced-oop.md) — descriptors, metaclasses, MRO, dunder-method correctness
     - [Practical Patterns](python/language-fundamentals/practical-patterns.md)
+    - [Python 3.13 & 3.14 Features](python/language-fundamentals/modern-python-3-13-and-3-14.md) — free-threading, t-strings, deferred annotations, interpreters
+- **Types & Data Modeling**
+    - [Data Modeling: Dataclasses & Pydantic](python/types-and-data-modeling/data-modeling-dataclasses-and-pydantic.md) — dataclass, NamedTuple, TypedDict, Enum, Pydantic at the boundary
+    - [Static Typing in Depth](python/types-and-data-modeling/static-typing-in-depth.md) — gradual typing, mypy/pyright, generics, ParamSpec, adoption
+    - [Typing & Generics](python/types-and-data-modeling/typing-and-generics.md)
+- **Modules & Packaging**
+    - [The Import System](python/modules-and-packaging/python-import-system.md) — sys.modules, finders, packages, circular imports
+    - [Packaging & Dependencies](python/modules-and-packaging/packaging-and-dependency-management.md) — venv, pyproject.toml, wheels, lock files, uv, supply chain
 - **Performance & Memory**
     - [Bit Manipulation Basics](python/performance-and-memory/bit-manipulation-basics.md)
     - [Memory & Caching](python/performance-and-memory/memory-and-caching.md)
@@ -145,6 +154,9 @@ or otherwise), not just Django/FastAPI.
     - [Worker Pools & Backpressure](python/concurrency/worker-pools-and-backpressure.md)
     - [Multiprocessing in Practice](python/concurrency/multiprocessing-in-practice.md)
     - [Capstone: A Concurrent Data Pipeline](python/concurrency/concurrent-data-pipeline-capstone.md)
+- **Testing & Logging**
+    - [pytest in Depth](python/testing-and-logging/pytest-in-depth.md) — fixtures and scopes, parametrize, mocking, plugins
+    - [Logging in Depth](python/testing-and-logging/logging-in-depth.md) — logger hierarchy, handlers, dictConfig, structured logs
 - **Web Frameworks**
     - [Choosing a Python Web Framework](python/web-frameworks/choosing-a-python-web-framework.md) —
       Django vs. FastAPI vs. Node/Rails/Spring Boot, and when each wins
