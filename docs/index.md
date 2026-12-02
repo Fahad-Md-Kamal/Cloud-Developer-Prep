@@ -420,6 +420,16 @@ many communicating services rather than any single one.
     - [Messaging: Kafka, Redis & AWS](distributed-systems/messaging-kafka-redis-and-aws.md) —
       includes SNS/SQS, the fan-out pattern, and idempotent event handling
     - [Inter-Service Communication](distributed-systems/inter-service-communication.md)
+- **Kafka**
+    - [Architecture & the Log](distributed-systems/kafka/kafka-architecture-and-the-log.md) — what Kafka is: the distributed log, topics, partitions, brokers, KRaft
+    - [Storage & Retention](distributed-systems/kafka/storage-internals-and-retention.md) — segments, indexes, page cache and zero-copy, compaction, tiered storage
+    - [Replication & Durability](distributed-systems/kafka/replication-and-durability.md) — ISR, acks vs min.insync.replicas, leader election, KRaft quorum
+    - [Producers in Depth](distributed-systems/kafka/producers-in-depth.md) — batching, partitioning, idempotence, ordering
+    - [Consumers & Groups](distributed-systems/kafka/consumers-and-consumer-groups.md) — offsets, rebalances, the KIP-848 protocol, lag, share groups
+    - [Delivery Semantics & Transactions](distributed-systems/kafka/delivery-semantics-and-transactions.md) — at-least-once to exactly-once, and what it does not cover
+    - [Connect & Schema Registry](distributed-systems/kafka/connect-and-schema-registry.md) — connectors, SMTs, DLQ, schema compatibility
+    - [Kafka Streams](distributed-systems/kafka/kafka-streams.md) — KStream/KTable, state stores, windows, joins
+    - [Operating Kafka](distributed-systems/kafka/operating-kafka.md) — listeners, security, metrics, CLI, common incidents
 - **Distributed System Design**
     - [Fault Tolerance Patterns](distributed-systems/fault-tolerance-patterns.md)
     - [Load Balancing & Auto-Scaling](distributed-systems/load-balancing-and-autoscaling.md)

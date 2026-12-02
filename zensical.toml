@@ -237,6 +237,17 @@ nav = [
           { "Messaging: Kafka, Redis & AWS" = "distributed-systems/messaging-kafka-redis-and-aws.md" },
           { "Inter-Service Communication" = "distributed-systems/inter-service-communication.md" },
       ] },
+      { "Kafka" = [
+          { "Architecture & the Log" = "distributed-systems/kafka/kafka-architecture-and-the-log.md" },
+          { "Storage & Retention" = "distributed-systems/kafka/storage-internals-and-retention.md" },
+          { "Replication & Durability" = "distributed-systems/kafka/replication-and-durability.md" },
+          { "Producers in Depth" = "distributed-systems/kafka/producers-in-depth.md" },
+          { "Consumers & Groups" = "distributed-systems/kafka/consumers-and-consumer-groups.md" },
+          { "Delivery Semantics & Transactions" = "distributed-systems/kafka/delivery-semantics-and-transactions.md" },
+          { "Connect & Schema Registry" = "distributed-systems/kafka/connect-and-schema-registry.md" },
+          { "Kafka Streams" = "distributed-systems/kafka/kafka-streams.md" },
+          { "Operating Kafka" = "distributed-systems/kafka/operating-kafka.md" },
+      ] },
       { "Distributed System Design" = [
           { "Fault Tolerance Patterns" = "distributed-systems/fault-tolerance-patterns.md" },
           { "Load Balancing & Auto-Scaling" = "distributed-systems/load-balancing-and-autoscaling.md" },

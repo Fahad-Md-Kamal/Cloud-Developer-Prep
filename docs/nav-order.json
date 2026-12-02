@@ -600,6 +600,42 @@
     "url": "distributed-systems/inter-service-communication/"
   },
   {
+    "title": "Architecture & the Log",
+    "url": "distributed-systems/kafka/kafka-architecture-and-the-log/"
+  },
+  {
+    "title": "Storage & Retention",
+    "url": "distributed-systems/kafka/storage-internals-and-retention/"
+  },
+  {
+    "title": "Replication & Durability",
+    "url": "distributed-systems/kafka/replication-and-durability/"
+  },
+  {
+    "title": "Producers in Depth",
+    "url": "distributed-systems/kafka/producers-in-depth/"
+  },
+  {
+    "title": "Consumers & Groups",
+    "url": "distributed-systems/kafka/consumers-and-consumer-groups/"
+  },
+  {
+    "title": "Delivery Semantics & Transactions",
+    "url": "distributed-systems/kafka/delivery-semantics-and-transactions/"
+  },
+  {
+    "title": "Connect & Schema Registry",
+    "url": "distributed-systems/kafka/connect-and-schema-registry/"
+  },
+  {
+    "title": "Kafka Streams",
+    "url": "distributed-systems/kafka/kafka-streams/"
+  },
+  {
+    "title": "Operating Kafka",
+    "url": "distributed-systems/kafka/operating-kafka/"
+  },
+  {
     "title": "Fault Tolerance Patterns",
     "url": "distributed-systems/fault-tolerance-patterns/"
   },
