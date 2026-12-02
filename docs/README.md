@@ -90,8 +90,9 @@ for structure or side-by-side comparisons.
   JS. Packets follow waypoints, labels can change along the path, and
   dashed links flow.
 - **Raw-HTML rules apply:** no `<style>` tag, no blank lines, no HTML
-  comments inside the SVG (see CLAUDE.md section 7). The generator's
-  output already follows them.
+  comments, and no Markdown syntax (backticks, `*`, `__x__`) inside the
+  SVG (see CLAUDE.md section 7). The generator's output already follows
+  them, including escaping those characters.
 - **Check it:** `zensical build --clean` does not play animations, so
   preview with `zensical serve` and watch a few loops.
 

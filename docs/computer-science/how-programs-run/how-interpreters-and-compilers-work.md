@@ -145,7 +145,7 @@ difference in this table falls out of that one choice.
 <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Static diagram comparing AOT compilation, pure AST interpretation, bytecode interpretation, and JIT compilation as horizontal timelines, showing when translation work happens relative to execution for each approach" style="width:100%;height:auto;max-width:900px;display:block;margin:0 auto;font-family:inherit;">
 <rect x="0" y="0" width="900" height="520" fill="#ffffff" stroke="#d0d5dd" stroke-width="1"></rect>
 <text x="165" y="22" font-size="13" text-anchor="middle" fill="#5b6472">Earlier — a separate build step</text>
-<text x="560" y="22" font-size="13" text-anchor="middle" fill="#5b6472">Now — running `python file.py` / `./program`</text>
+<text x="560" y="22" font-size="13" text-anchor="middle" fill="#5b6472">Now — running python file.py or ./program</text>
 <line x1="270" y1="36" x2="270" y2="452" stroke="#9aa5b3" stroke-width="2" stroke-dasharray="5,5"></line>
 <text x="40" y="58" font-size="14" font-weight="600" fill="#2b313b">AOT</text>
 <rect x="80" y="66" width="180" height="50" rx="6" fill="#fdf3e3" stroke="#b5831f" stroke-width="2"></rect>

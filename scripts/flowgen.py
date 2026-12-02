@@ -27,7 +27,12 @@ def n(x):
     return s if s else "0"
 
 def esc(t):
-    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    # Markdown still runs inside a raw <svg> block and turns `code`, *em*, __strong__ into HTML tags.
+    # An HTML tag such as <code> inside an <svg> makes browsers end the SVG early, so the rest renders blank.
+    # Numeric entities are untouched by Markdown and decode to the same characters in the browser.
+    return (t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+             .replace("`", "&#96;").replace("*", "&#42;").replace("_", "&#95;"))
+
 
 class Diagram:
     def __init__(self, w, h, D, label, maxw=None):

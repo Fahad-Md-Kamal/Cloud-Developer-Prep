@@ -62,7 +62,7 @@ pair.
 <text x="92" y="190" font-size="14" font-weight="600" text-anchor="middle" fill="#2b313b">obj.method</text>
 <text x="92" y="210" font-size="12" text-anchor="middle" fill="#5b6472">attribute access</text>
 <rect x="195" y="150" width="165" height="110" rx="8" fill="#eaf2fb" stroke="#2f6fb3" stroke-width="2"></rect>
-<text x="277" y="182" font-size="13" font-weight="600" text-anchor="middle" fill="#1d4a78">function.__get__</text>
+<text x="277" y="182" font-size="13" font-weight="600" text-anchor="middle" fill="#1d4a78">function.&#95;&#95;get&#95;&#95;</text>
 <text x="277" y="202" font-size="13" font-weight="600" text-anchor="middle" fill="#1d4a78">(obj, type(obj))</text>
 <text x="277" y="222" font-size="11" text-anchor="middle" fill="#3d699a">descriptor fires</text>
 <rect x="380" y="150" width="165" height="110" rx="8" fill="#fdf3e3" stroke="#b5831f" stroke-width="2"></rect>
@@ -78,8 +78,8 @@ pair.
 <text x="820" y="220" font-size="12" text-anchor="middle" fill="#3d9a73">no magic</text>
 <circle r="9" fill="#d9822b" cy="205"><animate attributeName="cx" values="92;277;462;647;820;820" keyTimes="0;0.22;0.44;0.66;0.85;1" dur="12s" repeatCount="indefinite"></animate></circle>
 <text x="450" y="340" font-size="18" text-anchor="middle" fill="#1f2a3a"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.2;0.24;1" dur="12s" repeatCount="indefinite"></animate>obj.method is attribute access — Python finds a function on the class.</text>
-<text x="450" y="340" font-size="18" text-anchor="middle" fill="#1f2a3a"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.22;0.26;0.42;0.46;1" dur="12s" repeatCount="indefinite"></animate>The function is a descriptor — its __get__ runs automatically.</text>
-<text x="450" y="340" font-size="18" text-anchor="middle" fill="#1f2a3a"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44;0.48;0.64;0.68;1" dur="12s" repeatCount="indefinite"></animate>__get__ returns a bound method — a package of (function, obj).</text>
+<text x="450" y="340" font-size="18" text-anchor="middle" fill="#1f2a3a"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.22;0.26;0.42;0.46;1" dur="12s" repeatCount="indefinite"></animate>The function is a descriptor — its &#95;&#95;get&#95;&#95; runs automatically.</text>
+<text x="450" y="340" font-size="18" text-anchor="middle" fill="#1f2a3a"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44;0.48;0.64;0.68;1" dur="12s" repeatCount="indefinite"></animate>&#95;&#95;get&#95;&#95; returns a bound method — a package of (function, obj).</text>
 <text x="450" y="340" font-size="18" text-anchor="middle" fill="#1f2a3a"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.68;0.72;1" dur="12s" repeatCount="indefinite"></animate>Calling it runs method(obj, x) — self was always just obj, passed normally.</text>
 </svg>
 

@@ -240,6 +240,12 @@ Confirmed Python-Markdown bugs — not style preferences:
 - **`def_list` pairs** (`Term\n:   Definition`) with no blank line
   between two consecutive pairs get nested into each other instead of
   staying siblings. Always blank-line-separate them.
+- **Markdown syntax inside an `<svg>` text element** (a backtick span,
+  `*emphasis*`, `**bold**`, or `__dunder__`) is converted to `<code>`,
+  `<em>` or `<strong>`. Those HTML tags make browsers end the SVG early,
+  so the rest of the diagram renders **blank**. The build still passes.
+  Write plain text, or use numeric entities (`&#95;&#95;get&#95;&#95;`).
+  `scripts/flowgen.py` escapes these automatically.
 - **A literal `|` inside a table cell** is parsed as a column
   separator and corrupts the row. Escape as `\|`.
 - **A table with no blank line before its header row** (e.g. right
