@@ -13,7 +13,7 @@ and data structures chosen to match exactly how an application
 actually uses them.
 
 Redis already shows up on this site as a cache (see
-[Caching Layers & Global Accelerator](../cloud-devops/caching-layers-and-global-accelerator.md)).
+[Caching Layers & Global Accelerator](../cloud-devops/aws/networking/caching-layers-and-global-accelerator.md)).
 This page covers what gets left out of that framing: Redis has
 persistence, rich data structures beyond a flat key-value pair, and real
 production systems where it's the primary store, not a layer in front of

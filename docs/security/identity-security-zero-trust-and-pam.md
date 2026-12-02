@@ -82,7 +82,7 @@ accounts that matter most — the privileged ones.
   overhead applied to every ordinary user session.
 - **Credential vaulting** — privileged credentials are stored in a
   dedicated secrets vault (see
-  [Secrets Manager vs. Parameter Store](../cloud-devops/kms-secrets-and-cognito.md#secrets-manager-vs-parameter-store)
+  [Secrets Manager vs. Parameter Store](../cloud-devops/aws/security-and-governance/kms-secrets-and-cognito.md#secrets-manager-vs-parameter-store)
   for the general secrets-management mechanism) rather than known
   directly to any human, often with automatic rotation after each
   privileged session — so a privileged credential a human once typed in

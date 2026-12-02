@@ -34,7 +34,7 @@ only when you need a REST-only feature.
 - Both can share one custom domain, so routes can be split across them.
 - **Pros of AWS API Gateway:** no servers to run, scales automatically,
   deep AWS integration (Lambda, Cognito, CloudWatch, IAM). See
-  [Serverless & Managed Compute](../cloud-devops/serverless-and-managed-compute.md).
+  [Serverless & Managed Compute](../cloud-devops/aws/containers-and-serverless/serverless-and-managed-compute.md).
 - **Cons:** cloud lock-in, per-request pricing that grows with traffic,
   and limits you cannot change (such as the integration timeout).
 

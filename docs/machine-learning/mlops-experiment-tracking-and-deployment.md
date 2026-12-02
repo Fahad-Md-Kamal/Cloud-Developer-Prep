@@ -24,7 +24,7 @@ classical-ML training-to-production pipeline underneath both.
   better version needs to replace it safely.
 - **MLOps exists to answer those systematically** — it's the ML
   analogue of DevOps (see
-  [DevOps Principles & Delivery](../cloud-devops/devops-principles-and-delivery.md)):
+  [DevOps Principles & Delivery](../cloud-devops/foundations/devops-principles-and-delivery.md)):
   the same instinct to make a process repeatable, observable, and
   safe to change, applied to the specific lifecycle of a trained model
   instead of a deployed service's code.
@@ -93,7 +93,7 @@ client.transition_model_version_stage("fraud-detector", version=3, stage="Produc
 **Answer:**
 
 - Standard CI/CD (see
-  [CI/CD & Progressive Delivery](../cloud-devops/cicd-and-progressive-delivery.md))
+  [CI/CD & Progressive Delivery](../cloud-devops/ci-cd/cicd-and-progressive-delivery.md))
   tests and deploys *code*. ML pipelines add a parallel concern: a
   model can pass every code test and still be a bad model to deploy,
   because its *quality* depends on data, not just logic correctness.
@@ -109,7 +109,7 @@ client.transition_model_version_stage("fraud-detector", version=3, stage="Produc
   it's measurably at least as good.
 - **Deployment patterns borrow directly from regular service
   deployment** (see
-  [DevOps Principles & Delivery](../cloud-devops/devops-principles-and-delivery.md)):
+  [DevOps Principles & Delivery](../cloud-devops/foundations/devops-principles-and-delivery.md)):
   **shadow deployment** runs the new model alongside the current one
   on live traffic without its predictions actually being used, purely
   to compare behavior safely; **canary deployment** routes a small

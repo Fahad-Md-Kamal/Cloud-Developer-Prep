@@ -323,7 +323,7 @@ service OrderService {
   service to additionally expose and maintain a separate HTTP endpoint
   just to be probed.
 - This is the gRPC-specific version of the general
-  [health check](../cloud-devops/load-balancing-and-dns.md#health-checks-debugging-guide)
+  [health check](../cloud-devops/aws/compute/load-balancing-and-dns.md#health-checks-debugging-guide)
   concept already covered elsewhere on this site — same purpose,
   implemented as a real gRPC call instead of an HTTP one.
 

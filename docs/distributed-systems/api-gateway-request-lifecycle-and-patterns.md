@@ -50,7 +50,7 @@ mesh handles traffic between services inside it.
 - **Related, easy to confuse:**
     - A **load balancer** spreads traffic across identical copies of
       one service, at L4 (Layer 4, TCP/UDP connections) or L7 (Layer 7,
-      HTTP requests). See [Load Balancing & DNS](../cloud-devops/load-balancing-and-dns.md).
+      HTTP requests). See [Load Balancing & DNS](../cloud-devops/aws/compute/load-balancing-and-dns.md).
     - A **reverse proxy** works at L7 and can filter or rewrite.
     - An **API gateway** is an L7 reverse proxy that adds API-level
       policy (auth, quotas, transformation).
@@ -126,7 +126,7 @@ Client → DNS (Route 53) → CDN (CloudFront) → WAF → API Gateway → Backe
 - Standard for public SaaS (Software as a Service).
 - The CDN (Content Delivery Network) absorbs cacheable traffic and the
   WAF (Web Application Firewall) blocks common attacks before the
-  gateway sees them. See [CloudFront](../cloud-devops/cloudfront-cdn.md).
+  gateway sees them. See [CloudFront](../cloud-devops/aws/networking/cloudfront-cdn.md).
 
 **Pattern 2: Private internal gateway**
 
@@ -136,7 +136,7 @@ Internal client (inside VPC) → Private gateway endpoint → Services in privat
 ```
 
 - Zero internet exposure. Uses AWS PrivateLink or a Kubernetes
-  `ClusterIP` service. See [VPC Connectivity](../cloud-devops/vpc-connectivity-and-hybrid-networking.md).
+  `ClusterIP` service. See [VPC Connectivity](../cloud-devops/aws/networking/vpc-connectivity-and-hybrid-networking.md).
 - Essential for banking and healthcare compliance.
 
 **Pattern 3: Kubernetes ingress controller**
@@ -149,7 +149,7 @@ Client → Load balancer → Ingress controller (Kong) → HTTPRoute rules → P
   routes (`Gateway`, `HTTPRoute` objects). A controller such as Kong
   turns those objects into live proxy config.
 - Routing rules live in Git as YAML, next to the app. See
-  [GitOps Fundamentals](../cloud-devops/gitops-fundamentals.md).
+  [GitOps Fundamentals](../cloud-devops/gitops/gitops-fundamentals.md).
 
 **Pattern 4: Hybrid enterprise**
 

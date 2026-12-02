@@ -39,7 +39,7 @@ way they're not.
 - **Geo-routing** — send each request to the backend nearest the
   user's actual location. The same idea already covered for DNS-level
   routing in
-  [Route 53's routing policies](../cloud-devops/load-balancing-and-dns.md#routing-policies),
+  [Route 53's routing policies](../cloud-devops/aws/compute/load-balancing-and-dns.md#routing-policies),
   just applied at the load balancer instead of at DNS resolution.
 - **Session affinity (sticky sessions)** — a separate concern from all
   of the above: keep sending the *same* user to the *same* backend.

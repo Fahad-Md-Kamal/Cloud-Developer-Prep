@@ -106,7 +106,7 @@ worker dying mid-task. Each tool below answers a different one of those.
   SQS: a task pulled off the queue becomes invisible to other workers
   for a configured window, and is automatically redelivered if that
   window expires without the task being marked complete. See
-  [SQS: Standard vs FIFO, Visibility Timeout & DLQs](../cloud-devops/messaging-and-event-driven-services.md#sqs-standard-vs-fifo-visibility-timeout-dlqs)
+  [SQS: Standard vs FIFO, Visibility Timeout & DLQs](../cloud-devops/aws/integration-and-analytics/messaging-and-event-driven-services.md#sqs-standard-vs-fifo-visibility-timeout-dlqs)
   for the full mechanism — Celery's broker-backed task queues implement
   the identical idea under different naming.
 - The practical tuning question is the same one raised there too: the

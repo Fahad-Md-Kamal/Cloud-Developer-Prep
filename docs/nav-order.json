@@ -757,203 +757,203 @@
   },
   {
     "title": "DevOps Principles & Delivery",
-    "url": "cloud-devops/devops-principles-and-delivery/"
+    "url": "cloud-devops/foundations/devops-principles-and-delivery/"
   },
   {
     "title": "Linux Fundamentals for DevOps",
-    "url": "cloud-devops/linux-fundamentals-for-devops/"
+    "url": "cloud-devops/foundations/linux-fundamentals-for-devops/"
+  },
+  {
+    "title": "Production Container Images",
+    "url": "cloud-devops/docker/docker-production-images/"
   },
   {
     "title": "AWS Accounts & IAM",
-    "url": "cloud-devops/aws-accounts-and-iam/"
+    "url": "cloud-devops/aws/security-and-governance/aws-accounts-and-iam/"
   },
   {
     "title": "Encryption, Secrets & Identity Federation",
-    "url": "cloud-devops/kms-secrets-and-cognito/"
+    "url": "cloud-devops/aws/security-and-governance/kms-secrets-and-cognito/"
   },
   {
     "title": "AWS Organizations & Control Tower",
-    "url": "cloud-devops/aws-organizations-and-control-tower/"
+    "url": "cloud-devops/aws/security-and-governance/aws-organizations-and-control-tower/"
   },
   {
     "title": "Security & Compliance Services",
-    "url": "cloud-devops/aws-security-and-compliance-services/"
+    "url": "cloud-devops/aws/security-and-governance/aws-security-and-compliance-services/"
   },
   {
     "title": "AWS Systems Manager",
-    "url": "cloud-devops/aws-systems-manager/"
+    "url": "cloud-devops/aws/security-and-governance/aws-systems-manager/"
   },
   {
     "title": "VPC & Subnet Design",
-    "url": "cloud-devops/aws-networking-vpc/"
+    "url": "cloud-devops/aws/networking/aws-networking-vpc/"
   },
   {
     "title": "Security Groups, Gateways & Flow Logs",
-    "url": "cloud-devops/vpc-security-groups-and-flow-logs/"
+    "url": "cloud-devops/aws/networking/vpc-security-groups-and-flow-logs/"
   },
   {
     "title": "VPC Connectivity & Hybrid Networking",
-    "url": "cloud-devops/vpc-connectivity-and-hybrid-networking/"
+    "url": "cloud-devops/aws/networking/vpc-connectivity-and-hybrid-networking/"
   },
   {
     "title": "CloudFront: Content Delivery & Edge Caching",
-    "url": "cloud-devops/cloudfront-cdn/"
+    "url": "cloud-devops/aws/networking/cloudfront-cdn/"
   },
   {
     "title": "Caching Layers & Global Accelerator",
-    "url": "cloud-devops/caching-layers-and-global-accelerator/"
+    "url": "cloud-devops/aws/networking/caching-layers-and-global-accelerator/"
   },
   {
     "title": "EC2, AMIs & Launch Templates",
-    "url": "cloud-devops/compute-and-scaling/"
+    "url": "cloud-devops/aws/compute/compute-and-scaling/"
   },
   {
     "title": "EC2 Instance Families, Purchasing Options & Placement Groups",
-    "url": "cloud-devops/ec2-instance-types-and-purchasing-options/"
+    "url": "cloud-devops/aws/compute/ec2-instance-types-and-purchasing-options/"
   },
   {
     "title": "Auto Scaling Groups & Scaling Policies",
-    "url": "cloud-devops/auto-scaling-groups/"
-  },
-  {
-    "title": "AWS WorkSpaces",
-    "url": "cloud-devops/aws-workspaces-desktop-as-a-service/"
+    "url": "cloud-devops/aws/compute/auto-scaling-groups/"
   },
   {
     "title": "Load Balancing & DNS",
-    "url": "cloud-devops/load-balancing-and-dns/"
+    "url": "cloud-devops/aws/compute/load-balancing-and-dns/"
+  },
+  {
+    "title": "AWS WorkSpaces",
+    "url": "cloud-devops/aws/compute/aws-workspaces-desktop-as-a-service/"
   },
   {
     "title": "RDS Operations",
-    "url": "cloud-devops/databases-rds-operations/"
+    "url": "cloud-devops/aws/databases/databases-rds-operations/"
   },
   {
     "title": "Aurora & RDS Proxy",
-    "url": "cloud-devops/aurora-and-rds-proxy/"
+    "url": "cloud-devops/aws/databases/aurora-and-rds-proxy/"
   },
   {
     "title": "DynamoDB & ElastiCache",
-    "url": "cloud-devops/dynamodb-and-elasticache/"
+    "url": "cloud-devops/aws/databases/dynamodb-and-elasticache/"
   },
   {
     "title": "EBS, EFS & S3 Fundamentals",
-    "url": "cloud-devops/storage-block-file-object-ebs-efs-s3/"
+    "url": "cloud-devops/aws/storage/storage-block-file-object-ebs-efs-s3/"
   },
   {
     "title": "S3, Secrets & Observability",
-    "url": "cloud-devops/storage-and-observability/"
+    "url": "cloud-devops/aws/storage/storage-and-observability/"
   },
   {
     "title": "EBS, EFS, FSx & Data Transfer",
-    "url": "cloud-devops/storage-options-ebs-efs-fsx/"
-  },
-  {
-    "title": "Cost Management: Cost Explorer, CUR & Data Transfer",
-    "url": "cloud-devops/cost-management-tools/"
-  },
-  {
-    "title": "Docker: Production Container Images",
-    "url": "cloud-devops/docker-production-images/"
+    "url": "cloud-devops/aws/storage/storage-options-ebs-efs-fsx/"
   },
   {
     "title": "Container Orchestration: ECS & EKS",
-    "url": "cloud-devops/container-orchestration-ecs-eks/"
-  },
-  {
-    "title": "Helm",
-    "url": "cloud-devops/helm-packaging-kubernetes-apps/"
-  },
-  {
-    "title": "GitOps Fundamentals",
-    "url": "cloud-devops/gitops-fundamentals/"
-  },
-  {
-    "title": "ArgoCD In Depth",
-    "url": "cloud-devops/argocd-in-depth/"
-  },
-  {
-    "title": "Flux In Depth",
-    "url": "cloud-devops/flux-in-depth/"
+    "url": "cloud-devops/aws/containers-and-serverless/container-orchestration-ecs-eks/"
   },
   {
     "title": "Serverless & Managed Compute",
-    "url": "cloud-devops/serverless-and-managed-compute/"
+    "url": "cloud-devops/aws/containers-and-serverless/serverless-and-managed-compute/"
   },
   {
     "title": "Messaging & Event-Driven Services",
-    "url": "cloud-devops/messaging-and-event-driven-services/"
+    "url": "cloud-devops/aws/integration-and-analytics/messaging-and-event-driven-services/"
   },
   {
     "title": "Data Analytics: Glue, Lake Formation & EMR",
-    "url": "cloud-devops/data-analytics-glue-lake-formation-emr/"
+    "url": "cloud-devops/aws/integration-and-analytics/data-analytics-glue-lake-formation-emr/"
+  },
+  {
+    "title": "Cost Management: Cost Explorer, CUR & Data Transfer",
+    "url": "cloud-devops/aws/operations-and-cost/cost-management-tools/"
   },
   {
     "title": "Disaster Recovery Strategies & AWS Backup",
-    "url": "cloud-devops/disaster-recovery-strategies/"
-  },
-  {
-    "title": "Terraform Fundamentals",
-    "url": "cloud-devops/terraform-fundamentals/"
-  },
-  {
-    "title": "Iteration, Modules & Advanced HCL",
-    "url": "cloud-devops/terraform-modules-and-advanced-hcl/"
-  },
-  {
-    "title": "State, Environments & Regions",
-    "url": "cloud-devops/terraform-state-environments-and-regions/"
-  },
-  {
-    "title": "Building a Platform in Code",
-    "url": "cloud-devops/terraform-building-a-platform/"
-  },
-  {
-    "title": "EKS, Worked Examples & Lambda",
-    "url": "cloud-devops/terraform-eks-and-lambda/"
-  },
-  {
-    "title": "Operating Terraform in Production",
-    "url": "cloud-devops/terraform-operating-in-production/"
-  },
-  {
-    "title": "Jenkins: Setup & Pipeline Configuration",
-    "url": "cloud-devops/jenkins-setup-and-pipeline-configuration/"
-  },
-  {
-    "title": "Jenkins: Production Deployment Pipelines",
-    "url": "cloud-devops/jenkins-production-deployment-pipelines/"
-  },
-  {
-    "title": "Jenkins: Security, Hardening & Production Patterns",
-    "url": "cloud-devops/jenkins-security-hardening-and-production-patterns/"
-  },
-  {
-    "title": "GitLab CI/CD",
-    "url": "cloud-devops/gitlab-ci/"
-  },
-  {
-    "title": "CI/CD & Progressive Delivery",
-    "url": "cloud-devops/cicd-and-progressive-delivery/"
-  },
-  {
-    "title": "Ansible Fundamentals",
-    "url": "cloud-devops/ansible-fundamentals/"
-  },
-  {
-    "title": "Handlers, Templates, Roles & Vault",
-    "url": "cloud-devops/ansible-handlers-templates-roles-vault/"
-  },
-  {
-    "title": "Collections, Execution Environments & Automation Platform",
-    "url": "cloud-devops/ansible-collections-and-automation-platform/"
+    "url": "cloud-devops/aws/operations-and-cost/disaster-recovery-strategies/"
   },
   {
     "title": "SAA-C03 Exam Prep: Domain Review Index",
-    "url": "cloud-devops/saa-c03-exam-prep-index/"
+    "url": "cloud-devops/aws/exam-prep/saa-c03-exam-prep-index/"
   },
   {
     "title": "SAA-C03 Practice Quiz",
-    "url": "cloud-devops/saa-c03-practice-quiz/"
+    "url": "cloud-devops/aws/exam-prep/saa-c03-practice-quiz/"
+  },
+  {
+    "title": "Helm",
+    "url": "cloud-devops/kubernetes/helm-packaging-kubernetes-apps/"
+  },
+  {
+    "title": "GitOps Fundamentals",
+    "url": "cloud-devops/gitops/gitops-fundamentals/"
+  },
+  {
+    "title": "ArgoCD In Depth",
+    "url": "cloud-devops/gitops/argocd-in-depth/"
+  },
+  {
+    "title": "Flux In Depth",
+    "url": "cloud-devops/gitops/flux-in-depth/"
+  },
+  {
+    "title": "Terraform Fundamentals",
+    "url": "cloud-devops/terraform/terraform-fundamentals/"
+  },
+  {
+    "title": "Iteration, Modules & Advanced HCL",
+    "url": "cloud-devops/terraform/terraform-modules-and-advanced-hcl/"
+  },
+  {
+    "title": "State, Environments & Regions",
+    "url": "cloud-devops/terraform/terraform-state-environments-and-regions/"
+  },
+  {
+    "title": "Building a Platform in Code",
+    "url": "cloud-devops/terraform/terraform-building-a-platform/"
+  },
+  {
+    "title": "EKS, Worked Examples & Lambda",
+    "url": "cloud-devops/terraform/terraform-eks-and-lambda/"
+  },
+  {
+    "title": "Operating Terraform in Production",
+    "url": "cloud-devops/terraform/terraform-operating-in-production/"
+  },
+  {
+    "title": "Jenkins: Setup & Pipeline Configuration",
+    "url": "cloud-devops/ci-cd/jenkins-setup-and-pipeline-configuration/"
+  },
+  {
+    "title": "Jenkins: Production Deployment Pipelines",
+    "url": "cloud-devops/ci-cd/jenkins-production-deployment-pipelines/"
+  },
+  {
+    "title": "Jenkins: Security, Hardening & Production Patterns",
+    "url": "cloud-devops/ci-cd/jenkins-security-hardening-and-production-patterns/"
+  },
+  {
+    "title": "GitLab CI/CD",
+    "url": "cloud-devops/ci-cd/gitlab-ci/"
+  },
+  {
+    "title": "CI/CD & Progressive Delivery",
+    "url": "cloud-devops/ci-cd/cicd-and-progressive-delivery/"
+  },
+  {
+    "title": "Ansible Fundamentals",
+    "url": "cloud-devops/ansible/ansible-fundamentals/"
+  },
+  {
+    "title": "Handlers, Templates, Roles & Vault",
+    "url": "cloud-devops/ansible/ansible-handlers-templates-roles-vault/"
+  },
+  {
+    "title": "Collections, Execution Environments & Automation Platform",
+    "url": "cloud-devops/ansible/ansible-collections-and-automation-platform/"
   },
   {
     "title": "AGI & ASI: The Intelligence Spectrum",

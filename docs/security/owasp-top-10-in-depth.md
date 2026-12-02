@@ -19,7 +19,7 @@ integrity, and SSRF.
 | A02 | Cryptographic Failures | [Cryptography Fundamentals](cryptography-fundamentals.md) |
 | A03 | Injection | [Security Hardening §1](../architecture/security-hardening.md#1-input-validation-and-injection-prevention) |
 | A04 | Insecure Design | This page, §1 |
-| A05 | Security Misconfiguration | [AWS Organizations & Control Tower](../cloud-devops/aws-organizations-and-control-tower.md) |
+| A05 | Security Misconfiguration | [AWS Organizations & Control Tower](../cloud-devops/aws/security-and-governance/aws-organizations-and-control-tower.md) |
 | A06 | Vulnerable & Outdated Components | This page, §2 |
 | A07 | Identification & Authentication Failures | [Authentication Patterns](../architecture/authentication-patterns.md) |
 | A08 | Software & Data Integrity Failures | This page, §3 |
@@ -103,7 +103,7 @@ def fetch_preview(url: str):
 - This matters disproportionately in cloud environments because of
   **instance metadata endpoints** — a fixed, internal-only address
   (169.254.169.254, already covered in
-  [Instance Profiles and IMDSv2](../cloud-devops/aws-accounts-and-iam.md#instance-profiles-and-imdsv2))
+  [Instance Profiles and IMDSv2](../cloud-devops/aws/security-and-governance/aws-accounts-and-iam.md#instance-profiles-and-imdsv2))
   that often returns temporary credentials for whatever role the
   instance is running as. A server vulnerable to SSRF can be tricked
   into fetching that internal URL on the attacker's behalf, handing over

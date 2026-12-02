@@ -233,7 +233,7 @@ and "do it" are different skills.
 - Let chains (`if let A = x && cond && let B = y`) are stable since **1.88** in
   the **2024 edition** only. `if let` guards in `match` arms are stable since
   **1.95**.
-- [Modern Rust §2](../mastery/modern-rust-2024-to-1-99.md#2-what-new-control-flow-and-pattern-features-exist)
+- [Modern Rust §2](modern-rust-2024-to-1-99.md#2-what-new-control-flow-and-pattern-features-exist)
 
 **Q26. "How does `?` work?"**
 
@@ -335,7 +335,7 @@ and "do it" are different skills.
 
 - Since **1.86**, `&dyn Sub` or `Box<dyn Sub>` converts to its supertrait
   object (`dyn Super`) with no helper method.
-- [Modern Rust §3](../mastery/modern-rust-2024-to-1-99.md#3-what-changed-for-async-closures-and-traits)
+- [Modern Rust §3](modern-rust-2024-to-1-99.md#3-what-changed-for-async-closures-and-traits)
 
 **Q39. "Why isn't `f64` `Ord`, and what do you do to sort floats?"**
 
@@ -705,7 +705,7 @@ and "do it" are different skills.
 - Since **1.85**, `async |x| ..` is a closure that returns a future which may
   **borrow from the closure's captures**. They implement `AsyncFn`,
   `AsyncFnMut`, and `AsyncFnOnce`.
-- [Modern Rust §3](../mastery/modern-rust-2024-to-1-99.md#3-what-changed-for-async-closures-and-traits)
+- [Modern Rust §3](modern-rust-2024-to-1-99.md#3-what-changed-for-async-closures-and-traits)
 
 **Q87. "`spawn`, `spawn_blocking`, or `block_in_place`?"**
 

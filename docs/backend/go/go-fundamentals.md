@@ -22,7 +22,7 @@ Go workloads.
   itself), Kubernetes, and containerd are all written in Go; it's the
   de facto language of the modern container ecosystem.
 - **DevOps & infrastructure tooling** — Terraform (see
-  [Terraform (IaC)](../../cloud-devops/terraform-fundamentals.md)),
+  [Terraform (IaC)](../../cloud-devops/terraform/terraform-fundamentals.md)),
   HashiCorp's Consul and Vault, Prometheus, and etcd (the distributed
   key-value store Kubernetes itself runs on) are all written in Go.
 - **Databases** — CockroachDB (see

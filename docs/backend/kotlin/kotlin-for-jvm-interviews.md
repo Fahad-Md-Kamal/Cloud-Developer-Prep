@@ -154,7 +154,7 @@ duplicated here:
   partitioning** — see
   [SQL & Relational Data Modeling §6](../../database/sql-data-modeling-fundamentals.md#6-how-would-you-handle-mysql-slow-query-optimization-sharding-and-partitioning).
 - **"Every pipeline stage is green but production still fails" —**
-  see [CI/CD & Progressive Delivery](../../cloud-devops/cicd-and-progressive-delivery.md#every-pipeline-stage-is-green-but-the-change-still-failed-in-production).
+  see [CI/CD & Progressive Delivery](../../cloud-devops/ci-cd/cicd-and-progressive-delivery.md#every-pipeline-stage-is-green-but-the-change-still-failed-in-production).
 - **"How do you use AI tools in your daily work?"** — see
   [Interviewing in the AI Era §1](../../interview-prep/interviewing-in-the-ai-era.md#1-how-do-you-use-ai-tools-in-your-daily-work-and-whats-your-approach-to-coding-with-ai).
 

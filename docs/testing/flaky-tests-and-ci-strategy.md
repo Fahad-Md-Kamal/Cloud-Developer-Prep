@@ -96,7 +96,7 @@ test-e2e:
   request or before a deploy rather than on every single push, trading
   some feedback latency for not blocking fast iteration on the cheapest
   checks. See
-  [GitLab CI §3: Job Ordering](../cloud-devops/gitlab-ci.md#3-job-ordering-stages-vs-a-real-dag)
+  [GitLab CI §3: Job Ordering](../cloud-devops/ci-cd/gitlab-ci.md#3-job-ordering-stages-vs-a-real-dag)
   for how `needs` lets jobs within a stage actually run in parallel
   instead of waiting on each other unnecessarily.
 - **Parallelization** — splitting a large test suite across multiple

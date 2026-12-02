@@ -9,7 +9,7 @@ This page covers profiling tools and algorithmic optimization
 specifically — for the topics that used to live alongside this material
 but now have their own real, deeper coverage, see
 [Multi-Layer Caching](../../distributed-systems/data-and-capacity-scaling.md#2-multi-layer-caching)
-and [Caching Layers & Global Accelerator](../../cloud-devops/caching-layers-and-global-accelerator.md)
+and [Caching Layers & Global Accelerator](../../cloud-devops/aws/networking/caching-layers-and-global-accelerator.md)
 for caching, [Load Balancing & Auto-Scaling](../../distributed-systems/load-balancing-and-autoscaling.md)
 and [Data & Capacity Scaling](../../distributed-systems/data-and-capacity-scaling.md) for
 scaling, [Circuit Breakers, Retries & Bulkheads](../../distributed-systems/circuit-breakers-retries-and-bulkheads.md)

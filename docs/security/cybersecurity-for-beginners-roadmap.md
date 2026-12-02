@@ -24,12 +24,12 @@ most common mistake to avoid making along the way.
   working correctly. Start with
   [How the Internet Moves Files](../architecture/how-the-internet-moves-files.md)
   and
-  [How DNS Resolution Actually Works](../cloud-devops/load-balancing-and-dns.md#how-dns-resolution-actually-works).
+  [How DNS Resolution Actually Works](../cloud-devops/aws/compute/load-balancing-and-dns.md#how-dns-resolution-actually-works).
 - **Operating systems and the command line, Linux specifically** —
   the overwhelming majority of security tooling (nmap, Metasploit,
   Wireshark's CLI cousin tcpdump) runs on and assumes comfort with a
   Linux command line. [Linux Fundamentals for
-  DevOps](../cloud-devops/linux-fundamentals-for-devops.md) covers the
+  DevOps](../cloud-devops/foundations/linux-fundamentals-for-devops.md) covers the
   genuinely transferable foundation — processes/signals, file
   permissions, the networking troubleshooting toolkit — even though it
   wasn't written with security specifically in mind.
@@ -121,7 +121,7 @@ most common mistake to avoid making along the way.
 - This isn't a unique failure mode to security — it's the exact same
   "depth over tools" gap this entire site is built around correcting
   everywhere else, from
-  [Docker](../cloud-devops/docker-production-images.md) to
+  [Docker](../cloud-devops/docker/docker-production-images.md) to
   [Database Types](../database/database-types-overview.md): knowing
   which command to run isn't the same as understanding the system
   underneath it, and a beginner who only learned the tool has nothing

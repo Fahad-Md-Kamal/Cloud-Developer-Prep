@@ -50,8 +50,8 @@ most senior loops regardless of specific role.
   store) the role actually needs.
 - Cloud/DevOps fundamentals proportional to the role — not every role
   needs deep AWS knowledge, but [AWS Accounts &
-  IAM](../cloud-devops/aws-accounts-and-iam.md) and
-  [DevOps Principles & Delivery](../cloud-devops/devops-principles-and-delivery.md)
+  IAM](../cloud-devops/aws/security-and-governance/aws-accounts-and-iam.md) and
+  [DevOps Principles & Delivery](../cloud-devops/foundations/devops-principles-and-delivery.md)
   are close to universal baseline knowledge today.
 
 ## Week 3: Specialization Focus

@@ -4,8 +4,8 @@ title: "Compliance & Security Frameworks"
 
 # Compliance & Security Frameworks
 
-[AWS Organizations & Control Tower](../cloud-devops/aws-organizations-and-control-tower.md)
-and [AWS Security & Compliance Services](../cloud-devops/aws-security-and-compliance-services.md)
+[AWS Organizations & Control Tower](../cloud-devops/aws/security-and-governance/aws-organizations-and-control-tower.md)
+and [AWS Security & Compliance Services](../cloud-devops/aws/security-and-governance/aws-security-and-compliance-services.md)
 already cover how AWS's own services help satisfy compliance
 requirements. This page covers the frameworks themselves — what each
 one actually audits, and the core distinction every one of them shares:

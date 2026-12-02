@@ -167,7 +167,7 @@ func main() {
   that instant, every single deploy.
 - This is the same `SIGTERM`-first, grace-period, forced-stop-after
   pattern covered generally in
-  [Linux Fundamentals for DevOps](../../cloud-devops/linux-fundamentals-for-devops.md#processes-signals)
+  [Linux Fundamentals for DevOps](../../cloud-devops/foundations/linux-fundamentals-for-devops.md#processes-signals)
   — Go's `http.Server.Shutdown` is just the application-level
   implementation of that same contract.
 - `signal.Notify` is how a Go program listens for OS signals at all —

@@ -5,10 +5,10 @@ title: "Cloud Security Fundamentals"
 # Cloud Security Fundamentals
 
 This site already has deep, AWS-specific security coverage — [AWS
-Security & Compliance Services](../cloud-devops/aws-security-and-compliance-services.md)
+Security & Compliance Services](../cloud-devops/aws/security-and-governance/aws-security-and-compliance-services.md)
 (WAF, Shield, GuardDuty, Inspector, Macie, Config),
-[VPC Security Groups & Flow Logs](../cloud-devops/vpc-security-groups-and-flow-logs.md),
-and [Encryption, Secrets & Identity Federation](../cloud-devops/kms-secrets-and-cognito.md).
+[VPC Security Groups & Flow Logs](../cloud-devops/aws/networking/vpc-security-groups-and-flow-logs.md),
+and [Encryption, Secrets & Identity Federation](../cloud-devops/aws/security-and-governance/kms-secrets-and-cognito.md).
 This page is the vendor-agnostic layer underneath all of that — the
 shared responsibility model every cloud provider operates on, and why
 most real cloud breaches trace back to misconfiguration, not a flaw in
@@ -19,7 +19,7 @@ the provider's own infrastructure.
 **Answer:**
 
 - The full mechanics of AWS's version are already covered in
-  [Shared Responsibility Model](../cloud-devops/aws-accounts-and-iam.md#shared-responsibility-model)
+  [Shared Responsibility Model](../cloud-devops/aws/security-and-governance/aws-accounts-and-iam.md#shared-responsibility-model)
   — the core idea, true across every major cloud provider, not just AWS:
   the provider secures the infrastructure **"of" the cloud** (physical
   data centers, host hardware, the virtualization layer); the customer
@@ -53,7 +53,7 @@ the provider's own infrastructure.
   misconfiguration drift is addressing the actual, dominant risk
   category directly, rather than a secondary concern.
 - AWS Config (already covered in
-  [AWS Security & Compliance Services](../cloud-devops/aws-security-and-compliance-services.md#aws-config-resource-configuration-compliance))
+  [AWS Security & Compliance Services](../cloud-devops/aws/security-and-governance/aws-security-and-compliance-services.md#aws-config-resource-configuration-compliance))
   is AWS's own native example of this category — the general CSPM
   concept, named here, is what that specific service is an instance of.
 
