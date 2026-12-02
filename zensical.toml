@@ -359,7 +359,14 @@ nav = [
           ] },
       ] },
       { "Kubernetes" = [
+          { "Architecture & Control Plane" = "cloud-devops/kubernetes/kubernetes-architecture.md" },
+          { "Workloads & Probes" = "cloud-devops/kubernetes/kubernetes-workloads-and-probes.md" },
+          { "Services, Ingress & DNS" = "cloud-devops/kubernetes/kubernetes-services-ingress-and-dns.md" },
+          { "Config, Secrets & Storage" = "cloud-devops/kubernetes/kubernetes-config-and-storage.md" },
           { "Helm" = "cloud-devops/kubernetes/helm-packaging-kubernetes-apps.md" },
+          { "Scheduling & Autoscaling" = "cloud-devops/kubernetes/kubernetes-scheduling-and-autoscaling.md" },
+          { "Security & RBAC" = "cloud-devops/kubernetes/kubernetes-security-rbac-and-policies.md" },
+          { "Troubleshooting" = "cloud-devops/kubernetes/troubleshooting-kubernetes.md" },
       ] },
       { "GitOps" = [
           { "GitOps Fundamentals" = "cloud-devops/gitops/gitops-fundamentals.md" },

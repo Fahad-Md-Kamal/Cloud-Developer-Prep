@@ -612,8 +612,15 @@ mistakes and fixes kept in as teaching material.
         - [SAA-C03 Exam Prep: Domain Review Index](cloud-devops/aws/exam-prep/saa-c03-exam-prep-index.md)
         - [SAA-C03 Practice Quiz](cloud-devops/aws/exam-prep/saa-c03-practice-quiz.md)
 - **Kubernetes**
+    - [Architecture & Control Plane](cloud-devops/kubernetes/kubernetes-architecture.md) — control plane, nodes, etcd, the reconciliation loop
+    - [Workloads & Probes](cloud-devops/kubernetes/kubernetes-workloads-and-probes.md) — Pods, Deployments, StatefulSets, Jobs, probes, graceful shutdown
+    - [Services, Ingress & DNS](cloud-devops/kubernetes/kubernetes-services-ingress-and-dns.md) — Services, kube-proxy, CoreDNS, Ingress and Gateway API, NetworkPolicy
+    - [Config, Secrets & Storage](cloud-devops/kubernetes/kubernetes-config-and-storage.md) — ConfigMaps, Secrets, PV/PVC/StorageClass, CSI
     - [Helm](cloud-devops/kubernetes/helm-packaging-kubernetes-apps.md) —
       charts, releases, rollback, chart repositories
+    - [Scheduling & Autoscaling](cloud-devops/kubernetes/kubernetes-scheduling-and-autoscaling.md) — requests and limits, taints, affinity, PDBs, HPA, Karpenter
+    - [Security & RBAC](cloud-devops/kubernetes/kubernetes-security-rbac-and-policies.md) — API request pipeline, RBAC, Pod Security, admission policy
+    - [Troubleshooting](cloud-devops/kubernetes/troubleshooting-kubernetes.md) — Pod states, events, kubectl debug, node problems, upgrades
 - **GitOps**
     - [GitOps Fundamentals](cloud-devops/gitops/gitops-fundamentals.md) —
       pull-based deployment, secrets handling, promotion workflows

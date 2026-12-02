@@ -72,21 +72,28 @@ any relative link resolves; there's no docs-root-relative shortcut.
 
 ## Animated "live traffic" diagrams
 
-For a process or request flow, use an animated SVG where a packet travels
-hop by hop (see the Docker and API gateway pages for examples). Static
-SVG stays right for structure or side-by-side comparisons.
+For a flow, use an animated SVG where packets travel hop by hop (see the
+Docker, VPC, API gateway and Kubernetes pages). Static SVG stays right
+for structure or side-by-side comparisons.
 
-- **Generator:** `scripts/flowgen.py`. Small working example:
+- **Generator:** `scripts/flowgen.py`. Working example:
   `python3 scripts/example_flow_diagram.py` prints an `<svg>` to paste
   into a page, with a blank line before and after it.
+- **Two modes:**
+    - **`stream()` (preferred for flows):** every flow loops at once, with
+      several packets each, in its own color. Nodes ring in the color of
+      the flow that reaches them. Add a `legend()` that names each color.
+    - **`packet()` + `caption()` (for ordered stories):** one packet at a
+      time on a shared timeline, with captions. Use it when order is the
+      point (a rolling update, a startup sequence).
 - **How it works:** SMIL only (`<animateMotion>`, `<animate>`), no CSS or
-  JS. Each packet follows waypoints, nodes light up on arrival, captions
-  swap over time, and everything loops on one shared cycle length.
+  JS. Packets follow waypoints, labels can change along the path, and
+  dashed links flow.
 - **Raw-HTML rules apply:** no `<style>` tag, no blank lines, no HTML
   comments inside the SVG (see CLAUDE.md section 7). The generator's
   output already follows them.
 - **Check it:** `zensical build --clean` does not play animations, so
-  preview with `zensical serve` and watch the loop once.
+  preview with `zensical serve` and watch a few loops.
 
 ## Verify before pushing
 

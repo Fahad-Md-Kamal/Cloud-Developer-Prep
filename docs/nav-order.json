@@ -908,8 +908,36 @@
     "url": "cloud-devops/aws/exam-prep/saa-c03-practice-quiz/"
   },
   {
+    "title": "Architecture & Control Plane",
+    "url": "cloud-devops/kubernetes/kubernetes-architecture/"
+  },
+  {
+    "title": "Workloads & Probes",
+    "url": "cloud-devops/kubernetes/kubernetes-workloads-and-probes/"
+  },
+  {
+    "title": "Services, Ingress & DNS",
+    "url": "cloud-devops/kubernetes/kubernetes-services-ingress-and-dns/"
+  },
+  {
+    "title": "Config, Secrets & Storage",
+    "url": "cloud-devops/kubernetes/kubernetes-config-and-storage/"
+  },
+  {
     "title": "Helm",
     "url": "cloud-devops/kubernetes/helm-packaging-kubernetes-apps/"
+  },
+  {
+    "title": "Scheduling & Autoscaling",
+    "url": "cloud-devops/kubernetes/kubernetes-scheduling-and-autoscaling/"
+  },
+  {
+    "title": "Security & RBAC",
+    "url": "cloud-devops/kubernetes/kubernetes-security-rbac-and-policies/"
+  },
+  {
+    "title": "Troubleshooting",
+    "url": "cloud-devops/kubernetes/troubleshooting-kubernetes/"
   },
   {
     "title": "GitOps Fundamentals",

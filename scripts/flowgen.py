@@ -39,6 +39,10 @@ class Diagram:
         self.packets = []
         self.caps = []
         self.dyn = []      # misc animated elements
+        self.capdefs = []  # captions, resolved at render time
+        self.fring = []    # colored rings made by streams
+        self.y0 = 0        # crop: top of the visible area
+        self._infl = {}
 
     # ---------- static ----------
     def raw(self, s): self.back.append(s)
@@ -63,8 +67,8 @@ class Diagram:
         self.links.append((pts, color))
 
     # ---------- animated ----------
-    def opacity_anim(self, wins, e=0.25):
-        D = self.D
+    def opacity_anim(self, wins, e=0.25, period=None):
+        D = period or self.D
         kt, vs = [0.0], [0]
         for t0, t1 in wins:
             t0 = max(0.0, t0); t1 = min(D, t1)
@@ -74,11 +78,11 @@ class Diagram:
                 kt.append(tt); vs.append(v)
         kt.append(1.0); vs.append(0)
         return (f'<animate attributeName="opacity" values="{";".join(str(v) for v in vs)}" '
-                f'keyTimes="{";".join(n(k) for k in kt)}" dur="{n(self.D)}s" repeatCount="indefinite"/>')
+                f'keyTimes="{";".join(n(k) for k in kt)}" dur="{n(D)}s" repeatCount="indefinite"/>')
 
     def caption(self, x, y, t0, t1, text, size=13, color="#1a1a1a"):
-        self.caps.append(f'<text x="{n(x)}" y="{n(y)}" text-anchor="middle" font-size="{size}" font-weight="bold" fill="{color}" opacity="0">'
-                         f'{self.opacity_anim([(t0, t1)], e=0.2)}{esc(text)}</text>')
+        # Stored now, resolved in render(): a caption never overlaps the next one at the same spot.
+        self.capdefs.append((x, y, t0, t1, text, size, color))
 
     def status(self, x, y, segs, size=12):
         # segs: (t0, t1, text, color)
@@ -92,12 +96,66 @@ class Diagram:
         self.caps.append(f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="{rx}" fill="{color}"{st} opacity="0">'
                          f'{self.opacity_anim([(t0, t1)], e=0.3)}</rect>')
 
-    def bar(self, x, y, w, h, color, t0, t1):
+    def bar(self, x, y, w, h, color, t0, t1, opacity=1.0, rx=3):
         D = self.D
         kt = [0, t0 / D, t1 / D, 0.985, 1.0]
         vs = [0, 0, w, w, 0]
-        self.caps.append(f'<rect x="{n(x)}" y="{n(y)}" width="0" height="{n(h)}" rx="3" fill="{color}">'
+        self.caps.append(f'<rect x="{n(x)}" y="{n(y)}" width="0" height="{n(h)}" rx="{rx}" fill="{color}" fill-opacity="{n(opacity)}">'
                          f'<animate attributeName="width" values="{";".join(n(v) for v in vs)}" keyTimes="{";".join(n(k) for k in kt)}" dur="{n(D)}s" repeatCount="indefinite"/></rect>')
+
+    def stream(self, pts, speed, color, labels=None, count=3, gap=0.8, offset=0.0, marks=None, r=7):
+        """A continuous flow: `count` packets travel the path, all looping at once.
+        Use several streams with different colors to show everything moving together.
+        labels: [(waypoint_index, text), ...] - the label changes when a packet passes that waypoint.
+        marks:  {waypoint_index: node_key} - the node rings in this flow's color on each arrival."""
+        cum = self.seglen(pts)
+        total = cum[-1]
+        move = total / speed
+        T = move + gap
+        Tc = T / count
+        m = move / T
+        f = min(0.25, move * 0.08) / T
+        path = "M" + " L".join(f"{n(x)} {n(y)}" for x, y in pts)
+        for i in range(count):
+            begin = -(offset + i * Tc)
+            g = [f'<g opacity="0"><animateMotion dur="{n(T)}s" begin="{n(begin)}s" repeatCount="indefinite" calcMode="linear" '
+                 f'keyPoints="0;1;1" keyTimes="0;{n(m)};1" path="{path}"/>',
+                 f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;{n(f)};{n(m - f)};{n(m)};1" dur="{n(T)}s" begin="{n(begin)}s" repeatCount="indefinite"/>',
+                 f'<circle r="{r}" fill="{color}" stroke="#ffffff" stroke-width="2"/>']
+            if labels and i == 0:
+                for k, (idx, text) in enumerate(labels):
+                    a = 0.0 if k == 0 else cum[idx] / speed
+                    b = move if k + 1 == len(labels) else cum[labels[k + 1][0]] / speed
+                    g.append(f'<text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" '
+                             f'paint-order="stroke" opacity="0">{self.opacity_anim([(a, b)], e=0.1, period=T).replace("<animate ", f"<animate begin=\"{n(begin)}s\" ", 1)}{esc(text)}</text>')
+            g.append("</g>")
+            self.packets.append("".join(g))
+        if marks:
+            for idx, key in marks.items():
+                ta = cum[idx] / speed
+                st = (ta - offset) % Tc
+                w = [(st - 0.2, st + 0.8)]
+                if w[0][0] < 0: w = [(0, st + 0.8), (Tc + st - 0.2, Tc)]
+                elif w[0][1] > Tc: w = [(st - 0.2, Tc), (0, st + 0.8 - Tc)]
+                x, y, wd, h, rx = self.rings[key][:5]
+                k = self._infl.get(key, 0); self._infl[key] = k + 1
+                self.fring.append((x - 2 * k, y - 2 * k, wd + 4 * k, h + 4 * k, rx + k, color, w, Tc))
+        return T
+
+    def crop(self, y0):
+        """Hide the empty band above y0 (the viewBox starts there)."""
+        self.y0 = y0
+
+    def legend(self, cx, y, items, size=11):
+        widths = [16 + len(t) * size * 0.56 + 18 for _, t in items]
+        x = cx - sum(widths) / 2
+        for (color, text), wd in zip(items, widths):
+            self.back.append(f'<circle cx="{n(x + 6)}" cy="{n(y - 4)}" r="6" fill="{color}" stroke="#ffffff" stroke-width="1.5"/>')
+            self.text(x + 16, y, text, size, anchor="start")
+            x += wd
+
+    def seglen_placeholder(self):
+        return None
 
     @staticmethod
     def seglen(pts):
@@ -136,7 +194,7 @@ class Diagram:
 
     def render(self):
         D = self.D
-        out = [f'<svg viewBox="0 0 {self.w} {self.h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(self.label)}" '
+        out = [f'<svg viewBox="0 {self.y0} {self.w} {self.h - self.y0}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(self.label)}" '
                f'style="width:100%;max-width:{self.maxw}px;height:auto;{FONT}">']
         out += self.back
         for pts, color in self.links:
@@ -155,6 +213,19 @@ class Diagram:
                     merged.append((a, b))
             out.append(f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="{rx}" fill="none" stroke="{color}" stroke-width="4" opacity="0">'
                        f'{self.opacity_anim(merged, e=0.2)}</rect>')
+        for (x, y, w, h, rx, color, wins, per) in self.fring:
+            out.append(f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="{rx}" fill="none" stroke="{color}" stroke-width="4" opacity="0">'
+                       f'{self.opacity_anim(wins, e=0.2, period=per)}</rect>')
+        groups = {}
+        for c in self.capdefs:
+            groups.setdefault((c[0], c[1]), []).append(c)
+        for (x, y), items in groups.items():
+            items.sort(key=lambda c: c[2])
+            for i, (cx, cy, t0, t1, text, size, color) in enumerate(items):
+                if i + 1 < len(items):
+                    t1 = min(t1, items[i + 1][2])
+                out.append(f'<text x="{n(cx)}" y="{n(cy)}" text-anchor="middle" font-size="{size}" font-weight="bold" fill="{color}" opacity="0">'
+                           f'{self.opacity_anim([(t0, t1)], e=0.2)}{esc(text)}</text>')
         out += self.caps
         out += self.packets
         out.append("</svg>")
