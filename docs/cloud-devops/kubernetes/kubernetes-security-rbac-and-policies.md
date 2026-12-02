@@ -13,7 +13,22 @@ the front door) and [Container Security Hardening](../docker/container-security-
 ## 1. "What happens to a request before it changes anything?"
 
 <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of Kubernetes API requests: a valid request passes all four gates while rejected requests stop at authentication, authorization or admission and the error returns to the client, all at once" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
-<text x="450" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Rejected requests send an error back to the client along the colored return lanes</text>
+<circle cx="138.52" cy="278" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="345" cy="278" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="483.72" cy="278" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="634.76" cy="278" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M110 172 L140 172" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M280 172 L300 172" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M440 172 L460 172" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M600 172 L620 172" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M760 172 L790 172" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M210 140 L210 118 L60 118 L60 140" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M370 140 L370 98 L60 98 L60 140" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M690 140 L690 78 L60 78 L60 140" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M60 172 L210 172 L370 172 L530 172 L690 172 L840 172" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M60 158 L210 158 L210 118 L60 118 L60 140" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M60 165 L210 165 L370 165 L370 98 L60 98 L60 140" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M60 186 L210 186 L370 186 L530 186 L690 186 L690 78 L60 78 L60 140" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="10" y="140" width="100" height="64" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="60" y="167.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Client</text>
 <text x="60" y="184.5" text-anchor="middle" font-size="11" fill="#1a1a1a">kubectl, a Pod</text>
@@ -32,32 +47,17 @@ the front door) and [Container Security Hardening](../docker/container-security-
 <rect x="790" y="140" width="100" height="64" rx="8" fill="#fff4e0" stroke="#b9822f"/>
 <text x="840" y="167.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">etcd</text>
 <text x="840" y="184.5" text-anchor="middle" font-size="11" fill="#1a1a1a">stored</text>
+<text x="450" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Rejected requests send an error back to the client along the colored return lanes</text>
 <text x="218" y="113" text-anchor="start" font-size="11" font-weight="bold" fill="#a02622">401</text>
 <text x="378" y="93" text-anchor="start" font-size="11" font-weight="bold" fill="#a8610d">403 no RBAC rule</text>
 <text x="698" y="73" text-anchor="start" font-size="11" font-weight="bold" fill="#6c2e85">403 blocked by policy</text>
 <text x="210" y="232" text-anchor="middle" font-size="11" font-weight="bold" fill="#a02622">401 stops here</text>
 <text x="370" y="232" text-anchor="middle" font-size="11" font-weight="bold" fill="#a8610d">403 stops here</text>
 <text x="690" y="232" text-anchor="middle" font-size="11" font-weight="bold" fill="#6c2e85">403 stops here</text>
-<circle cx="138.52" cy="278" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="148.52" y="282" text-anchor="start" font-size="11" fill="#1a1a1a">valid request (reaches etcd)</text>
-<circle cx="345" cy="278" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="355" y="282" text-anchor="start" font-size="11" fill="#1a1a1a">no valid identity</text>
-<circle cx="483.72" cy="278" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
 <text x="493.72" y="282" text-anchor="start" font-size="11" fill="#1a1a1a">not allowed by RBAC</text>
-<circle cx="634.76" cy="278" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
 <text x="644.76" y="282" text-anchor="start" font-size="11" fill="#1a1a1a">blocked by policy</text>
-<path d="M110 172 L140 172" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M280 172 L300 172" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M440 172 L460 172" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M600 172 L620 172" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M760 172 L790 172" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M210 140 L210 118 L60 118 L60 140" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M370 140 L370 98 L60 98 L60 140" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M690 140 L690 78 L60 78 L60 140" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M60 172 L210 172 L370 172 L530 172 L690 172 L840 172" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M60 158 L210 158 L210 118 L60 118 L60 140" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M60 165 L210 165 L370 165 L370 98 L60 98 L60 140" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M60 186 L210 186 L370 186 L530 186 L690 186 L690 78 L60 78 L60 140" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="137" y="137" width="146" height="70" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4208;0.509;0.7738;0.862;1" dur="2.2667s" repeatCount="indefinite"/></rect>
 <rect x="297" y="137" width="146" height="70" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0;0.0882;0.3167;0.405;0.9638;1;1;1;1" dur="2.2667s" repeatCount="indefinite"/></rect>
 <rect x="457" y="137" width="146" height="70" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5068;0.595;0.8597;0.948;1" dur="2.2667s" repeatCount="indefinite"/></rect>

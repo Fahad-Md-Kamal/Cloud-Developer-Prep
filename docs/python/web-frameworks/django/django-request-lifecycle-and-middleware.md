@@ -42,6 +42,23 @@ does not listen on a network port itself.
 ## 2. "What are the steps from request to response?"
 
 <svg viewBox="0 40 900 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a Django request: requests flow through the proxy, app server, middleware, URL resolver and view to the database while responses, early exits, errors and static files move at the same time" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<circle cx="38.36" cy="316" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="170.92" cy="316" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="321.96" cy="316" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="565.4" cy="316" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="747.24" cy="316" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M100 187 L128 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M228 187 L248 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M352 187 L372 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M504 187 L522 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M626 187 L646 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M750 187 L770 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M438 150 L438 100 L54 100 L54 150" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M698 150 L698 70 L54 70 L54 150" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M54 172 L178 172 L300 172 L438 172 L574 172 L698 172 L830 172" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M830 204 L698 204 L438 204 L300 204 L178 204 L54 204" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M54 236 L178 236 L54 236" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M70 150 L70 100 L454 100 L454 150" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="8" y="150" width="92" height="74" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="54" y="182.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Client</text>
 <text x="54" y="199.5" text-anchor="middle" font-size="11" fill="#1a1a1a">browser</text>
@@ -66,29 +83,12 @@ does not listen on a network port itself.
 <text x="830" y="199.5" text-anchor="middle" font-size="11" fill="#1a1a1a">ORM queries</text>
 <text x="446" y="94" text-anchor="start" font-size="11" font-weight="bold" fill="#a8610d">early response: cache hit, login redirect, CSRF failure</text>
 <text x="706" y="64" text-anchor="start" font-size="11" font-weight="bold" fill="#6c2e85">uncaught error: 500 page</text>
-<circle cx="38.36" cy="316" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="48.36" y="320" text-anchor="start" font-size="11" fill="#1a1a1a">request going in</text>
-<circle cx="170.92" cy="316" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="180.92" y="320" text-anchor="start" font-size="11" fill="#1a1a1a">response coming out</text>
-<circle cx="321.96" cy="316" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
 <text x="331.96" y="320" text-anchor="start" font-size="11" fill="#1a1a1a">static file (never reaches Django)</text>
-<circle cx="565.4" cy="316" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
 <text x="575.4" y="320" text-anchor="start" font-size="11" fill="#1a1a1a">middleware answers early</text>
-<circle cx="747.24" cy="316" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
 <text x="757.24" y="320" text-anchor="start" font-size="11" fill="#1a1a1a">unhandled error</text>
 <text x="450" y="346" text-anchor="middle" font-size="11" fill="#555">Middleware wraps the view: each layer sees the request on the way in and the response on the way out.</text>
-<path d="M100 187 L128 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M228 187 L248 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M352 187 L372 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M504 187 L522 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M626 187 L646 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M750 187 L770 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M438 150 L438 100 L54 100 L54 150" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M698 150 L698 70 L54 70 L54 150" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M54 172 L178 172 L300 172 L438 172 L574 172 L698 172 L830 172" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M830 204 L698 204 L438 204 L300 204 L178 204 L54 204" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M54 236 L178 236 L54 236" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M70 150 L70 100 L454 100 L454 150" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="125" y="147" width="106" height="80" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3634;0.4418;0.677;0.7553;1" dur="2.5515s" repeatCount="indefinite"/></rect>
 <rect x="245" y="147" width="110" height="80" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.7981;0.8765;0.9216;1;1;1;1;1;1" dur="2.5515s" repeatCount="indefinite"/></rect>
 <rect x="369" y="147" width="138" height="80" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2898;0.3682;0.6033;0.6817;1" dur="2.5515s" repeatCount="indefinite"/></rect>

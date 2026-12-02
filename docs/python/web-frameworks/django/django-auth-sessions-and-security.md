@@ -77,6 +77,21 @@ AUTH_USER_MODEL = "accounts.User"
 ## 3. "How do sessions work, and where is the data?"
 
 <svg viewBox="0 20 900 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of Django login and sessions: a login creates a session and a cookie while later requests use the cookie to find the user, all at once" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<circle cx="33.68" cy="374" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="147.76" cy="374" r="6" fill="#17a2b8" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="304.96" cy="374" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="419.04" cy="374" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="588.56" cy="374" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="702.64" cy="374" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M120 187 L230 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M420 165 L560 72" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M420 210 L560 302" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M65 172 L325 172 L660 72" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M640 100 L420 178" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M400 205 L660 295" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M325 224 L325 252 L65 252 L65 224" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M65 200 L325 200 L660 318" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M640 285 L400 215" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="10" y="150" width="110" height="74" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="65" y="182.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Browser</text>
 <text x="65" y="199.5" text-anchor="middle" font-size="11" fill="#1a1a1a">holds the cookie</text>
@@ -92,27 +107,12 @@ AUTH_USER_MODEL = "accounts.User"
 <text x="660" y="314.5" text-anchor="middle" font-size="11" fill="#1a1a1a">database or cache</text>
 <text x="325" y="276" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e7d4f">the cookie travels back to the browser</text>
 <text x="450" y="352" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">request.user is now alice. The cookie holds only a random ID. The data stays on the server.</text>
-<circle cx="33.68" cy="374" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="43.68" y="378" text-anchor="start" font-size="11" fill="#1a1a1a">login request</text>
-<circle cx="147.76" cy="374" r="6" fill="#17a2b8" stroke="#ffffff" stroke-width="1.5"/>
 <text x="157.76" y="378" text-anchor="start" font-size="11" fill="#1a1a1a">credentials accepted</text>
-<circle cx="304.96" cy="374" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
 <text x="314.96" y="378" text-anchor="start" font-size="11" fill="#1a1a1a">session saved</text>
-<circle cx="419.04" cy="374" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="429.04" y="378" text-anchor="start" font-size="11" fill="#1a1a1a">cookie sent to browser</text>
-<circle cx="588.56" cy="374" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
 <text x="598.56" y="378" text-anchor="start" font-size="11" fill="#1a1a1a">later request</text>
-<circle cx="702.64" cy="374" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
 <text x="712.64" y="378" text-anchor="start" font-size="11" fill="#1a1a1a">user found from session</text>
-<path d="M120 187 L230 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M420 165 L560 72" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M420 210 L560 302" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M65 172 L325 172 L660 72" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M640 100 L420 178" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M400 205 L660 295" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M325 224 L325 252 L65 252 L65 224" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M65 200 L325 200 L660 318" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M640 285 L400 215" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="227" y="147" width="196" height="80" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6615;0.7226;0.9061;0.9672;1" dur="3.2709s" repeatCount="indefinite"/></rect>
 <rect x="557" y="37" width="206" height="70" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6331;0.6943;0.8777;0.9389;1" dur="3.2709s" repeatCount="indefinite"/></rect>
 <rect x="557" y="267" width="206" height="70" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0;0.1081;0.4056;0.5137;0.9733;1;1;1;1" dur="1.8506s" repeatCount="indefinite"/></rect>

@@ -17,7 +17,19 @@ virtual switch on the host by a virtual cable.
 
 <svg viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of container networking: an outbound request with NAT, its reply, an inbound published-port request and container to container traffic, all at once" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
 <rect x="4" y="4" width="764" height="300" rx="10" fill="#fafafa" stroke="#bbb"/>
-<text x="20" y="26" text-anchor="start" font-size="13" font-weight="bold" fill="#1a1a1a">Docker host</text>
+<circle cx="66.16" cy="326" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="328.08" cy="326" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="423.68" cy="326" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="642.48" cy="326" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M105 126 L105 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M305 126 L305 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M380 214 L440 214" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M600 214 L640 214" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M736 214 L780 214" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M105 88 L105 205 L520 205 L688 205 L818 205" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M818 223 L688 223 L520 223 L105 223 L105 100" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M818 232 L688 232 L520 232 L305 232 L305 88" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M130 126 L130 214 L280 214 L280 126" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="30" y="50" width="150" height="76" rx="8" fill="#fff4e0" stroke="#b9822f"/>
 <text x="105" y="83.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Container A</text>
 <text x="105" y="100.5" text-anchor="middle" font-size="11" fill="#1a1a1a">eth0 172.17.0.2</text>
@@ -36,26 +48,14 @@ virtual switch on the host by a virtual cable.
 <text x="688" y="226.5" text-anchor="middle" font-size="11" fill="#1a1a1a">203.0.113.10</text>
 <rect x="780" y="180" width="76" height="68" rx="8" fill="#ffffff" stroke="#555"/>
 <text x="818" y="218" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Internet</text>
+<text x="20" y="26" text-anchor="start" font-size="13" font-weight="bold" fill="#1a1a1a">Docker host</text>
 <text x="112" y="162" text-anchor="start" font-size="10" fill="#4a6fa5">veth</text>
 <text x="312" y="162" text-anchor="start" font-size="10" fill="#4a6fa5">veth</text>
-<circle cx="66.16" cy="326" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="76.16" y="330" text-anchor="start" font-size="11" fill="#1a1a1a">A sends out (source rewritten by NAT)</text>
-<circle cx="328.08" cy="326" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
 <text x="338.08" y="330" text-anchor="start" font-size="11" fill="#1a1a1a">reply to A</text>
-<circle cx="423.68" cy="326" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="433.68" y="330" text-anchor="start" font-size="11" fill="#1a1a1a">request to published port 8080</text>
-<circle cx="642.48" cy="326" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
 <text x="652.48" y="330" text-anchor="start" font-size="11" fill="#1a1a1a">A talks to B (no NAT)</text>
 <text x="430" y="354" text-anchor="middle" font-size="11" fill="#555">All four flows run at the same time. Colors show which flow a packet belongs to.</text>
-<path d="M105 126 L105 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M305 126 L305 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M380 214 L440 214" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M600 214 L640 214" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M736 214 L780 214" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M105 88 L105 205 L520 205 L688 205 L818 205" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M818 223 L688 223 L520 223 L105 223 L105 100" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M818 232 L688 232 L520 232 L305 232 L305 88" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M130 126 L130 214 L280 214 L280 126" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="27" y="47" width="156" height="82" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0;0.0702;0.2106;0.2809;0.9298;1;1;1;1" dur="2.8485s" repeatCount="indefinite"/></rect>
 <rect x="437" y="167" width="166" height="94" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6277;0.6979;0.9085;0.9787;1" dur="2.8485s" repeatCount="indefinite"/></rect>
 <rect x="777" y="177" width="82" height="74" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5787;0.6489;0.8596;0.9298;1" dur="2.8485s" repeatCount="indefinite"/></rect>

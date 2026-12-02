@@ -141,6 +141,26 @@ def test_status_choices(status):
 ## 5. "How do I run tests in parallel?"
 
 <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of parallel Django tests: each worker runs tests inside transactions against its own test database at the same time" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<circle cx="87.64" cy="296" r="6" fill="#17a2b8" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="257.16" cy="296" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="389.72" cy="296" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="522.28" cy="296" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="654.84" cy="296" r="6" fill="#7a7a7a" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M140 167 L260 67" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M430 67 L600 67" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M140 167 L260 167" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M430 167 L600 167" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M140 167 L260 267" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M430 267 L600 267" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M75 167 L345 67" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M345 55 L700 55" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M700 80 L345 80" fill="none" stroke="#7a7a7a" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M75 167 L345 167" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M345 155 L700 155" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M700 180 L345 180" fill="none" stroke="#7a7a7a" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M75 167 L345 267" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M345 255 L700 255" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M700 280 L345 280" fill="none" stroke="#7a7a7a" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="10" y="130" width="130" height="74" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="75" y="162.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">pytest -n 3</text>
 <text x="75" y="179.5" text-anchor="middle" font-size="11" fill="#1a1a1a">xdist controller</text>
@@ -163,31 +183,11 @@ def test_status_choices(status):
 <text x="700" y="262.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">test_db_gw2</text>
 <text x="700" y="279.5" text-anchor="middle" font-size="11" fill="#1a1a1a">own copy of the schema</text>
 <text x="450" y="322" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Each test runs in a transaction that is rolled back, so tests never see each other's data.</text>
-<circle cx="87.64" cy="296" r="6" fill="#17a2b8" stroke="#ffffff" stroke-width="1.5"/>
 <text x="97.64" y="300" text-anchor="start" font-size="11" fill="#1a1a1a">work handed to workers</text>
-<circle cx="257.16" cy="296" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="267.16" y="300" text-anchor="start" font-size="11" fill="#1a1a1a">worker 0 queries</text>
-<circle cx="389.72" cy="296" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="399.72" y="300" text-anchor="start" font-size="11" fill="#1a1a1a">worker 1 queries</text>
-<circle cx="522.28" cy="296" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
 <text x="532.28" y="300" text-anchor="start" font-size="11" fill="#1a1a1a">worker 2 queries</text>
-<circle cx="654.84" cy="296" r="6" fill="#7a7a7a" stroke="#ffffff" stroke-width="1.5"/>
 <text x="664.84" y="300" text-anchor="start" font-size="11" fill="#1a1a1a">rollback (data erased)</text>
-<path d="M140 167 L260 67" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M430 67 L600 67" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M140 167 L260 167" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M430 167 L600 167" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M140 167 L260 267" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M430 267 L600 267" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M75 167 L345 67" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M345 55 L700 55" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M700 80 L345 80" fill="none" stroke="#7a7a7a" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M75 167 L345 167" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M345 155 L700 155" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M700 180 L345 180" fill="none" stroke="#7a7a7a" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M75 167 L345 267" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M345 255 L700 255" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M700 280 L345 280" fill="none" stroke="#7a7a7a" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="257" y="27" width="176" height="80" rx="10" fill="none" stroke="#17a2b8" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.647;0.7058;0.8823;0.9412;1" dur="3.3994s" repeatCount="indefinite"/></rect>
 <rect x="597" y="27" width="206" height="80" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5056;0.5955;0.8652;0.9551;1" dur="2.225s" repeatCount="indefinite"/></rect>
 <rect x="257" y="127" width="176" height="80" rx="10" fill="none" stroke="#17a2b8" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4769;0.5385;0.7231;0.7846;1" dur="3.25s" repeatCount="indefinite"/></rect>

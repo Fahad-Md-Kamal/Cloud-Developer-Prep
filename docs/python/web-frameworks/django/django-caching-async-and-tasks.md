@@ -23,6 +23,15 @@ deep dive. Builds on the
 ## 1. "How does caching work in Django?"
 
 <svg viewBox="0 30 900 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of Django caching: cache hits return quickly while misses go to the database and fill the cache, and a stampede of requests can hit the database together" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<circle cx="180.16" cy="388" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="312.72" cy="388" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="537.68" cy="388" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M120 187 L210 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M360 170 L520 85" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M360 205 L520 285" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M65 172 L285 172 L610 80 L305 172 L65 172" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M65 200 L285 200 L610 100 L300 200 L610 285 L320 205 L610 112 L285 205 L65 205" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M285 215 L610 270" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="10" y="150" width="110" height="74" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="65" y="191" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Browser</text>
 <rect x="210" y="150" width="150" height="74" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
@@ -36,18 +45,9 @@ deep dive. Builds on the
 <text x="610" y="297.5" text-anchor="middle" font-size="11" fill="#1a1a1a">slow, expensive query</text>
 <text x="610" y="345" text-anchor="middle" font-size="11" font-weight="bold" fill="#6c2e85">Stampede: when a hot key expires, many requests miss together</text>
 <text x="610" y="362" text-anchor="middle" font-size="11" fill="#555">and all hit the database. Use locks or a refresh before expiry.</text>
-<circle cx="180.16" cy="388" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="190.16" y="392" text-anchor="start" font-size="11" fill="#1a1a1a">cache hit (fast)</text>
-<circle cx="312.72" cy="388" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
 <text x="322.72" y="392" text-anchor="start" font-size="11" fill="#1a1a1a">cache miss: compute, then store</text>
-<circle cx="537.68" cy="388" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
 <text x="547.68" y="392" text-anchor="start" font-size="11" fill="#1a1a1a">stampede on an expired key</text>
-<path d="M120 187 L210 187" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M360 170 L520 85" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M360 205 L520 285" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M65 172 L285 172 L610 80 L305 172 L65 172" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M65 200 L285 200 L610 100 L300 200 L610 285 L320 205 L610 112 L285 205 L65 205" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M285 215 L610 270" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="207" y="147" width="156" height="80" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4948;0.5554;0.7372;0.7977;1" dur="3.301s" repeatCount="indefinite"/></rect>
 <rect x="517" y="47" width="186" height="76" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3475;0.4081;0.5899;0.6505;1" dur="3.301s" repeatCount="indefinite"/></rect>
 <rect x="205" y="145" width="160" height="84" rx="11" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0714;0.0908;0.1492;0.1687;1" dur="10.2776s" repeatCount="indefinite"/></rect>

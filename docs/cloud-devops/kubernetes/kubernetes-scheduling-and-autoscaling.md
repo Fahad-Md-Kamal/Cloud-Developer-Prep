@@ -18,34 +18,9 @@ requests, limits and HPA are in
 ## 1. "How does the scheduler pick a node?"
 
 <svg viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of the Kubernetes scheduler: it checks every node at once, drops those that cannot run the Pod, scores the rest and binds the Pod to the winner" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
-<rect x="20" y="60" width="190" height="70" rx="8" fill="#fff4e0" stroke="#b9822f"/>
-<text x="115" y="90.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Pending Pod</text>
-<text x="115" y="107.5" text-anchor="middle" font-size="11" fill="#1a1a1a">needs 500m CPU</text>
-<rect x="20" y="180" width="190" height="80" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
-<text x="115" y="215.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Scheduler</text>
-<text x="115" y="232.5" text-anchor="middle" font-size="11" fill="#1a1a1a">filter, then score</text>
-<rect x="380" y="60" width="240" height="62" rx="8" fill="#fbd6d3" stroke="#d9534f"/>
-<text x="500" y="86.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">node-1</text>
-<text x="500" y="103.5" text-anchor="middle" font-size="11" fill="#1a1a1a">taint gpu=true:NoSchedule</text>
-<text x="760" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#a02622">filtered: untolerated taint</text>
-<rect x="380" y="145" width="240" height="62" rx="8" fill="#fbd6d3" stroke="#d9534f"/>
-<text x="500" y="171.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">node-2</text>
-<text x="500" y="188.5" text-anchor="middle" font-size="11" fill="#1a1a1a">200m CPU free</text>
-<text x="760" y="181" text-anchor="middle" font-size="12" font-weight="bold" fill="#a02622">filtered: not enough CPU</text>
-<rect x="380" y="230" width="240" height="62" rx="8" fill="#d6f1e1" stroke="#3f8f5a"/>
-<text x="500" y="256.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">node-3</text>
-<text x="500" y="273.5" text-anchor="middle" font-size="11" fill="#1a1a1a">zone a, 1.5 CPU free</text>
-<text x="760" y="266" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d4f">score 62</text>
-<rect x="380" y="315" width="240" height="62" rx="8" fill="#d6f1e1" stroke="#3f8f5a"/>
-<text x="500" y="341.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">node-4</text>
-<text x="500" y="358.5" text-anchor="middle" font-size="11" fill="#1a1a1a">zone b, 2 CPU free</text>
-<text x="760" y="351" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d4f">score 88: WINNER</text>
 <circle cx="214.04" cy="401" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
-<text x="224.04" y="405" text-anchor="start" font-size="11" fill="#1a1a1a">checked and dropped</text>
 <circle cx="365.08" cy="401" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
-<text x="375.08" y="405" text-anchor="start" font-size="11" fill="#1a1a1a">checked and scored</text>
 <circle cx="509.96" cy="401" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
-<text x="519.96" y="405" text-anchor="start" font-size="11" fill="#1a1a1a">chosen: Pod is bound here</text>
 <path d="M115 130 L115 180" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <path d="M210 220 L380 91" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <path d="M210 220 L380 176" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
@@ -55,6 +30,31 @@ requests, limits and HPA are in
 <path d="M115 220 L500 176" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <path d="M115 220 L500 261" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <path d="M115 220 L500 346" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="20" y="60" width="190" height="70" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="115" y="90.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Pending Pod</text>
+<text x="115" y="107.5" text-anchor="middle" font-size="11" fill="#1a1a1a">needs 500m CPU</text>
+<rect x="20" y="180" width="190" height="80" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="115" y="215.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Scheduler</text>
+<text x="115" y="232.5" text-anchor="middle" font-size="11" fill="#1a1a1a">filter, then score</text>
+<rect x="380" y="60" width="240" height="62" rx="8" fill="#fbd6d3" stroke="#d9534f"/>
+<text x="500" y="86.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">node-1</text>
+<text x="500" y="103.5" text-anchor="middle" font-size="11" fill="#1a1a1a">taint gpu=true:NoSchedule</text>
+<rect x="380" y="145" width="240" height="62" rx="8" fill="#fbd6d3" stroke="#d9534f"/>
+<text x="500" y="171.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">node-2</text>
+<text x="500" y="188.5" text-anchor="middle" font-size="11" fill="#1a1a1a">200m CPU free</text>
+<rect x="380" y="230" width="240" height="62" rx="8" fill="#d6f1e1" stroke="#3f8f5a"/>
+<text x="500" y="256.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">node-3</text>
+<text x="500" y="273.5" text-anchor="middle" font-size="11" fill="#1a1a1a">zone a, 1.5 CPU free</text>
+<rect x="380" y="315" width="240" height="62" rx="8" fill="#d6f1e1" stroke="#3f8f5a"/>
+<text x="500" y="341.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">node-4</text>
+<text x="500" y="358.5" text-anchor="middle" font-size="11" fill="#1a1a1a">zone b, 2 CPU free</text>
+<text x="760" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#a02622">filtered: untolerated taint</text>
+<text x="760" y="181" text-anchor="middle" font-size="12" font-weight="bold" fill="#a02622">filtered: not enough CPU</text>
+<text x="760" y="266" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d4f">score 62</text>
+<text x="760" y="351" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d4f">score 88: WINNER</text>
+<text x="224.04" y="405" text-anchor="start" font-size="11" fill="#1a1a1a">checked and dropped</text>
+<text x="375.08" y="405" text-anchor="start" font-size="11" fill="#1a1a1a">checked and scored</text>
+<text x="519.96" y="405" text-anchor="start" font-size="11" fill="#1a1a1a">chosen: Pod is bound here</text>
 <rect x="377" y="57" width="246" height="68" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.2933;0.4347;0.8587;1;1;1;1;1;1" dur="1.4151s" repeatCount="indefinite"/></rect>
 <rect x="377" y="142" width="246" height="68" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0;0.1461;0.5251;0.6712;0.9407;1;1;1;1" dur="1.3688s" repeatCount="indefinite"/></rect>
 <rect x="377" y="227" width="246" height="68" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.6111;0.7573;0.8538;1;1;1;1;1;1" dur="1.3679s" repeatCount="indefinite"/></rect>
@@ -175,6 +175,22 @@ spec:
 ## 5. "How does autoscaling work?"
 
 <svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of Kubernetes autoscaling: metrics, scaling decisions, pending Pods, node launches and scheduling all flowing at once" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<circle cx="221.68" cy="306" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="298.8" cy="306" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="437.52" cy="306" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="582.4" cy="306" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M120 72 L150 72" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M280 72 L310 72" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M460 72 L490 72" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M640 72 L670 72" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M775 104 L775 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M670 222 L620 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M450 222 L410 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M250 222 L210 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M65 60 L215 60 L385 60" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M385 85 L565 85 L775 85" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M790 104 L790 222" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M775 238 L535 238 L330 238 L125 238" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="10" y="40" width="110" height="64" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="65" y="67.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Load</text>
 <text x="65" y="84.5" text-anchor="middle" font-size="11" fill="#1a1a1a">more requests</text>
@@ -202,27 +218,11 @@ spec:
 <rect x="40" y="190" width="170" height="64" rx="8" fill="#d6f1e1" stroke="#3f8f5a"/>
 <text x="125" y="217.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Pods Running</text>
 <text x="125" y="234.5" text-anchor="middle" font-size="11" fill="#1a1a1a">scheduled on it</text>
-<circle cx="221.68" cy="306" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
 <text x="231.68" y="310" text-anchor="start" font-size="11" fill="#1a1a1a">metrics</text>
-<circle cx="298.8" cy="306" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="308.8" y="310" text-anchor="start" font-size="11" fill="#1a1a1a">scale-up decision</text>
-<circle cx="437.52" cy="306" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
 <text x="447.52" y="310" text-anchor="start" font-size="11" fill="#1a1a1a">unschedulable Pods</text>
-<circle cx="582.4" cy="306" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="592.4" y="310" text-anchor="start" font-size="11" fill="#1a1a1a">new capacity</text>
 <text x="450" y="336" text-anchor="middle" font-size="11" fill="#555">The loop never stops: load changes, metrics update, replicas and nodes follow.</text>
-<path d="M120 72 L150 72" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M280 72 L310 72" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M460 72 L490 72" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M640 72 L670 72" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M775 104 L775 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M670 222 L620 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M450 222 L410 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M250 222 L210 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M65 60 L215 60 L385 60" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M385 85 L565 85 L775 85" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M790 104 L790 222" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M775 238 L535 238 L330 238 L125 238" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="147" y="37" width="136" height="70" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.6735;0.7653;0.9082;1;1;1;1;1;1" dur="2.1778s" repeatCount="indefinite"/></rect>
 <rect x="307" y="37" width="156" height="70" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.5408;0.6327;0.9082;1;1;1;1;1;1" dur="2.1778s" repeatCount="indefinite"/></rect>
 <rect x="487" y="37" width="156" height="70" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4286;0.5065;0.7403;0.8182;1" dur="2.5667s" repeatCount="indefinite"/></rect>

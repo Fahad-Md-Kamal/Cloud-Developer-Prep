@@ -93,6 +93,24 @@ lifetime depends on its type.
 ## 4. "What are PersistentVolumes, claims and StorageClasses, and why three objects?"
 
 <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of storage in Kubernetes: scheduling, volume provisioning, binding, attaching and mounting happening together" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<circle cx="81.48" cy="306" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="238.68" cy="306" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="395.88" cy="306" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="528.44" cy="306" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="673.32" cy="306" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M160 102 L330 102" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M90 134 L90 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M160 222 L200 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M350 222 L390 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M550 222 L590 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M730 222 L770 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M570 102 L700 102" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M450 134 L660 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M90 102 L450 102" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M90 134 L90 222 L275 222 L470 222 L660 222" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M660 245 L825 245" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M450 134 L660 210" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M570 90 L790 90" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="20" y="70" width="140" height="64" rx="8" fill="#fff4e0" stroke="#b9822f"/>
 <text x="90" y="97.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Pod</text>
 <text x="90" y="114.5" text-anchor="middle" font-size="11" fill="#1a1a1a">uses claim data</text>
@@ -117,30 +135,12 @@ lifetime depends on its type.
 <rect x="700" y="70" width="180" height="64" rx="8" fill="#fff4e0" stroke="#b9822f"/>
 <text x="790" y="97.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Container</text>
 <text x="790" y="114.5" text-anchor="middle" font-size="11" fill="#1a1a1a">/data is the volume</text>
-<circle cx="81.48" cy="306" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
 <text x="91.48" y="310" text-anchor="start" font-size="11" fill="#1a1a1a">Pod placed on a node</text>
-<circle cx="238.68" cy="306" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="248.68" y="310" text-anchor="start" font-size="11" fill="#1a1a1a">provision the volume</text>
-<circle cx="395.88" cy="306" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="405.88" y="310" text-anchor="start" font-size="11" fill="#1a1a1a">bind PV to claim</text>
-<circle cx="528.44" cy="306" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
 <text x="538.44" y="310" text-anchor="start" font-size="11" fill="#1a1a1a">attach to instance</text>
-<circle cx="673.32" cy="306" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
 <text x="683.32" y="310" text-anchor="start" font-size="11" fill="#1a1a1a">mount into container</text>
 <text x="450" y="340" text-anchor="middle" font-size="11" fill="#555">StorageClass uses WaitForFirstConsumer: the volume is created in the same zone as the Pod.</text>
-<path d="M160 102 L330 102" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M90 134 L90 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M160 222 L200 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M350 222 L390 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M550 222 L590 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M730 222 L770 222" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M570 102 L700 102" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M450 134 L660 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M90 102 L450 102" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M90 134 L90 222 L275 222 L470 222 L660 222" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M660 245 L825 245" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M450 134 L660 210" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M570 90 L790 90" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="327" y="67" width="246" height="70" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4783;0.5652;0.8261;0.913;1" dur="2.3s" repeatCount="indefinite"/></rect>
 <rect x="197" y="187" width="156" height="70" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5092;0.562;0.7203;0.7731;1" dur="3.79s" repeatCount="indefinite"/></rect>
 <rect x="387" y="187" width="166" height="70" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0237;0.0765;0.2348;0.2876;1" dur="3.79s" repeatCount="indefinite"/></rect>

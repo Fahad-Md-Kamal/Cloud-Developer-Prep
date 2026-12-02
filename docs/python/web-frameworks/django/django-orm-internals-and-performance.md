@@ -66,9 +66,16 @@ tree, then a compiler writes the SQL.
 
 <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of the N+1 query problem: a loop sends a query per row while select_related or prefetch_related needs only one or two queries" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
 <rect x="6" y="6" width="436" height="270" rx="10" fill="#fdf4f3" stroke="#d9534f"/>
-<text x="224" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#a02622">Without prefetching: N+1 queries</text>
 <rect x="458" y="6" width="436" height="270" rx="10" fill="#f2faf5" stroke="#3f8f5a"/>
-<text x="676" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d4f">With select_related / prefetch_related</text>
+<circle cx="260.24" cy="302" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="398.96" cy="302" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="550" cy="302" r="6" fill="#17a2b8" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M164 137 L300 137" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M616 137 L752 137" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M164 120 L300 120" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M300 155 L164 155" fill="none" stroke="#e8a09d" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M616 125 L752 125" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M752 155 L616 155" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="24" y="100" width="140" height="74" rx="8" fill="#ffffff" stroke="#d9534f"/>
 <text x="94" y="124" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Django view</text>
 <text x="94" y="141" text-anchor="middle" font-size="11" fill="#1a1a1a">for b in books:</text>
@@ -83,24 +90,17 @@ tree, then a compiler writes the SQL.
 <rect x="752" y="100" width="120" height="74" rx="8" fill="#ffffff" stroke="#3f8f5a"/>
 <text x="812" y="132.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Database</text>
 <text x="812" y="149.5" text-anchor="middle" font-size="11" fill="#1a1a1a">PostgreSQL</text>
+<text x="224" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#a02622">Without prefetching: N+1 queries</text>
+<text x="676" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d4f">With select_related / prefetch_related</text>
 <text x="224" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#a02622">1 query for the list + 1 query per row</text>
 <text x="224" y="238" text-anchor="middle" font-size="14" font-weight="bold" fill="#a02622">100 books = 101 round trips</text>
 <text x="224" y="258" text-anchor="middle" font-size="11" fill="#555">each trip costs network time and a database round</text>
 <text x="676" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d4f">1 query (JOIN) or 2 queries (prefetch)</text>
 <text x="676" y="238" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d4f">100 books = 1 or 2 round trips</text>
 <text x="676" y="258" text-anchor="middle" font-size="11" fill="#555">same data, a fraction of the time</text>
-<circle cx="260.24" cy="302" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="270.24" y="306" text-anchor="start" font-size="11" fill="#1a1a1a">one query per row</text>
-<circle cx="398.96" cy="302" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="408.96" y="306" text-anchor="start" font-size="11" fill="#1a1a1a">single joined query</text>
-<circle cx="550" cy="302" r="6" fill="#17a2b8" stroke="#ffffff" stroke-width="1.5"/>
 <text x="560" y="306" text-anchor="start" font-size="11" fill="#1a1a1a">result rows</text>
-<path d="M164 137 L300 137" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M616 137 L752 137" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M164 120 L300 120" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M300 155 L164 155" fill="none" stroke="#e8a09d" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M616 125 L752 125" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M752 155 L616 155" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="297" y="97" width="126" height="80" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0;1;1;1;1;1;1;1;1" dur="0.1276s" repeatCount="indefinite"/></rect>
 <rect x="295" y="95" width="130" height="84" rx="11" fill="none" stroke="#e8a09d" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0;1;1;1;1;1;1;1;1" dur="0.1276s" repeatCount="indefinite"/></rect>
 <rect x="749" y="97" width="126" height="80" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2275;0.2918;0.485;0.5494;1" dur="3.1067s" repeatCount="indefinite"/></rect>

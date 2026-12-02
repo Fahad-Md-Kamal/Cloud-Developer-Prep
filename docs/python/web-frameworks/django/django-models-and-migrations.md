@@ -165,6 +165,10 @@ python manage.py migrate orders 0006                # roll back to an earlier st
 ## 6. "How do I change a live schema without downtime?"
 
 <svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a zero-downtime column rename: expand, dual-write, backfill, switch reads, contract, one safe step at a time" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<path d="M170 130 L186 130" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M346 130 L362 130" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M522 130 L538 130" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M698 130 L714 130" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="10" y="90" width="160" height="80" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
 <text x="90" y="117" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">1. Expand</text>
 <text x="90" y="134" text-anchor="middle" font-size="11" fill="#1a1a1a">ADD COLUMN new</text>
@@ -196,10 +200,6 @@ python manage.py migrate orders 0006                # roll back to an earlier st
 <text x="794" y="205" text-anchor="middle" font-size="10" fill="#555">old column: gone</text>
 <text x="794" y="221" text-anchor="middle" font-size="10" fill="#555">new column: the only column</text>
 <text x="450" y="36" text-anchor="middle" font-size="13" font-weight="bold" fill="#555">Every step is safe to deploy on its own, and every step can be rolled back</text>
-<path d="M170 130 L186 130" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M346 130 L362 130" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M522 130 L538 130" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M698 130 L714 130" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="7" y="87" width="166" height="86" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0178;0.0267;0.1333;0.1422;1" dur="22.5s" repeatCount="indefinite"/></rect>
 <rect x="183" y="87" width="166" height="86" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2;0.2089;0.3333;0.3422;1" dur="22.5s" repeatCount="indefinite"/></rect>
 <rect x="359" y="87" width="166" height="86" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3822;0.3911;0.5156;0.5244;1" dur="22.5s" repeatCount="indefinite"/></rect>

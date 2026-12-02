@@ -49,14 +49,14 @@ node and share a network address and storage.
 ## 3. "How does a Deployment roll out an update without downtime?"
 
 <svg viewBox="0 0 860 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a Deployment rolling update: new Pods start and become Ready before old Pods are removed" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
-<text x="430" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Deployment: 3 replicas, update image v1 to v2 (maxSurge 1, maxUnavailable 0)</text>
 <rect x="40" y="90" width="170" height="90" rx="8" fill="#ffffff" stroke="#bbb" stroke-dasharray="5,3"/>
-<text x="125" y="78" text-anchor="middle" font-size="11" fill="#888">slot 1</text>
 <rect x="245" y="90" width="170" height="90" rx="8" fill="#ffffff" stroke="#bbb" stroke-dasharray="5,3"/>
-<text x="330" y="78" text-anchor="middle" font-size="11" fill="#888">slot 2</text>
 <rect x="450" y="90" width="170" height="90" rx="8" fill="#ffffff" stroke="#bbb" stroke-dasharray="5,3"/>
-<text x="535" y="78" text-anchor="middle" font-size="11" fill="#888">slot 3</text>
 <rect x="655" y="90" width="170" height="90" rx="8" fill="#ffffff" stroke="#bbb" stroke-dasharray="5,3"/>
+<text x="430" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Deployment: 3 replicas, update image v1 to v2 (maxSurge 1, maxUnavailable 0)</text>
+<text x="125" y="78" text-anchor="middle" font-size="11" fill="#888">slot 1</text>
+<text x="330" y="78" text-anchor="middle" font-size="11" fill="#888">slot 2</text>
+<text x="535" y="78" text-anchor="middle" font-size="11" fill="#888">slot 3</text>
 <text x="740" y="78" text-anchor="middle" font-size="11" fill="#888">slot 4</text>
 <text x="110" y="222" text-anchor="start" font-size="12" font-weight="bold" fill="#1a1a1a">ReplicaSet v1 replicas:</text>
 <text x="470" y="222" text-anchor="start" font-size="12" font-weight="bold" fill="#1a1a1a">ReplicaSet v2 replicas:</text>

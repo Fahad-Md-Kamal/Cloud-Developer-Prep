@@ -22,18 +22,29 @@ the full step-by-step build of this VPC.
   IP addresses available to everything inside it.
 
 <svg viewBox="0 0 860 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of traffic in a VPC: user requests through a public load balancer, private server updates through a NAT Gateway, and a blocked direct connection, all at once" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<rect x="20" y="140" width="820" height="270" rx="10" fill="#fafafa" stroke="#bbb"/>
+<rect x="40" y="172" width="380" height="200" rx="8" fill="#fdf0ec" stroke="#dc4c2f"/>
+<rect x="440" y="172" width="380" height="200" rx="8" fill="#eef0fe" stroke="#4f46e5"/>
+<circle cx="95.36" cy="436" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="203.28" cy="436" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="317.36" cy="436" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="486.88" cy="436" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="594.8" cy="436" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M430 50 L430 76" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M430 120 L145 210" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M430 120 L325 210" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M220 240 L250 240" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M145 270 L145 310 L545 310 L545 270" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M620 240 L650 240" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M430 28 L430 98 L145 240 L145 300 L545 300 L545 240 L725 240" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M725 255 L545 255 L545 322 L145 322 L145 255 L415 108 L460 28" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M560 270 L560 335 L325 335 L325 270 L440 125 L470 28" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M500 28 L480 108 L345 235 L335 345 L560 345 L560 270" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M395 28 L395 98" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="360" y="6" width="140" height="44" rx="8" fill="#ffffff" stroke="#555"/>
 <text x="430" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Internet</text>
 <rect x="345" y="76" width="170" height="44" rx="8" fill="#eef0fe" stroke="#4f46e5"/>
 <text x="430" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Internet Gateway</text>
-<rect x="20" y="140" width="820" height="270" rx="10" fill="#fafafa" stroke="#bbb"/>
-<text x="34" y="160" text-anchor="start" font-size="13" font-weight="bold" fill="#3730a3">VPC 10.0.0.0/16</text>
-<rect x="40" y="172" width="380" height="200" rx="8" fill="#fdf0ec" stroke="#dc4c2f"/>
-<text x="54" y="190" text-anchor="start" font-size="12" font-weight="bold" fill="#a02622">Public subnet 10.0.1.0/24</text>
-<text x="230" y="394" text-anchor="middle" font-size="11" fill="#555">route table: 0.0.0.0/0 -&gt; Internet Gateway</text>
-<rect x="440" y="172" width="380" height="200" rx="8" fill="#eef0fe" stroke="#4f46e5"/>
-<text x="454" y="190" text-anchor="start" font-size="12" font-weight="bold" fill="#3730a3">Private subnet 10.0.10.0/24</text>
-<text x="630" y="394" text-anchor="middle" font-size="11" fill="#555">route table: 0.0.0.0/0 -&gt; NAT Gateway</text>
 <rect x="70" y="210" width="150" height="60" rx="8" fill="#ffffff" stroke="#dc4c2f"/>
 <text x="145" y="235.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Load balancer</text>
 <text x="145" y="252.5" text-anchor="middle" font-size="11" fill="#1a1a1a">ALB</text>
@@ -46,28 +57,17 @@ the full step-by-step build of this VPC.
 <rect x="650" y="210" width="150" height="60" rx="8" fill="#ffffff" stroke="#4f46e5"/>
 <text x="725" y="235.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Database</text>
 <text x="725" y="252.5" text-anchor="middle" font-size="11" fill="#1a1a1a">RDS</text>
+<text x="34" y="160" text-anchor="start" font-size="13" font-weight="bold" fill="#3730a3">VPC 10.0.0.0/16</text>
+<text x="54" y="190" text-anchor="start" font-size="12" font-weight="bold" fill="#a02622">Public subnet 10.0.1.0/24</text>
+<text x="230" y="394" text-anchor="middle" font-size="11" fill="#555">route table: 0.0.0.0/0 -&gt; Internet Gateway</text>
+<text x="454" y="190" text-anchor="start" font-size="12" font-weight="bold" fill="#3730a3">Private subnet 10.0.10.0/24</text>
+<text x="630" y="394" text-anchor="middle" font-size="11" fill="#555">route table: 0.0.0.0/0 -&gt; NAT Gateway</text>
 <text x="560" y="108" text-anchor="start" font-size="11" font-weight="bold" fill="#8e44ad">X dropped: no public IP, no route</text>
-<circle cx="95.36" cy="436" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="105.36" y="440" text-anchor="start" font-size="11" fill="#1a1a1a">user request</text>
-<circle cx="203.28" cy="436" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="213.28" y="440" text-anchor="start" font-size="11" fill="#1a1a1a">reply to user</text>
-<circle cx="317.36" cy="436" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
 <text x="327.36" y="440" text-anchor="start" font-size="11" fill="#1a1a1a">private server updates</text>
-<circle cx="486.88" cy="436" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
 <text x="496.88" y="440" text-anchor="start" font-size="11" fill="#1a1a1a">update reply</text>
-<circle cx="594.8" cy="436" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
 <text x="604.8" y="440" text-anchor="start" font-size="11" fill="#1a1a1a">direct attempt (blocked)</text>
-<path d="M430 50 L430 76" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M430 120 L145 210" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M430 120 L325 210" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M220 240 L250 240" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M145 270 L145 310 L545 310 L545 270" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M620 240 L650 240" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M430 28 L430 98 L145 240 L145 300 L545 300 L545 240 L725 240" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M725 255 L545 255 L545 322 L145 322 L145 255 L415 108 L460 28" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M560 270 L560 335 L325 335 L325 270 L440 125 L470 28" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M500 28 L480 108 L345 235 L335 345 L560 345 L560 270" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M395 28 L395 98" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="342" y="73" width="176" height="50" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1165;0.1773;0.3597;0.4205;1" dur="3.29s" repeatCount="indefinite"/></rect>
 <rect x="67" y="207" width="156" height="66" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.923;0.9838;0.9838;1;1;1;1;1;1" dur="3.29s" repeatCount="indefinite"/></rect>
 <rect x="467" y="207" width="156" height="66" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2401;0.3009;0.4833;0.5441;1" dur="3.29s" repeatCount="indefinite"/></rect>
@@ -116,201 +116,201 @@ You see `10.0.0.0`, but the computer sees:
   part).
 
 <svg viewBox="0 0 860 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of CIDR notation: a lock sweeps across 32 address bits for /16, /24 and /28 and the number of addresses is shown" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<rect x="36" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="54" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="72" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="90" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="108" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="126" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="144" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="162" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="194" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="212" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="230" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="248" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="266" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="284" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="302" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="320" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="352" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="370" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="388" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="406" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="424" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="442" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="460" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="478" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="510" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="528" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="546" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="564" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="582" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="600" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="618" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="636" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="36" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="54" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="72" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="90" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="108" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="126" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="144" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="162" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="194" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="212" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="230" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="248" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="266" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="284" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="302" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="320" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="352" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="370" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="388" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="406" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="424" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="442" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="460" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="478" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="510" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="528" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="546" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="564" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="582" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="600" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="618" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="636" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="36" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="54" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="72" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="90" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="108" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="126" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="144" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="162" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="194" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="212" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="230" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="248" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="266" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="284" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="302" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="320" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="352" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="370" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="388" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="406" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="424" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="442" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="460" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="478" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="510" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="528" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="546" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="564" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
+<rect x="582" y="230" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="600" y="230" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="618" y="230" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
+<rect x="636" y="230" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="430" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a1a1a">The / number = how many bits are locked from the left</text>
 <text x="18" y="88" text-anchor="end" font-size="14" font-weight="bold" fill="#3730a3">/16</text>
-<rect x="36" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="44.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="54" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="62.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="72" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="80.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="90" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="98.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="108" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="116.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">1</text>
-<rect x="126" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="134.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="144" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="152.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">1</text>
-<rect x="162" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="170.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="194" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="202.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="212" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="220.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="230" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="238.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="248" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="256.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="266" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="274.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="284" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="292.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="302" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="310.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="320" y="70" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="328.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="352" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="360.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="370" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="378.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="388" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="396.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="406" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="414.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="424" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="432.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="442" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="450.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="460" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="468.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="478" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="486.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="510" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="518.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="528" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="536.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="546" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="554.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="564" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="572.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="582" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="590.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="600" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="608.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="618" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="626.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="636" y="70" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="644.5" y="88" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
 <text x="18" y="168" text-anchor="end" font-size="14" font-weight="bold" fill="#3730a3">/24</text>
-<rect x="36" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="44.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="54" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="62.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="72" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="80.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="90" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="98.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="108" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="116.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">1</text>
-<rect x="126" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="134.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="144" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="152.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">1</text>
-<rect x="162" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="170.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="194" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="202.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="212" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="220.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="230" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="238.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="248" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="256.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="266" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="274.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="284" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="292.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="302" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="310.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="320" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="328.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="352" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="360.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="370" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="378.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="388" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="396.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="406" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="414.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="424" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="432.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="442" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="450.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="460" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="468.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="478" y="150" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="486.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="510" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="518.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="528" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="536.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="546" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="554.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="564" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="572.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="582" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="590.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="600" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="608.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="618" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="626.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="636" y="150" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="644.5" y="168" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
 <text x="18" y="248" text-anchor="end" font-size="14" font-weight="bold" fill="#3730a3">/28</text>
-<rect x="36" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="44.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="54" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="62.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="72" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="80.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="90" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="98.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="108" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="116.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">1</text>
-<rect x="126" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="134.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="144" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="152.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">1</text>
-<rect x="162" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="170.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="194" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="202.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="212" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="220.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="230" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="238.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="248" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="256.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="266" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="274.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="284" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="292.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="302" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="310.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="320" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="328.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="352" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="360.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="370" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="378.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="388" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="396.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="406" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="414.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="424" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="432.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="442" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="450.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="460" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="468.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="478" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="486.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="510" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="518.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="528" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="536.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="546" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="554.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="564" y="230" width="17" height="26" rx="3" fill="#ffffff" stroke="#bbb"/>
 <text x="572.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">0</text>
-<rect x="582" y="230" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="590.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="600" y="230" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="608.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="618" y="230" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="626.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
-<rect x="636" y="230" width="17" height="26" rx="3" fill="#eef0fe" stroke="#bbb"/>
 <text x="644.5" y="248" text-anchor="middle" font-size="12" fill="#1a1a1a">x</text>
 <text x="430" y="316" text-anchor="middle" font-size="14" font-weight="bold" fill="#3730a3">Total addresses = 2 ^ (32 - the / number)</text>
 <text x="430" y="338" text-anchor="middle" font-size="12" fill="#555">Bigger / number = more bits locked = fewer addresses</text>
@@ -997,34 +997,34 @@ Every subnet is associated with a route table that determines where
 traffic goes.
 
 <svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a route table lookup: a packet to an address inside the VPC takes the local route while a packet to the internet takes the default route, both at once" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<rect x="270" y="56" width="300" height="196" rx="10" fill="#fafafa" stroke="#4a6fa5"/>
+<circle cx="152.52" cy="286" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="426.76" cy="286" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M170 155 L270 155" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M570 125 L680 90" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M570 190 L680 210" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M95 140 L280 125 L420 125 L760 90" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M95 170 L280 190 L420 190 L760 210" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="20" y="120" width="150" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="95" y="150.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Instance</text>
 <text x="95" y="167.5" text-anchor="middle" font-size="11" fill="#1a1a1a">10.0.1.25</text>
-<rect x="270" y="56" width="300" height="196" rx="10" fill="#fafafa" stroke="#4a6fa5"/>
-<text x="420" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#3730a3">Route table</text>
 <rect x="290" y="100" width="260" height="50" rx="8" fill="#ffffff" stroke="#bbb"/>
 <text x="420" y="129" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a"></text>
-<text x="420" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">10.0.0.0/16  -&gt;  local</text>
 <rect x="290" y="165" width="260" height="50" rx="8" fill="#ffffff" stroke="#bbb"/>
 <text x="420" y="194" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a"></text>
-<text x="420" y="188" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">0.0.0.0/0  -&gt;  igw-xxxx</text>
-<text x="420" y="206" text-anchor="middle" font-size="11" fill="#555">(private subnet: nat-xxxx)</text>
-<text x="420" y="236" text-anchor="middle" font-size="11" fill="#555">most specific match wins: /16 beats /0</text>
 <rect x="680" y="60" width="160" height="60" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
 <text x="760" y="85.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Another instance</text>
 <text x="760" y="102.5" text-anchor="middle" font-size="11" fill="#1a1a1a">10.0.20.7</text>
 <rect x="680" y="175" width="160" height="70" rx="8" fill="#eef0fe" stroke="#4f46e5"/>
 <text x="760" y="205.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Internet Gateway</text>
 <text x="760" y="222.5" text-anchor="middle" font-size="11" fill="#1a1a1a">or NAT Gateway</text>
-<circle cx="152.52" cy="286" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="420" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#3730a3">Route table</text>
+<text x="420" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">10.0.0.0/16  -&gt;  local</text>
+<text x="420" y="188" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">0.0.0.0/0  -&gt;  igw-xxxx</text>
+<text x="420" y="206" text-anchor="middle" font-size="11" fill="#555">(private subnet: nat-xxxx)</text>
+<text x="420" y="236" text-anchor="middle" font-size="11" fill="#555">most specific match wins: /16 beats /0</text>
 <text x="162.52" y="290" text-anchor="start" font-size="11" fill="#1a1a1a">destination inside the VPC: local route</text>
-<circle cx="426.76" cy="286" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
 <text x="436.76" y="290" text-anchor="start" font-size="11" fill="#1a1a1a">destination on the internet: default route</text>
-<path d="M170 155 L270 155" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M570 125 L680 90" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M570 190 L680 210" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M95 140 L280 125 L420 125 L760 90" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M95 170 L280 190 L420 190 L760 210" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="17" y="117" width="156" height="76" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0;0.1143;0.3429;0.4572;0.8857;1;1;1;1" dur="1.7498s" repeatCount="indefinite"/></rect>
 <rect x="287" y="97" width="266" height="56" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1263;0.2406;0.5835;0.6978;1" dur="1.7498s" repeatCount="indefinite"/></rect>
 <rect x="677" y="57" width="166" height="66" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.4285;0.5428;0.8857;1;1;1;1;1;1" dur="1.7498s" repeatCount="indefinite"/></rect>

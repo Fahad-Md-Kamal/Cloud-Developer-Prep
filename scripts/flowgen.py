@@ -33,7 +33,9 @@ class Diagram:
     def __init__(self, w, h, D, label, maxw=None):
         self.w, self.h, self.D, self.label = w, h, D, label
         self.maxw = maxw or w
-        self.back = []     # static shapes
+        self.back = []     # panels and backgrounds (below the lines)
+        self.nodes = []    # node boxes and their titles (above the lines)
+        self.texts = []    # static text (above the nodes)
         self.links = []    # flowing dashed lines
         self.rings = {}    # node key -> (x,y,w,h,rx,color,[windows])
         self.packets = []
@@ -47,20 +49,22 @@ class Diagram:
     # ---------- static ----------
     def raw(self, s): self.back.append(s)
 
-    def rect(self, x, y, w, h, fill, stroke, rx=8, extra=""):
-        self.back.append(f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="{rx}" fill="{fill}" stroke="{stroke}"{extra}/>')
+    def rect(self, x, y, w, h, fill, stroke, rx=8, extra="", layer=None):
+        target = self.nodes if layer == "nodes" else self.back
+        target.append(f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="{rx}" fill="{fill}" stroke="{stroke}"{extra}/>')
 
-    def text(self, x, y, t, size=12, bold=False, fill="#1a1a1a", anchor="middle"):
+    def text(self, x, y, t, size=12, bold=False, fill="#1a1a1a", anchor="middle", layer=None):
         b = ' font-weight="bold"' if bold else ""
-        self.back.append(f'<text x="{n(x)}" y="{n(y)}" text-anchor="{anchor}" font-size="{size}"{b} fill="{fill}">{esc(t)}</text>')
+        target = self.nodes if layer == "nodes" else self.texts
+        target.append(f'<text x="{n(x)}" y="{n(y)}" text-anchor="{anchor}" font-size="{size}"{b} fill="{fill}">{esc(t)}</text>')
 
     def node(self, key, x, y, w, h, title, sub=(), fill="#e8f0fe", stroke="#4a6fa5", ring="#f5a623"):
-        self.rect(x, y, w, h, fill, stroke)
+        self.rect(x, y, w, h, fill, stroke, layer="nodes")
         lines = [(title, True, 13)] + [(s, False, 11) for s in sub]
         total = len(lines)
         y0 = y + h / 2 - (total - 1) * 8.5 + 4
         for i, (t, b, sz) in enumerate(lines):
-            self.text(x + w / 2, y0 + i * 17, t, sz, b)
+            self.text(x + w / 2, y0 + i * 17, t, sz, b, layer="nodes")
         self.rings[key] = [x - 3, y - 3, w + 6, h + 6, 10, ring, []]
 
     def link(self, pts, color="#8a98ab"):
@@ -205,6 +209,8 @@ class Diagram:
             path = "M" + " L".join(f"{n(x)} {n(y)}" for x, y in pts)
             out.append(f'<path d="{path}" fill="none" stroke="{color}" stroke-width="2" stroke-opacity="{n(op)}" stroke-dasharray="6 6">'
                        f'<animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>')
+        out += self.nodes
+        out += self.texts
         for key, (x, y, w, h, rx, color, wins) in self.rings.items():
             if not wins:
                 continue

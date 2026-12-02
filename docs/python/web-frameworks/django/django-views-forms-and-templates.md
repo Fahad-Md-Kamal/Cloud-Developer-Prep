@@ -51,6 +51,16 @@ class OrderDetailView(LoginRequiredMixin, DetailView):
 ## 2. "How does a Django form validate input?"
 
 <svg viewBox="0 10 900 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of Django form handling: valid submissions are saved and redirected while invalid ones are shown again with errors, both at once" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<circle cx="224.88" cy="368" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="425.2" cy="368" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M110 185 L160 185" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M310 185 L360 185" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M550 170 L620 92" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M550 200 L620 278" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M60 175 L235 175 L455 175 L715 92" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M60 200 L235 200 L455 200 L715 278" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M715 60 L715 38 L60 38 L60 150" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M715 310 L715 332 L60 332 L60 220" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="10" y="150" width="100" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="60" y="180.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Browser</text>
 <text x="60" y="197.5" text-anchor="middle" font-size="11" fill="#1a1a1a">submits POST</text>
@@ -69,18 +79,8 @@ class OrderDetailView(LoginRequiredMixin, DetailView):
 <text x="715" y="290.5" text-anchor="middle" font-size="11" fill="#1a1a1a">re-render with errors</text>
 <text x="60" y="28" text-anchor="start" font-size="11" font-weight="bold" fill="#2e7d4f">302 redirect to the success page (Post/Redirect/Get)</text>
 <text x="60" y="354" text-anchor="start" font-size="11" font-weight="bold" fill="#a02622">200: the same form again, with the user's values and error messages</text>
-<circle cx="224.88" cy="368" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="234.88" y="372" text-anchor="start" font-size="11" fill="#1a1a1a">valid: saved, then redirect</text>
-<circle cx="425.2" cy="368" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="435.2" y="372" text-anchor="start" font-size="11" fill="#1a1a1a">invalid: same page again, with errors</text>
-<path d="M110 185 L160 185" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M310 185 L360 185" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M550 170 L620 92" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M550 200 L620 278" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M60 175 L235 175 L455 175 L715 92" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M60 200 L235 200 L455 200 L715 278" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M715 60 L715 38 L60 38 L60 150" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M715 310 L715 332 L60 332 L60 220" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="157" y="147" width="156" height="76" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4048;0.463;0.6376;0.6958;1" dur="3.436s" repeatCount="indefinite"/></rect>
 <rect x="357" y="147" width="196" height="76" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0;0.0582;0.2197;0.2779;0.9869;1;1;1;1" dur="3.436s" repeatCount="indefinite"/></rect>
 <rect x="617" y="57" width="196" height="70" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.709;0.7672;0.9418;1;1" dur="3.436s" repeatCount="indefinite"/></rect>

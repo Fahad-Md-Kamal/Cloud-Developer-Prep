@@ -64,9 +64,31 @@ and manages containers across *many* machines.
 
 <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of Kubernetes components: your requests, writes to etcd, watch events, controller and scheduler decisions and status reports all flowing through the API server at once" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
 <rect x="170" y="36" width="420" height="360" rx="10" fill="#fafafa" stroke="#4a6fa5"/>
-<text x="190" y="58" text-anchor="start" font-size="13" font-weight="bold" fill="#3730a3">Control plane</text>
 <rect x="620" y="36" width="260" height="360" rx="10" fill="#fafafa" stroke="#3f8f5a"/>
-<text x="640" y="58" text-anchor="start" font-size="13" font-weight="bold" fill="#2e7d4f">Worker node</text>
+<circle cx="61.4" cy="421" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="267.88" cy="421" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="381.96" cy="421" r="6" fill="#17a2b8" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="502.2" cy="421" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="610.12" cy="421" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="779.64" cy="421" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M130 180 L200 180" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M270 210 L270 290" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M340 170 L410 100" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M340 190 L410 290" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M340 180 L650 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M750 190 L750 250" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M750 310 L750 330" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M70 168 L270 168" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M255 195 L255 320" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M285 320 L285 195" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M300 165 L490 100" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M490 112 L300 182" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M300 195 L490 290" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M490 302 L300 205" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M340 172 L750 160" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M750 172 L750 280" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M750 292 L750 353" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M750 148 L340 160" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="20" y="150" width="110" height="60" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="75" y="175.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">kubectl</text>
 <text x="75" y="192.5" text-anchor="middle" font-size="11" fill="#1a1a1a">your laptop</text>
@@ -90,37 +112,15 @@ and manages containers across *many* machines.
 <text x="750" y="292.5" text-anchor="middle" font-size="11" fill="#1a1a1a">container runtime</text>
 <rect x="650" y="330" width="200" height="46" rx="8" fill="#fff4e0" stroke="#b9822f"/>
 <text x="750" y="357" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Pod containers</text>
-<circle cx="61.4" cy="421" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="190" y="58" text-anchor="start" font-size="13" font-weight="bold" fill="#3730a3">Control plane</text>
+<text x="640" y="58" text-anchor="start" font-size="13" font-weight="bold" fill="#2e7d4f">Worker node</text>
 <text x="71.4" y="425" text-anchor="start" font-size="11" fill="#1a1a1a">your request / start command</text>
-<circle cx="267.88" cy="421" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
 <text x="277.88" y="425" text-anchor="start" font-size="11" fill="#1a1a1a">write to etcd</text>
-<circle cx="381.96" cy="421" r="6" fill="#17a2b8" stroke="#ffffff" stroke-width="1.5"/>
 <text x="391.96" y="425" text-anchor="start" font-size="11" fill="#1a1a1a">read from etcd</text>
-<circle cx="502.2" cy="421" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
 <text x="512.2" y="425" text-anchor="start" font-size="11" fill="#1a1a1a">watch events</text>
-<circle cx="610.12" cy="421" r="6" fill="#8e44ad" stroke="#ffffff" stroke-width="1.5"/>
 <text x="620.12" y="425" text-anchor="start" font-size="11" fill="#1a1a1a">decisions written back</text>
-<circle cx="779.64" cy="421" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="789.64" y="425" text-anchor="start" font-size="11" fill="#1a1a1a">status</text>
 <text x="450" y="452" text-anchor="middle" font-size="11" fill="#555">Every component talks only to the API server. They all run at the same time.</text>
-<path d="M130 180 L200 180" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M270 210 L270 290" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M340 170 L410 100" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M340 190 L410 290" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M340 180 L650 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M750 190 L750 250" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M750 310 L750 330" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M70 168 L270 168" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M255 195 L255 320" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M285 320 L285 195" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M300 165 L490 100" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M490 112 L300 182" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M300 195 L490 290" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M490 302 L300 205" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M340 172 L750 160" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M750 172 L750 280" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M750 292 L750 353" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M750 148 L340 160" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="197" y="147" width="146" height="66" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0982;0.227;0.6135;0.7423;1" dur="1.5524s" repeatCount="indefinite"/></rect>
 <rect x="197" y="287" width="146" height="66" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.5657;0.7092;0.8566;1;1;1;1;1;1" dur="1.3944s" repeatCount="indefinite"/></rect>
 <rect x="407" y="67" width="166" height="66" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0386;0.176;0.588;0.7253;1" dur="1.4562s" repeatCount="indefinite"/></rect>

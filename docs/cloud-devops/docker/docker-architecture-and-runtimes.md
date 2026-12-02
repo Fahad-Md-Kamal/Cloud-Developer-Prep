@@ -22,6 +22,18 @@ Builds on [Docker: Production Container Images](docker-production-images.md)
 your process.
 
 <svg viewBox="0 70 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of docker run: requests travelling down the chain from the CLI to the process while output and events travel back up, all at once" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<circle cx="146.24" cy="226" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="291.12" cy="226" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="448.32" cy="226" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="580.88" cy="226" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M76 125 L238 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M238 125 L400 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M400 125 L562 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M562 125 L739 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M76 115 L238 115 L400 115 L562 115 L739 115" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M739 135 L562 135 L400 135 L238 135 L76 135" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M562 150 L400 150 L238 150" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M76 100 L238 100 L400 100" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="6" y="90" width="140" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
 <text x="76" y="120.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">docker CLI</text>
 <text x="76" y="137.5" text-anchor="middle" font-size="11" fill="#1a1a1a">sends the command</text>
@@ -37,23 +49,11 @@ your process.
 <rect x="654" y="90" width="170" height="70" rx="8" fill="#fff4e0" stroke="#b9822f"/>
 <text x="739" y="120.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Your process</text>
 <text x="739" y="137.5" text-anchor="middle" font-size="11" fill="#1a1a1a">PID 1 in its namespace</text>
-<circle cx="146.24" cy="226" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="156.24" y="230" text-anchor="start" font-size="11" fill="#1a1a1a">docker run request</text>
-<circle cx="291.12" cy="226" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="301.12" y="230" text-anchor="start" font-size="11" fill="#1a1a1a">output and exit code</text>
-<circle cx="448.32" cy="226" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
 <text x="458.32" y="230" text-anchor="start" font-size="11" fill="#1a1a1a">container events</text>
-<circle cx="580.88" cy="226" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
 <text x="590.88" y="230" text-anchor="start" font-size="11" fill="#1a1a1a">other CLI commands</text>
 <text x="430" y="256" text-anchor="middle" font-size="11" fill="#555">runc exits once the process starts. The shim stays and relays output and events.</text>
-<path d="M76 125 L238 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M238 125 L400 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M400 125 L562 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M562 125 L739 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M76 115 L238 115 L400 115 L562 115 L739 115" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M739 135 L562 135 L400 135 L238 135 L76 135" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M562 150 L400 150 L238 150" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M76 100 L238 100 L400 100" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="3" y="87" width="146" height="76" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0;0.0514;0.1543;0.2057;0.9486;1;1;1;1" dur="3.8895s" repeatCount="indefinite"/></rect>
 <rect x="165" y="87" width="146" height="76" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.387;0.4384;0.5927;0.6441;1" dur="3.8895s" repeatCount="indefinite"/></rect>
 <rect x="327" y="87" width="146" height="76" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.8254;0.8769;0.9486;1;1;1;1;1;1" dur="3.8895s" repeatCount="indefinite"/></rect>

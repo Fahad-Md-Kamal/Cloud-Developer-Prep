@@ -16,6 +16,11 @@ Container-level debugging is in
 ## 1. "Where does a Pod get stuck, and what does each state mean?"
 
 <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a Pod's life from Pending to Ready, with where it commonly gets stuck and a crashing container ending in CrashLoopBackOff" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<path d="M170 102 L190 102" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M350 102 L370 102" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M530 102 L550 102" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M710 102 L730 102" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M630 134 L630 240" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="10" y="70" width="160" height="64" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
 <text x="90" y="97.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Pending</text>
 <text x="90" y="114.5" text-anchor="middle" font-size="11" fill="#1a1a1a">no node chosen yet</text>
@@ -42,11 +47,6 @@ Container-level debugging is in
 <text x="450" y="196" text-anchor="middle" font-size="11" fill="#a02622">network setup fails</text>
 <text x="810" y="168" text-anchor="middle" font-size="11" fill="#a02622">stuck here: readiness</text>
 <text x="810" y="182" text-anchor="middle" font-size="11" fill="#a02622">probe keeps failing</text>
-<path d="M170 102 L190 102" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M350 102 L370 102" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M530 102 L550 102" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M710 102 L730 102" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M630 134 L630 240" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="7" y="67" width="166" height="70" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0067;0.0201;0.0671;0.0805;1" dur="14.9s" repeatCount="indefinite"/></rect>
 <rect x="187" y="67" width="166" height="70" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0778;0.0912;0.1382;0.1516;1" dur="14.9s" repeatCount="indefinite"/></rect>
 <rect x="367" y="67" width="166" height="70" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1555;0.169;0.2159;0.2294;1" dur="14.9s" repeatCount="indefinite"/></rect>

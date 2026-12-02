@@ -58,6 +58,22 @@ mesh handles traffic between services inside it.
 ## 3. "Walk me through what happens to a request inside an API gateway."
 
 <svg viewBox="0 48 900 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of requests through the seven gateway stages: successful requests, responses, telemetry and rate-limited requests moving at once" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<circle cx="153.92" cy="308" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="348.08" cy="308" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="431.36" cy="308" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="520.8" cy="308" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M78 160 L90 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M186 160 L192 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M288 160 L294 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M390 160 L396 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M492 160 L498 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M594 160 L600 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M696 160 L702 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M597 190 L597 235" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M41 150 L138 150 L240 150 L342 150 L444 150 L546 150 L597 258 L648 150" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M648 172 L648 60 L41 60 L41 130" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M648 172 L750 172" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M41 172 L138 172 L240 172 L342 172 L342 84 L41 84 L41 130" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="4" y="130" width="74" height="60" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="41" y="164" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Client</text>
 <rect x="90" y="130" width="96" height="60" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
@@ -85,26 +101,10 @@ mesh handles traffic between services inside it.
 <text x="597" y="255.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Backend</text>
 <text x="597" y="272.5" text-anchor="middle" font-size="11" fill="#1a1a1a">order service</text>
 <text x="450" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Gateway</text>
-<circle cx="153.92" cy="308" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="163.92" y="312" text-anchor="start" font-size="11" fill="#1a1a1a">request through all stages</text>
-<circle cx="348.08" cy="308" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="358.08" y="312" text-anchor="start" font-size="11" fill="#1a1a1a">response</text>
-<circle cx="431.36" cy="308" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
 <text x="441.36" y="312" text-anchor="start" font-size="11" fill="#1a1a1a">telemetry</text>
-<circle cx="520.8" cy="308" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
 <text x="530.8" y="312" text-anchor="start" font-size="11" fill="#1a1a1a">rate-limited: rejected at stage 3</text>
-<path d="M78 160 L90 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M186 160 L192 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M288 160 L294 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M390 160 L396 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M492 160 L498 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M594 160 L600 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M696 160 L702 160" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M597 190 L597 235" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M41 150 L138 150 L240 150 L342 150 L444 150 L546 150 L597 258 L648 150" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M648 172 L648 60 L41 60 L41 130" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M648 172 L750 172" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M41 172 L138 172 L240 172 L342 172 L342 84 L41 84 L41 130" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="87" y="127" width="102" height="66" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2754;0.3515;0.5798;0.6559;1" dur="2.6282s" repeatCount="indefinite"/></rect>
 <rect x="189" y="127" width="102" height="66" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.645;0.7211;0.9239;1;1;1;1;1;1" dur="2.6282s" repeatCount="indefinite"/></rect>
 <rect x="291" y="127" width="102" height="66" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0146;0.0907;0.319;0.3951;1" dur="2.6282s" repeatCount="indefinite"/></rect>
@@ -160,6 +160,20 @@ compliance rules apply.
 **Pattern 1: Public edge gateway**
 
 <svg viewBox="0 58 830 242" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of the public edge pattern: DNS lookups, requests, responses and cached replies moving through CDN, WAF, API gateway and service at once" style="width:100%;max-width:830px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<circle cx="58.8" cy="276" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="148.24" cy="276" r="6" fill="#17a2b8" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="243.84" cy="276" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="413.36" cy="276" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="496.64" cy="276" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M126 115 L176 115" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M301 115 L346 115" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M471 115 L516 115" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M641 115 L686 115" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M51 150 L140 225" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M160 225 L81 150" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M66 105 L241 105 L411 105 L581 105 L751 105" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M751 130 L751 170 L66 170 L66 150" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M86 125 L221 125 L221 185 L86 185 L86 150" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="6" y="80" width="120" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="66" y="110.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Client</text>
 <text x="66" y="127.5" text-anchor="middle" font-size="11" fill="#1a1a1a">browser or app</text>
@@ -178,25 +192,11 @@ compliance rules apply.
 <rect x="86" y="200" width="130" height="50" rx="8" fill="#fff4e0" stroke="#b9822f"/>
 <text x="151" y="220.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">DNS</text>
 <text x="151" y="237.5" text-anchor="middle" font-size="11" fill="#1a1a1a">Route 53</text>
-<circle cx="58.8" cy="276" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
 <text x="68.8" y="280" text-anchor="start" font-size="11" fill="#1a1a1a">DNS query</text>
-<circle cx="148.24" cy="276" r="6" fill="#17a2b8" stroke="#ffffff" stroke-width="1.5"/>
 <text x="158.24" y="280" text-anchor="start" font-size="11" fill="#1a1a1a">DNS answer</text>
-<circle cx="243.84" cy="276" r="6" fill="#d9534f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="253.84" y="280" text-anchor="start" font-size="11" fill="#1a1a1a">request to the service</text>
-<circle cx="413.36" cy="276" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
 <text x="423.36" y="280" text-anchor="start" font-size="11" fill="#1a1a1a">response</text>
-<circle cx="496.64" cy="276" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
 <text x="506.64" y="280" text-anchor="start" font-size="11" fill="#1a1a1a">CDN cache hit (never reaches the gateway)</text>
-<path d="M126 115 L176 115" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M301 115 L346 115" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M471 115 L516 115" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M641 115 L686 115" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M51 150 L140 225" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M160 225 L81 150" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M66 105 L241 105 L411 105 L581 105 L751 105" fill="none" stroke="#d9534f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M751 130 L751 170 L66 170 L66 150" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M86 125 L221 125 L221 185 L86 185 L86 150" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
 <rect x="83" y="197" width="136" height="56" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.7828;0.926;0.926;1;1;1;1;1;1" dur="1.3966s" repeatCount="indefinite"/></rect>
 <rect x="3" y="77" width="126" height="76" rx="10" fill="none" stroke="#17a2b8" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0814;0.229;0.6718;0.8193;1" dur="1.3552s" repeatCount="indefinite"/></rect>
 <rect x="173" y="77" width="136" height="76" rx="10" fill="none" stroke="#d9534f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.5938;0.6792;0.9146;1;1;1;1;1;1" dur="2.3424s" repeatCount="indefinite"/></rect>

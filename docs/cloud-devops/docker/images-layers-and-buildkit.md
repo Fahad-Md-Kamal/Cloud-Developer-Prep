@@ -92,25 +92,28 @@ changes, and every step after it, re-runs.
 - **Key for `COPY` and `ADD`:** a checksum of the files being copied.
   Edit one file and that step, and everything after, re-runs.
 
-<svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a Docker build: three cached steps finish instantly, then the changed step and the step after it run again" style="width:100%;max-width:780px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
+<svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a Docker build: three cached steps finish instantly, then the changed step and the step after it run again" style="width:100%;max-width:780px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
 <rect x="6" y="50" width="140" height="80" rx="8" fill="#f0f0f0" stroke="#999"/>
-<text x="76" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">1. FROM python</text>
 <rect x="160" y="50" width="140" height="80" rx="8" fill="#f0f0f0" stroke="#999"/>
+<rect x="314" y="50" width="140" height="80" rx="8" fill="#f0f0f0" stroke="#999"/>
+<rect x="468" y="50" width="140" height="80" rx="8" fill="#f0f0f0" stroke="#999"/>
+<rect x="622" y="50" width="152" height="80" rx="8" fill="#f0f0f0" stroke="#999"/>
+<path d="M146 90 L160 90" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M300 90 L314 90" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M454 90 L468 90" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M608 90 L622 90" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<text x="76" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">1. FROM python</text>
 <text x="230" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">2. COPY</text>
 <text x="230" y="96" text-anchor="middle" font-size="11" fill="#1a1a1a">requirements.txt</text>
-<rect x="314" y="50" width="140" height="80" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="384" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">3. RUN</text>
 <text x="384" y="96" text-anchor="middle" font-size="11" fill="#1a1a1a">pip install</text>
-<rect x="468" y="50" width="140" height="80" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="538" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">4. COPY . /app</text>
 <text x="538" y="96" text-anchor="middle" font-size="11" fill="#1a1a1a">you edited a file</text>
-<rect x="622" y="50" width="152" height="80" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="698" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">5. RUN</text>
 <text x="698" y="96" text-anchor="middle" font-size="11" fill="#1a1a1a">build / test</text>
-<path d="M146 90 L160 90" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M300 90 L314 90" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M454 90 L468 90" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
-<path d="M608 90 L622 90" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<text x="390" y="200" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0312;0.0437;0.1937;0.2062;1" dur="16s" repeatCount="indefinite"/>Steps 1 to 3 have not changed, so Docker reuses them from the cache</text>
+<text x="390" y="200" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2125;0.225;0.5875;0.6;1" dur="16s" repeatCount="indefinite"/>Step 4's files changed, so it and every step after it must run again</text>
+<text x="390" y="200" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6062;0.6187;0.9625;0.975;1" dur="16s" repeatCount="indefinite"/>Only 2 of 5 steps ran. Put slow, rarely changing steps first</text>
 <rect x="6" y="50" width="140" height="80" rx="8" fill="#d6f1e1" stroke="#3f8f5a" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.05;0.0688;0.9562;0.975;1" dur="16s" repeatCount="indefinite"/></rect>
 <text x="76" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#2e7d4f" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.05;0.0594;0.9656;0.975;1" dur="16s" repeatCount="indefinite"/>CACHED (instant)</text>
 <rect x="160" y="50" width="140" height="80" rx="8" fill="#d6f1e1" stroke="#3f8f5a" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1;0.1188;0.9562;0.975;1" dur="16s" repeatCount="indefinite"/></rect>
@@ -121,14 +124,11 @@ changes, and every step after it, re-runs.
 <text x="538" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#a02622" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2125;0.2219;0.2219;0.2313;1" dur="16s" repeatCount="indefinite"/>CHANGED</text>
 <text x="538" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#a02622" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2313;0.2406;0.3969;0.4062;1" dur="16s" repeatCount="indefinite"/>re-running...</text>
 <text x="538" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#a02622" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4062;0.4156;0.9656;0.975;1" dur="16s" repeatCount="indefinite"/>done</text>
-<rect x="478" y="140" width="0" height="8" rx="3" fill="#d9534f"><animate attributeName="width" values="0;0;120;120;0" keyTimes="0;0.2313;0.4062;0.985;1" dur="16s" repeatCount="indefinite"/></rect>
+<rect x="478" y="140" width="0" height="8" rx="3" fill="#d9534f" fill-opacity="1"><animate attributeName="width" values="0;0;120;120;0" keyTimes="0;0.2313;0.4062;0.985;1" dur="16s" repeatCount="indefinite"/></rect>
 <rect x="622" y="50" width="152" height="80" rx="8" fill="#fde8c8" stroke="#e08a1e" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4188;0.4375;0.9562;0.975;1" dur="16s" repeatCount="indefinite"/></rect>
 <text x="698" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a5a00" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4188;0.4281;0.5844;0.5938;1" dur="16s" repeatCount="indefinite"/>re-running...</text>
 <text x="698" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a5a00" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5938;0.6031;0.9656;0.975;1" dur="16s" repeatCount="indefinite"/>done</text>
-<rect x="632" y="140" width="0" height="8" rx="3" fill="#e08a1e"><animate attributeName="width" values="0;0;132;132;0" keyTimes="0;0.4313;0.5938;0.985;1" dur="16s" repeatCount="indefinite"/></rect>
-<text x="390" y="200" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0312;0.0437;0.1937;0.2062;1" dur="16s" repeatCount="indefinite"/>Steps 1 to 3 have not changed, so Docker reuses them from the cache</text>
-<text x="390" y="200" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2125;0.225;0.5875;0.6;1" dur="16s" repeatCount="indefinite"/>Step 4's files changed, so it and every step after it must run again</text>
-<text x="390" y="200" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6062;0.6187;0.9625;0.975;1" dur="16s" repeatCount="indefinite"/>Only 2 of 5 steps ran. Put slow, rarely changing steps first</text>
+<rect x="632" y="140" width="0" height="8" rx="3" fill="#e08a1e" fill-opacity="1"><animate attributeName="width" values="0;0;132;132;0" keyTimes="0;0.4313;0.5938;0.985;1" dur="16s" repeatCount="indefinite"/></rect>
 </svg>
 
 - **Metadata-only steps** (`ENV`, `LABEL`, `CMD`, `EXPOSE`) change the
