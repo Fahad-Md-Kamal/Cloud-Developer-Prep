@@ -780,7 +780,7 @@ concrete decisions actually made running a real EKS cluster.
 
 ### Side by Side
 
-<svg viewBox="0 0 760 345" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ECS compared with EKS across control plane, deployment, compute, portability and learning curve" style="width:100%;max-width:760px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 760 345" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ECS compared with EKS across control plane, deployment, compute, portability and learning curve" style="width:100%;max-width:760px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="164" y="6" width="290" height="36" rx="6" fill="#fff4e0" stroke="#b9822f"/>
 <text x="309" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a1a">Amazon ECS</text>
 <rect x="462" y="6" width="292" height="36" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/>
@@ -846,7 +846,7 @@ concrete decisions actually made running a real EKS cluster.
 
 ### How to Choose
 
-<svg viewBox="0 0 760 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision flowchart: choose EKS, Lambda or ECS" style="width:100%;max-width:760px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 760 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision flowchart: choose EKS, Lambda or ECS" style="width:100%;max-width:760px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="230" y="6" width="300" height="50" rx="8" fill="#f5f5f5" stroke="#888"/>
 <text x="380" y="27" text-anchor="middle" font-size="12" fill="#1a1a1a">Must run beyond AWS, or you already rely</text>
 <text x="380" y="45" text-anchor="middle" font-size="12" fill="#1a1a1a">on Kubernetes tooling (Helm, operators)?</text>

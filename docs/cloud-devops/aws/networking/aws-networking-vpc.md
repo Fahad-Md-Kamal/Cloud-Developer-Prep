@@ -21,7 +21,7 @@ the full step-by-step build of this VPC.
 - When you create a VPC, you define a CIDR block — the total pool of private
   IP addresses available to everything inside it.
 
-<svg aria-label="A VPC containing a public subnet with a route to the Internet Gateway and a private subnet with no direct internet route" role="img" style="display:block;margin:16px 0" viewbox="0 0 480 340" width="100%">
+<svg aria-label="A VPC containing a public subnet with a route to the Internet Gateway and a private subnet with no direct internet route" role="img" style="display:block;margin:16px 0;display:block;margin:0 auto" viewbox="0 0 480 340" width="100%">
 <defs>
 <marker id="vi-arrow" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
 <path d="M0,0 L10,5 L0,10 z" fill="#5c5468"></path>
@@ -79,7 +79,7 @@ You see `10.0.0.0`, but the computer sees:
 - The remaining bits are yours to use for individual addresses (the host
   part).
 
-<svg aria-label="CIDR bit breakdown showing locked vs free bits for /16, /24, and /28" role="img" style="display:block;margin:0 0 16px;max-width:680px" viewbox="0 0 680 410" width="100%">
+<svg aria-label="CIDR bit breakdown showing locked vs free bits for /16, /24, and /28" role="img" style="display:block;margin:0 auto 16px;max-width:680px" viewbox="0 0 680 410" width="100%">
 <text style="font-family:'IBM Plex Sans Condensed',sans-serif;font-size:13px;font-weight:700;fill:#211a2b" text-anchor="middle" x="340" y="22">The / number = how many bits are LOCKED from the left</text>
 <text style="font-family:'IBM Plex Sans Condensed',sans-serif;font-size:13px;font-weight:700;fill:#3730a3" text-anchor="end" x="60" y="64">/16</text>
 <rect fill="#dc4c2f" height="30" opacity=".85" rx="4" width="200" x="80" y="46"></rect>

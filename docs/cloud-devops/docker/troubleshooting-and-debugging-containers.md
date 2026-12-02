@@ -17,7 +17,7 @@ failures on ECS and EKS are in
 **Answer:** Ask in order: is it running, if not why did it stop, what
 did it say, then what does it see.
 
-<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triage flow: docker ps -a leads to three branches, exited, running but unhealthy, and running but unreachable" style="width:100%;max-width:780px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triage flow: docker ps -a leads to three branches, exited, running but unhealthy, and running but unreachable" style="width:100%;max-width:780px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="290" y="6" width="200" height="40" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="390" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">docker ps -a</text>
 <line x1="390" y1="46" x2="130" y2="86" stroke="#555" stroke-width="2"/>
@@ -58,7 +58,7 @@ did it say, then what does it see.
 **Answer:** The exit code says *how* it ended. Codes above 128 mean it
 was killed by a signal: the signal number is the code minus 128.
 
-<svg viewBox="0 0 780 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Common container exit codes and what they mean" style="width:100%;max-width:780px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 780 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Common container exit codes and what they mean" style="width:100%;max-width:780px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="6" y="10" width="120" height="110" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
 <text x="66" y="44" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a1a1a">0</text>
 <text x="66" y="68" text-anchor="middle" font-size="11" fill="#1a1a1a">Finished normally</text>

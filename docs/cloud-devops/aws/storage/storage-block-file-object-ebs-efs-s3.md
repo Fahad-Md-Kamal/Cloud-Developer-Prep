@@ -19,7 +19,7 @@ classes, lifecycle, versioning, CLI commands).
 
 ## 1. "What are block, file and object storage, and why does AWS need all three?"
 
-<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Block, file and object storage compared" style="width:100%;max-width:760px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Block, file and object storage compared" style="width:100%;max-width:760px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="6" y="6" width="238" height="178" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
 <text x="125" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a1a">Block: EBS</text>
 <text x="125" y="54" text-anchor="middle" font-size="12" fill="#1a1a1a">A raw disk, split into blocks</text>

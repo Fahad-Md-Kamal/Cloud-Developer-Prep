@@ -116,7 +116,7 @@ CLI to prove you can script it.
 Every piece of the build above, with the full justification: what it does,
 why it exists, and what fails if you remove it.
 
-<svg aria-label="Diagram of the VPC showing two availability zones, each with public, private-app, and private-DB subnets, the Internet Gateway, the single NAT Gateway in AZ-a, and where the ALB, EC2, and RDS components sit" role="img" style="display:block;margin:0 0 16px;max-width:720px" viewbox="0 0 720 540" width="100%">
+<svg aria-label="Diagram of the VPC showing two availability zones, each with public, private-app, and private-DB subnets, the Internet Gateway, the single NAT Gateway in AZ-a, and where the ALB, EC2, and RDS components sit" role="img" style="display:block;margin:0 auto 16px;max-width:720px" viewbox="0 0 720 540" width="100%">
 <defs>
 <marker id="vpc-arrow" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
 <path d="M0,0 L10,5 L0,10 z" fill="#5c5468"></path>

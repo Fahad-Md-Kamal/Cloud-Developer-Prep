@@ -27,7 +27,7 @@ list of layer files, all named by their hash.
   share those layer files on disk and in a registry. Pulling only
   downloads layers you do not already have.
 
-<svg viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of an image: an index points to a manifest, which points to a config and to layers named by digest" style="width:100%;max-width:780px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of an image: an index points to a manifest, which points to a config and to layers named by digest" style="width:100%;max-width:780px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="300" y="6" width="180" height="42" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="390" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">Image index (the tag)</text>
 <text x="390" y="40" text-anchor="middle" font-size="10" fill="#1a1a1a">one entry per CPU architecture</text>
@@ -92,7 +92,7 @@ changes, and every step after it, re-runs.
 - **Key for `COPY` and `ADD`:** a checksum of the files being copied.
   Edit one file and that step, and everything after, re-runs.
 
-<svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a Docker build: three cached steps finish instantly, then the changed step and the step after it run again" style="width:100%;max-width:780px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a Docker build: three cached steps finish instantly, then the changed step and the step after it run again" style="width:100%;max-width:780px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="6" y="50" width="140" height="80" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="76" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">1. FROM python</text>
 <rect x="160" y="50" width="140" height="80" rx="8" fill="#f0f0f0" stroke="#999"/>

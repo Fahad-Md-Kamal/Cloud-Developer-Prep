@@ -27,7 +27,7 @@ turn a compromised app into a compromised host.
 - **Strategy:** defense in depth. Assume the first layer fails, so the
   next one limits the damage.
 
-<svg viewBox="0 0 780 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Defense in depth: five nested layers of container protection around your process" style="width:100%;max-width:780px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 780 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Defense in depth: five nested layers of container protection around your process" style="width:100%;max-width:780px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="6" y="6" width="768" height="318" rx="14" fill="#e8f0fe" stroke="#4a6fa5" stroke-width="2"/>
 <text x="22" y="30" font-size="13" font-weight="bold" fill="#1a1a1a">1. Trusted image: minimal base, pinned digest, scanned, signed</text>
 <rect x="66" y="40" width="648" height="250" rx="12" fill="#e6f4ea" stroke="#3f8f5a" stroke-width="2"/>

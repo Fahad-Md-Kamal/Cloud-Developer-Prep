@@ -21,7 +21,7 @@ Builds on [Docker: Production Container Images](docker-production-images.md)
 **Answer:** Five programs pass the request down, and the last one starts
 your process.
 
-<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of docker run: the request passes from the CLI through dockerd, containerd, the shim and runc to the process, then output flows back" style="width:100%;max-width:860px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of docker run: the request passes from the CLI through dockerd, containerd, the shim and runc to the process, then output flows back" style="width:100%;max-width:860px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="6" y="70" width="140" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
 <text x="76" y="100.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">docker CLI</text>
 <text x="76" y="117.5" text-anchor="middle" font-size="11" fill="#1a1a1a">sends the command</text>

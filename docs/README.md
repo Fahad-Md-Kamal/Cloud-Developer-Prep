@@ -70,6 +70,24 @@ any relative link resolves; there's no docs-root-relative shortcut.
    CI before every deploy, but a stale local copy means the button won't
    include a page you just added when testing with `zensical serve`.
 
+## Animated "live traffic" diagrams
+
+For a process or request flow, use an animated SVG where a packet travels
+hop by hop (see the Docker and API gateway pages for examples). Static
+SVG stays right for structure or side-by-side comparisons.
+
+- **Generator:** `scripts/flowgen.py`. Small working example:
+  `python3 scripts/example_flow_diagram.py` prints an `<svg>` to paste
+  into a page, with a blank line before and after it.
+- **How it works:** SMIL only (`<animateMotion>`, `<animate>`), no CSS or
+  JS. Each packet follows waypoints, nodes light up on arrival, captions
+  swap over time, and everything loops on one shared cycle length.
+- **Raw-HTML rules apply:** no `<style>` tag, no blank lines, no HTML
+  comments inside the SVG (see CLAUDE.md section 7). The generator's
+  output already follows them.
+- **Check it:** `zensical build --clean` does not play animations, so
+  preview with `zensical serve` and watch the loop once.
+
 ## Verify before pushing
 
 ```bash

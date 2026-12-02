@@ -37,7 +37,7 @@ networks and volumes. `docker compose up` makes Docker match it.
   (override with `-p` or `name:`). The name prefixes container, network
   and volume names, which is how two copies of a stack avoid clashing.
 
-<svg viewBox="0 0 830 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of Compose startup order: db becomes healthy, migrate runs and exits, then api and web start" style="width:100%;max-width:830px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 830 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of Compose startup order: db becomes healthy, migrate runs and exits, then api and web start" style="width:100%;max-width:830px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="14" y="60" width="150" height="80" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
 <text x="89" y="95.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">db</text>
 <text x="89" y="112.5" text-anchor="middle" font-size="11" fill="#1a1a1a">postgres</text>

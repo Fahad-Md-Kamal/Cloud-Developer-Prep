@@ -57,7 +57,7 @@ mesh handles traffic between services inside it.
 
 ## 3. "Walk me through what happens to a request inside an API gateway."
 
-<svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a request through the seven gateway stages, with a successful request and a rate-limited one" style="width:100%;max-width:900px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a request through the seven gateway stages, with a successful request and a rate-limited one" style="width:100%;max-width:900px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="4" y="100" width="74" height="60" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="41" y="134" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Client</text>
 <rect x="90" y="100" width="96" height="60" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
@@ -155,7 +155,7 @@ compliance rules apply.
 
 **Pattern 1: Public edge gateway**
 
-<svg viewBox="0 0 830 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of the public edge pattern: DNS lookup, then a request through CDN, WAF, API gateway and service, and a cached reply" style="width:100%;max-width:830px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 830 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of the public edge pattern: DNS lookup, then a request through CDN, WAF, API gateway and service, and a cached reply" style="width:100%;max-width:830px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="6" y="90" width="120" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
 <text x="66" y="120.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Client</text>
 <text x="66" y="137.5" text-anchor="middle" font-size="11" fill="#1a1a1a">browser or app</text>

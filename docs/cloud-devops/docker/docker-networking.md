@@ -15,7 +15,7 @@ on [Production Container Images](docker-production-images.md#namespaces-what-the
 **Answer:** Each container has its own network namespace, connected to a
 virtual switch on the host by a virtual cable.
 
-<svg viewBox="0 0 860 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of container networking: an outbound request with NAT, its reply, an inbound published-port request, and container to container traffic" style="width:100%;max-width:860px;height:auto;font-family:sans-serif">
+<svg viewBox="0 0 860 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of container networking: an outbound request with NAT, its reply, an inbound published-port request, and container to container traffic" style="width:100%;max-width:860px;height:auto;font-family:sans-serif;display:block;margin:0 auto">
 <rect x="4" y="4" width="764" height="300" rx="10" fill="#fafafa" stroke="#bbb"/>
 <text x="20" y="26" text-anchor="start" font-size="13" font-weight="bold" fill="#1a1a1a">Docker host</text>
 <rect x="30" y="50" width="150" height="76" rx="8" fill="#fff4e0" stroke="#b9822f"/>
