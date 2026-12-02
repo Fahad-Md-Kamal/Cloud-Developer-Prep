@@ -12,9 +12,11 @@ same way regardless of session.
   sits at `docs/` root.
 - Nav is flat and domain-based — no "Study Materials" wrapper, no
   "Programming Languages" grouping. Current top-level domains:
-  Frontend, Python, Rust, Backend, Architecture, Microservices &
-  Distributed Systems, Software Testing, Cyber Security, Database,
-  Cloud & DevOps, AI & LLM, Machine Learning, Algorithms, Interview Prep.
+  Computer Science Fundamentals (first: computer and networking basics
+  before depth), Frontend, Python, Rust, Backend, Architecture,
+  Microservices & Distributed Systems, Software Testing, Cyber Security,
+  Database, Cloud & DevOps, AI & LLM, Machine Learning, Algorithms,
+  Interview Prep.
 - **Promote a nested group to its own top-level domain** (or fold one
   into a better-fitting parent) when its scale or scope outgrows its
   current home — precedent: Machine Learning (ex-AI & LLM),

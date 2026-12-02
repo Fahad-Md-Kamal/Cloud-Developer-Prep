@@ -4,6 +4,9 @@ title: "VPC Security, Gateways & the Hands-On Build"
 
 # VPC Security, Gateways & the Hands-On Build
 
+!!! tip "New to networking?"
+    This page assumes the basics. Start with [Network Layers](../../../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md), [TCP & UDP](../../../computer-science/networking-fundamentals/tcp-and-udp.md) in [Networking Fundamentals](../../../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md).
+
 Continues from [AWS Networking: VPC & Subnet Design](aws-networking-vpc.md)
 (VPC basics, CIDR math, subnet types, route tables). This page covers the
 Internet Gateway, NAT Gateway, and bastion host; security groups vs. NACLs;

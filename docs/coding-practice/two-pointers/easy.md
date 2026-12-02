@@ -12,7 +12,7 @@ solution, complexity.
 
 ## 1. Valid Palindrome
 
-See [Two Pointers §2.2.1](../../dsa/2-2-two-pointers.md#221-valid-palindrome)
+See [Two Pointers §2.2.1](../../dsa/core-patterns/two-pointers.md#221-valid-palindrome)
 for the full walkthrough.
 
 **Problem:** Given a string, determine if it's a palindrome, considering
@@ -130,7 +130,7 @@ problem; O(1) extra beyond it).
 
 ## 4. Merge Strings Alternately
 
-See [Two Pointers §2.2.4](../../dsa/2-2-two-pointers.md#224-merge-strings-alternately)
+See [Two Pointers §2.2.4](../../dsa/core-patterns/two-pointers.md#224-merge-strings-alternately)
 for the full walkthrough.
 
 **Problem:** Given two strings `word1` and `word2`, merge them by

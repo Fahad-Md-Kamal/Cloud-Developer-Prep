@@ -14,7 +14,7 @@ something the tool's defaults never covered.
 ## Why Some Pages Need a Real Browser at All
 
 A plain HTTP `GET` (see
-[how a browser actually fetches a page](../architecture/how-the-internet-moves-files.md))
+[how a browser actually fetches a page](../computer-science/networking-fundamentals/how-the-internet-moves-files.md))
 returns whatever HTML the server sent — for a traditional server-rendered
 page, that's the full content. For a modern single-page application, the
 server often sends back a nearly empty HTML shell plus a bundle of

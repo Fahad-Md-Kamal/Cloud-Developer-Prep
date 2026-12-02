@@ -4,6 +4,46 @@
     "url": "./"
   },
   {
+    "title": "How Interpreters & Compilers Actually Work",
+    "url": "computer-science/how-programs-run/how-interpreters-and-compilers-work/"
+  },
+  {
+    "title": "Computer Architecture & How a CPU Actually Processes Instructions",
+    "url": "computer-science/how-programs-run/computer-and-cpu-architecture/"
+  },
+  {
+    "title": "The OS Kernel",
+    "url": "computer-science/how-programs-run/operating-system-kernel/"
+  },
+  {
+    "title": "The Network Layers",
+    "url": "computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip/"
+  },
+  {
+    "title": "IP, Routing & NAT",
+    "url": "computer-science/networking-fundamentals/ip-addressing-routing-and-nat/"
+  },
+  {
+    "title": "TCP & UDP",
+    "url": "computer-science/networking-fundamentals/tcp-and-udp/"
+  },
+  {
+    "title": "DNS Fundamentals",
+    "url": "computer-science/networking-fundamentals/dns-fundamentals/"
+  },
+  {
+    "title": "HTTP & TLS",
+    "url": "computer-science/networking-fundamentals/http-and-tls/"
+  },
+  {
+    "title": "How the Internet Moves Files",
+    "url": "computer-science/networking-fundamentals/how-the-internet-moves-files/"
+  },
+  {
+    "title": "What Happens When You Type a URL",
+    "url": "computer-science/networking-fundamentals/what-happens-when-you-type-a-url/"
+  },
+  {
     "title": "Frontend Fundamentals",
     "url": "frontend/frontend-fundamentals/"
   },
@@ -494,10 +534,6 @@
   {
     "title": "Version Control & Git Workflows",
     "url": "architecture/version-control-and-git-workflows/"
-  },
-  {
-    "title": "How the Internet Moves Files",
-    "url": "architecture/how-the-internet-moves-files/"
   },
   {
     "title": "API Paradigms & Patterns",
@@ -1204,76 +1240,68 @@
     "url": "machine-learning/ml-system-design-interviews/"
   },
   {
+    "title": "Blind 75 / Grind 75 / NeetCode 150",
+    "url": "dsa/roadmaps-and-tools/blind-75-grind-75-neetcode-150/"
+  },
+  {
+    "title": "Visualizing Algorithms with AI",
+    "url": "dsa/roadmaps-and-tools/ai-assisted-algorithm-visualization/"
+  },
+  {
     "title": "Big-O & the Hardware Underneath It",
     "url": "dsa/big-o-and-memory-hardware/"
   },
   {
-    "title": "How Interpreters & Compilers Actually Work",
-    "url": "dsa/how-interpreters-and-compilers-work/"
-  },
-  {
-    "title": "Computer Architecture & How a CPU Actually Processes Instructions",
-    "url": "dsa/computer-and-cpu-architecture/"
-  },
-  {
-    "title": "Blind 75 / Grind 75 / NeetCode 150",
-    "url": "dsa/blind-75-grind-75-neetcode-150/"
-  },
-  {
-    "title": "Visualizing Algorithms with AI",
-    "url": "dsa/ai-assisted-algorithm-visualization/"
-  },
-  {
     "title": "Arrays & Hashing",
-    "url": "dsa/2-1-arrays-and-hashing/"
+    "url": "dsa/core-patterns/arrays-and-hashing/"
   },
   {
     "title": "Two Pointers",
-    "url": "dsa/2-2-two-pointers/"
+    "url": "dsa/core-patterns/two-pointers/"
   },
   {
     "title": "Sliding Window",
-    "url": "dsa/2-3-sliding-window/"
+    "url": "dsa/core-patterns/sliding-window/"
   },
   {
     "title": "Stack",
-    "url": "dsa/2-4-stack/"
+    "url": "dsa/core-patterns/stack/"
   },
   {
     "title": "Binary Search",
-    "url": "dsa/2-5-binary-search/"
+    "url": "dsa/core-patterns/binary-search/"
   },
   {
     "title": "Linked List",
-    "url": "dsa/2-6-linked-list/"
+    "url": "dsa/core-patterns/linked-list/"
   },
   {
     "title": "Trees",
-    "url": "dsa/2-7-trees/"
+    "url": "dsa/core-patterns/trees/"
   },
   {
     "title": "Tries / Prefix Tree",
-    "url": "dsa/2-8-tries-prefix-tree/"
+    "url": "dsa/advanced-patterns/tries-prefix-tree/"
   },
   {
     "title": "Heap / Priority Queue",
-    "url": "dsa/2-9-heap-priority-queue/"
+    "url": "dsa/advanced-patterns/heap-priority-queue/"
   },
   {
     "title": "Backtracking",
-    "url": "dsa/2-10-backtracking/"
+    "url": "dsa/advanced-patterns/backtracking/"
   },
   {
     "title": "Graphs",
-    "url": "dsa/2-11-graphs/"
+    "url": "dsa/advanced-patterns/graphs/"
   },
   {
     "title": "Dynamic Programming",
-    "url": "dsa/2-12-dynamic-programming/"
+    "url": "dsa/advanced-patterns/dynamic-programming/"
   },
   {
     "title": "Design",
-    "url": "dsa/2-13-design/"
+    "url": "dsa/advanced-patterns/design-data-structures/"
   },
   {
     "title": "Easy",

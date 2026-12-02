@@ -130,7 +130,7 @@ journalctl -u myapp -f     # follow that service's logs live
     entirely — the tool for when `curl`'s view isn't enough and the
     question is genuinely "what is actually going out over this
     network interface." Builds directly on
-    [how TCP actually moves bytes](../../architecture/how-the-internet-moves-files.md#from-bytes-to-packets-what-tcp-actually-does).
+    [how TCP actually moves bytes](../../computer-science/networking-fundamentals/how-the-internet-moves-files.md#from-bytes-to-packets-what-tcp-actually-does).
 
 `dig` / `nslookup`
 :   Query DNS directly, bypassing whatever a client library might be

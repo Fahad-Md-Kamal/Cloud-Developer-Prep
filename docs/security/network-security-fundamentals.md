@@ -4,6 +4,9 @@ title: "Network Security Fundamentals"
 
 # Network Security Fundamentals
 
+!!! tip "New to networking?"
+    This page assumes the basics. Start with [Network Layers](../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md), [IP, Routing & NAT](../computer-science/networking-fundamentals/ip-addressing-routing-and-nat.md), [DNS Fundamentals](../computer-science/networking-fundamentals/dns-fundamentals.md) in [Networking Fundamentals](../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md).
+
 [VPC Connectivity & Hybrid Networking](../cloud-devops/aws/networking/vpc-connectivity-and-hybrid-networking.md)
 already covers Site-to-Site VPN and Direct Connect from AWS's specific
 service angle. This page covers the vendor-agnostic mechanisms

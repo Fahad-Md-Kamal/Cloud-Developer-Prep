@@ -4,6 +4,9 @@ title: "API Gateway Request Lifecycle, Deployment Patterns & Anti-Patterns"
 
 # API Gateway Request Lifecycle, Deployment Patterns & Anti-Patterns
 
+!!! tip "New to networking?"
+    This page assumes the basics. Start with [HTTP & TLS](../computer-science/networking-fundamentals/http-and-tls.md), [Network Layers](../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md) in [Networking Fundamentals](../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md).
+
 The step-by-step path of one request through a gateway, the five ways
 gateways are deployed, and the production rules (and mistakes) that
 interviewers probe. Builds on [API Gateway Architecture](api-gateway-architecture.md)

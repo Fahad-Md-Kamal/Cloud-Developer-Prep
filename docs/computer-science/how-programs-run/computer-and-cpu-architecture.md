@@ -28,7 +28,7 @@ measurable trade-offs when it guesses wrong.
   memory and pathways for instructions vs. data, avoiding that
   contention entirely. It's less flexible for general-purpose computing,
   which is exactly why it's common specifically in
-  [microcontrollers](../python/language-fundamentals/python-implementations.md#6-micropython-and-circuitpython-why-does-python-need-a-completely-separate-implementation-for-embedded-hardware) —
+  [microcontrollers](../../python/language-fundamentals/python-implementations.md#6-micropython-and-circuitpython-why-does-python-need-a-completely-separate-implementation-for-embedded-hardware) —
   a fixed, known program doesn't need the flexibility von Neumann's
   shared memory buys you, and avoiding the bottleneck matters more on
   constrained hardware.
@@ -40,7 +40,7 @@ measurable trade-offs when it guesses wrong.
 - **Registers** — a small number of extremely fast storage slots
   directly inside the CPU itself, holding the data currently being
   worked on. Even faster than
-  [L1 cache](big-o-and-memory-hardware.md#the-memory-hierarchy-why-ram-isnt-one-speed) —
+  [L1 cache](../../dsa/big-o-and-memory-hardware.md#the-memory-hierarchy-why-ram-isnt-one-speed) —
   the fastest, smallest, most expensive tier of the entire memory
   hierarchy, one step closer to the CPU than any cache level.
 - **The ALU (Arithmetic Logic Unit)** — the component that actually
@@ -196,13 +196,13 @@ measurable trade-offs when it guesses wrong.
   hyperthreading on one core does.
 - This is the actual hardware mechanism underneath
   [why multiprocessing achieves real parallel speedup for CPU-bound
-  Python work while GIL-constrained threading can't](../python/concurrency/threading-and-the-gil.md) —
+  Python work while GIL-constrained threading can't](../../python/concurrency/threading-and-the-gil.md) —
   separate OS processes can genuinely be scheduled onto separate
   physical cores, each executing independently; threads inside one
   GIL-holding process are all competing for the same single core's
   bytecode-execution turn, regardless of how many physical cores the
   machine actually has.
-- [Multiprocessing in Practice](../python/concurrency/multiprocessing-in-practice.md)
+- [Multiprocessing in Practice](../../python/concurrency/multiprocessing-in-practice.md)
   covers the practical Python-side mechanics of actually using this —
   this page is the hardware fact that makes that approach work at all.
 
@@ -219,7 +219,7 @@ measurable trade-offs when it guesses wrong.
 - A newer chip at a lower clock speed can comfortably outperform an
   older one at a higher clock speed — the same "a single number hides
   what actually matters" lesson already established for
-  [what Big-O itself throws away](big-o-and-memory-hardware.md#what-big-o-actually-measures-and-what-it-throws-away):
+  [what Big-O itself throws away](../../dsa/big-o-and-memory-hardware.md#what-big-o-actually-measures-and-what-it-throws-away):
   a clean, simple metric is a real signal, but never the whole picture
   on its own.
 

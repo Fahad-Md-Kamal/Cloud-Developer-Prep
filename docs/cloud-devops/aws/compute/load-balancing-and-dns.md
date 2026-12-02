@@ -4,6 +4,9 @@ title: "Load Balancing & DNS"
 
 # Load Balancing & DNS
 
+!!! tip "New to networking?"
+    This page assumes the basics. Start with [Network Layers](../../../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md), [DNS Fundamentals](../../../computer-science/networking-fundamentals/dns-fundamentals.md), [HTTP & TLS](../../../computer-science/networking-fundamentals/http-and-tls.md) in [Networking Fundamentals](../../../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md).
+
 The Application Load Balancer and Network Load Balancer in depth — routing, health checks, TLS termination via ACM — plus Route 53 DNS records and routing policies. Heavy on the actual `aws elbv2`/`aws acm`/`aws route53` CLI workflows and the failure modes (502s, 503s, timeouts) you actually hit wiring these together, not just the conceptual comparison.
 
 ## Application Load Balancer (ALB) Deep Dive

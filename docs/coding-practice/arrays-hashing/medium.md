@@ -11,7 +11,7 @@ bucket sort, or a prefix/suffix product built without division.
 
 ## 1. Group Anagrams
 
-See [Arrays & Hashing §2.1.3](../../dsa/2-1-arrays-and-hashing.md#213-group-anagrams)
+See [Arrays & Hashing §2.1.3](../../dsa/core-patterns/arrays-and-hashing.md#213-group-anagrams)
 for the full walkthrough.
 
 **Problem:** Given an array of strings, group the anagrams together.
@@ -46,7 +46,7 @@ def group_anagrams(strs: list[str]) -> list[list[str]]:
 
 ## 2. Top K Frequent Elements
 
-See [Arrays & Hashing §2.1.4](../../dsa/2-1-arrays-and-hashing.md#214-top-k-frequent-elements)
+See [Arrays & Hashing §2.1.4](../../dsa/core-patterns/arrays-and-hashing.md#214-top-k-frequent-elements)
 for the full walkthrough.
 
 **Problem:** Given an integer array and an integer `k`, return the `k`
@@ -93,7 +93,7 @@ def top_k_frequent(nums: list[int], k: int) -> list[int]:
 
 ## 3. Product of Array Except Self
 
-See [Arrays & Hashing §2.1.5](../../dsa/2-1-arrays-and-hashing.md#215-product-of-array-except-self)
+See [Arrays & Hashing §2.1.5](../../dsa/core-patterns/arrays-and-hashing.md#215-product-of-array-except-self)
 for the full walkthrough.
 
 **Problem:** Given an integer array `nums`, return an array where
@@ -139,7 +139,7 @@ def product_except_self(nums: list[int]) -> list[int]:
 
 ## 4. Longest Consecutive Sequence
 
-See [Arrays & Hashing §2.1.6](../../dsa/2-1-arrays-and-hashing.md#216-longest-consecutive-sequence)
+See [Arrays & Hashing §2.1.6](../../dsa/core-patterns/arrays-and-hashing.md#216-longest-consecutive-sequence)
 for the full walkthrough.
 
 **Problem:** Given an unsorted integer array, return the length of the

@@ -4,6 +4,9 @@ title: "AWS Networking: VPC & Subnet Design"
 
 # AWS Networking: VPC & Subnet Design
 
+!!! tip "New to networking?"
+    This page assumes the basics. Start with [IP, Routing & NAT](../../../computer-science/networking-fundamentals/ip-addressing-routing-and-nat.md), [Network Layers](../../../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md) in [Networking Fundamentals](../../../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md).
+
 A hand-built VPC lab, worked from first principles: what a VPC actually is, the
 bit-math behind CIDR notation, why subnets split into public and private, and
 how route tables decide where traffic goes. Two full CIDR practice sets are

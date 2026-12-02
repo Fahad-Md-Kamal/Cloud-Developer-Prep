@@ -22,7 +22,7 @@ most common mistake to avoid making along the way.
   are both attacks on legitimate protocols — understanding the attack
   requires first understanding what the protocol does when it's
   working correctly. Start with
-  [How the Internet Moves Files](../architecture/how-the-internet-moves-files.md)
+  [How the Internet Moves Files](../computer-science/networking-fundamentals/how-the-internet-moves-files.md)
   and
   [How DNS Resolution Actually Works](../cloud-devops/aws/compute/load-balancing-and-dns.md#how-dns-resolution-actually-works).
 - **Operating systems and the command line, Linux specifically** —

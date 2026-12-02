@@ -4,6 +4,9 @@ title: "Docker Networking: Bridges, Port Publishing & Container DNS"
 
 # Docker Networking: Bridges, Port Publishing & Container DNS
 
+!!! tip "New to networking?"
+    This page assumes the basics. Start with [Network Layers](../../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md), [IP, Routing & NAT](../../computer-science/networking-fundamentals/ip-addressing-routing-and-nat.md) in [Networking Fundamentals](../../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md).
+
 How a container gets an IP address, how two containers find each other,
 and what `-p 8080:80` really does to the host. Most "I cannot reach my
 container" problems are explained by the pictures on this page. Builds

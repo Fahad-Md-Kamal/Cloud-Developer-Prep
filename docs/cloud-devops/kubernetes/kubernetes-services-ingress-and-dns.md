@@ -4,6 +4,9 @@ title: "Kubernetes Networking: Services, Ingress, Gateway API, DNS & NetworkPoli
 
 # Kubernetes Networking: Services, Ingress, Gateway API, DNS & NetworkPolicy
 
+!!! tip "New to networking?"
+    This page assumes the basics. Start with [Network Layers](../../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md), [IP, Routing & NAT](../../computer-science/networking-fundamentals/ip-addressing-routing-and-nat.md), [DNS Fundamentals](../../computer-science/networking-fundamentals/dns-fundamentals.md) in [Networking Fundamentals](../../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md).
+
 How a request gets to the right Pod when Pods come and go and their IPs
 change. Builds on [Kubernetes Workloads](kubernetes-workloads-and-probes.md)
 and [Docker Networking](../docker/docker-networking.md) (network

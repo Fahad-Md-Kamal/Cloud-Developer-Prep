@@ -13,7 +13,7 @@ page links to it instead of re-explaining it.
 
 ## 1. Two Sum
 
-See [Arrays & Hashing §2.1.3](../../dsa/2-1-arrays-and-hashing.md#213-two-sum)
+See [Arrays & Hashing §2.1.3](../../dsa/core-patterns/arrays-and-hashing.md#213-two-sum)
 for the full walkthrough — this is the condensed drill version.
 
 **Problem:** Given an array of integers `nums` and an integer `target`,
@@ -49,7 +49,7 @@ def two_sum(nums: list[int], target: int) -> list[int]:
 
 ## 2. Contains Duplicate
 
-See [Arrays & Hashing §2.1.2](../../dsa/2-1-arrays-and-hashing.md#212-contains-duplicate)
+See [Arrays & Hashing §2.1.2](../../dsa/core-patterns/arrays-and-hashing.md#212-contains-duplicate)
 for the full walkthrough.
 
 **Problem:** Given an integer array `nums`, return `true` if any value
@@ -78,7 +78,7 @@ def contains_duplicate(nums: list[int]) -> bool:
 
 ## 3. Majority Element
 
-See [Arrays & Hashing §2.1.1](../../dsa/2-1-arrays-and-hashing.md#211-majority-element-grind-75)
+See [Arrays & Hashing §2.1.1](../../dsa/core-patterns/arrays-and-hashing.md#211-majority-element-grind-75)
 for the full Boyer-Moore Voting walkthrough.
 
 **Problem:** Given an array `nums` of size `n`, return the element that

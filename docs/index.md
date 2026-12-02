@@ -7,10 +7,10 @@ icon: lucide/house
 
 **A Living, Multi-Domain Study & Interview Guide**
 
-A full map of software engineering — Frontend, Python, Rust, Backend,
+A full map of software engineering — Computer Science Fundamentals, Frontend, Python, Rust, Backend,
 Architecture, Microservices & Distributed Systems, Software Testing,
 Cyber Security, Database, Cloud & DevOps, AI & LLM, Machine Learning,
-Algorithms, and Interview Prep — fourteen domains, 260+ chapters and
+Algorithms, and Interview Prep — fifteen domains, 260+ chapters and
 still growing, built from real practice sessions rather than a static
 checklist.
 
@@ -101,6 +101,31 @@ inside the relevant chapter, not on separate pages:
 
 Organized by domain instead of by when each topic was added — each
 top-level area one click deep from here.
+
+### Computer Science Fundamentals
+
+Start here. How a computer runs your code and how computers talk to each
+other: the foundation under every other domain. Language- and
+cloud-independent, it explains *why* much of the rest of the guide behaves
+the way it does.
+
+- **How Programs Run**
+    - [How Interpreters & Compilers Actually Work](computer-science/how-programs-run/how-interpreters-and-compilers-work.md) —
+      lexing/parsing/AST, bytecode, JIT compilation (animated), the CPU's fetch-decode-execute cycle
+    - [Computer Architecture & How a CPU Actually Processes Instructions](computer-science/how-programs-run/computer-and-cpu-architecture.md) —
+      registers/ALU/control unit, pipelining (animated), branch prediction
+      and Spectre/Meltdown, CISC vs. RISC, why multi-core is real hardware
+      parallelism
+    - [The OS Kernel](computer-science/how-programs-run/operating-system-kernel.md) —
+      system calls, scheduling, virtual memory, interrupts, boot (animated)
+- **Networking Fundamentals**
+    - [The Network Layers](computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md) — OSI vs TCP/IP, encapsulation, L2 to L7, troubleshooting by layer
+    - [IP, Routing & NAT](computer-science/networking-fundamentals/ip-addressing-routing-and-nat.md) — IP addresses, routing tables, ARP, TTL, NAT, ports
+    - [TCP & UDP](computer-science/networking-fundamentals/tcp-and-udp.md) — handshake, reliability, flow and congestion control, UDP, sockets
+    - [DNS Fundamentals](computer-science/networking-fundamentals/dns-fundamentals.md) — the resolution chain, TTL and caching, record types, dig
+    - [HTTP & TLS](computer-science/networking-fundamentals/http-and-tls.md) — HTTP/1.1 to 3, the TLS handshake, certificates
+    - [How the Internet Moves Files](computer-science/networking-fundamentals/how-the-internet-moves-files.md) — TCP segmentation, multipart uploads, chunked transfer, Range requests
+    - [What Happens When You Type a URL](computer-science/networking-fundamentals/what-happens-when-you-type-a-url.md) — every layer working together, with where it can fail
 
 ### Frontend
 
@@ -362,7 +387,7 @@ sits underneath.
     - [Refactoring Legacy Systems](architecture/refactoring-legacy-systems.md)
     - [Version Control & Git Workflows](architecture/version-control-and-git-workflows.md)
 - **APIs**
-    - [How the Internet Moves Files](architecture/how-the-internet-moves-files.md) —
+    - [How the Internet Moves Files](computer-science/networking-fundamentals/how-the-internet-moves-files.md) —
       TCP segmentation, multipart uploads, chunked transfer, Range requests
     - [API Paradigms & Patterns](architecture/api-paradigms-and-patterns.md)
     - [REST Deep Dive](architecture/rest-deep-dive.md)
@@ -769,30 +794,27 @@ Engineer"/"Data Scientist" interviews actually test.
 A parallel-track universal skill, not backend-architecture-specific —
 usually practiced alongside everything else, not saved for last.
 
+- **Roadmaps & Tools**
+    - [Blind 75, Grind 75 & NeetCode 150](dsa/roadmaps-and-tools/blind-75-grind-75-neetcode-150.md)
+    - [Visualizing Algorithms with AI](dsa/roadmaps-and-tools/ai-assisted-algorithm-visualization.md) —
+      a reusable prompt for generating a NeetCode-style step-through visualizer for your own solution
 - [Big-O & the Hardware Underneath It](dsa/big-o-and-memory-hardware.md) —
   cache lines, memory locality, virtual memory
-- [How Interpreters & Compilers Actually Work](dsa/how-interpreters-and-compilers-work.md) —
-  lexing/parsing/AST, bytecode, JIT compilation (animated), the CPU's fetch-decode-execute cycle
-- [Computer Architecture & How a CPU Actually Processes Instructions](dsa/computer-and-cpu-architecture.md) —
-  registers/ALU/control unit, pipelining (animated), branch prediction
-  and Spectre/Meltdown, CISC vs. RISC, why multi-core is real hardware
-  parallelism
-- [Blind 75, Grind 75 & NeetCode 150](dsa/blind-75-grind-75-neetcode-150.md)
-- [Visualizing Algorithms with AI](dsa/ai-assisted-algorithm-visualization.md) —
-  a reusable prompt for generating a NeetCode-style step-through visualizer for your own solution
-- [Arrays & Hashing](dsa/2-1-arrays-and-hashing.md)
-- [Two Pointers](dsa/2-2-two-pointers.md)
-- [Sliding Window](dsa/2-3-sliding-window.md)
-- [Stack](dsa/2-4-stack.md)
-- [Binary Search](dsa/2-5-binary-search.md)
-- [Linked List](dsa/2-6-linked-list.md)
-- [Trees](dsa/2-7-trees.md)
-- [Tries / Prefix Tree](dsa/2-8-tries-prefix-tree.md)
-- [Heap / Priority Queue](dsa/2-9-heap-priority-queue.md)
-- [Backtracking](dsa/2-10-backtracking.md)
-- [Graphs](dsa/2-11-graphs.md)
-- [Dynamic Programming](dsa/2-12-dynamic-programming.md)
-- [Design](dsa/2-13-design.md)
+- **Core Patterns**
+    - [Arrays & Hashing](dsa/core-patterns/arrays-and-hashing.md)
+    - [Two Pointers](dsa/core-patterns/two-pointers.md)
+    - [Sliding Window](dsa/core-patterns/sliding-window.md)
+    - [Stack](dsa/core-patterns/stack.md)
+    - [Binary Search](dsa/core-patterns/binary-search.md)
+    - [Linked List](dsa/core-patterns/linked-list.md)
+    - [Trees](dsa/core-patterns/trees.md)
+- **Advanced Patterns**
+    - [Tries / Prefix Tree](dsa/advanced-patterns/tries-prefix-tree.md)
+    - [Heap / Priority Queue](dsa/advanced-patterns/heap-priority-queue.md)
+    - [Backtracking](dsa/advanced-patterns/backtracking.md)
+    - [Graphs](dsa/advanced-patterns/graphs.md)
+    - [Dynamic Programming](dsa/advanced-patterns/dynamic-programming.md)
+    - [Design](dsa/advanced-patterns/design-data-structures.md)
 
 ### Coding Practice
 

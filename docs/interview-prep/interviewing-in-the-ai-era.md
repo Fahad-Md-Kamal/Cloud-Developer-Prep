@@ -122,7 +122,7 @@ question rather than something an interviewer infers from your code.
 
 **Answer:**
 
-- This site's own [AI-Assisted Algorithm Visualization](../dsa/ai-assisted-algorithm-visualization.md)
+- This site's own [AI-Assisted Algorithm Visualization](../dsa/roadmaps-and-tools/ai-assisted-algorithm-visualization.md)
   page is a concrete example — a reusable prompt template for
   generating a visual trace of a DSA pattern, used as a study aid, not
   as a way to skip understanding the algorithm.

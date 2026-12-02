@@ -109,18 +109,18 @@ Here's my solution:
 **Answer:**
 
 - Patterns with genuinely spatial, hard-to-hold-in-your-head state
-  benefit most: [Two Pointers](2-2-two-pointers.md),
-  [Sliding Window](2-3-sliding-window.md), [Stack](2-4-stack.md),
-  [Linked List](2-6-linked-list.md), [Trees](2-7-trees.md),
-  [Graphs](2-11-graphs.md), and [Backtracking](2-10-backtracking.md)
+  benefit most: [Two Pointers](../core-patterns/two-pointers.md),
+  [Sliding Window](../core-patterns/sliding-window.md), [Stack](../core-patterns/stack.md),
+  [Linked List](../core-patterns/linked-list.md), [Trees](../core-patterns/trees.md),
+  [Graphs](../advanced-patterns/graphs.md), and [Backtracking](../advanced-patterns/backtracking.md)
   (watching the recursion tree/call stack actually unwind is
   genuinely clarifying).
-- [Dynamic Programming](2-12-dynamic-programming.md) benefits
+- [Dynamic Programming](../advanced-patterns/dynamic-programming.md) benefits
   specifically for 2D table-filling problems — watching a DP table
   populate cell by cell makes the recurrence relation concrete in a
   way the formula alone often doesn't.
 - Lower-value here: straightforward
-  [Arrays & Hashing](2-1-arrays-and-hashing.md) problems with simple,
+  [Arrays & Hashing](../core-patterns/arrays-and-hashing.md) problems with simple,
   non-spatial state (a single running count, one hash map lookup) —
   still fine to generate, just lower marginal benefit than the
   patterns above.

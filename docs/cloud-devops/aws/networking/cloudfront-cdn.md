@@ -4,6 +4,9 @@ title: "CloudFront: Content Delivery & Edge Caching"
 
 # CloudFront: Content Delivery & Edge Caching
 
+!!! tip "New to networking?"
+    This page assumes the basics. Start with [DNS Fundamentals](../../../computer-science/networking-fundamentals/dns-fundamentals.md), [HTTP & TLS](../../../computer-science/networking-fundamentals/http-and-tls.md) in [Networking Fundamentals](../../../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md).
+
 CloudFront shows up constantly elsewhere in this project as a detail —
 [WAF attaches to it](../security-and-governance/aws-security-and-compliance-services.md#waf-web-application-firewall),
 [ACM certs for it must be in `us-east-1`](../compute/load-balancing-and-dns.md#tls-termination-with-acm),

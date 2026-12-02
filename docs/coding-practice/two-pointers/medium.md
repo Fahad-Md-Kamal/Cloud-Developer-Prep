@@ -54,7 +54,7 @@ version's O(n) space, precisely because the input is pre-sorted.
 
 ## 2. 3Sum
 
-See [Two Pointers §2.2.2](../../dsa/2-2-two-pointers.md#222-3sum) for
+See [Two Pointers §2.2.2](../../dsa/core-patterns/two-pointers.md#222-3sum) for
 the full walkthrough.
 
 **Problem:** Given an integer array, return all unique triplets that
@@ -158,7 +158,7 @@ def three_sum_closest(nums: list[int], target: int) -> int:
 
 ## 4. Container With Most Water
 
-See [Two Pointers §2.2.3](../../dsa/2-2-two-pointers.md#223-container-with-most-water)
+See [Two Pointers §2.2.3](../../dsa/core-patterns/two-pointers.md#223-container-with-most-water)
 for the full walkthrough.
 
 **Problem:** Given an array of heights representing vertical lines,
