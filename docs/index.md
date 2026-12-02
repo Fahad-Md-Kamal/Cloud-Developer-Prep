@@ -698,58 +698,55 @@ mistakes and fixes kept in as teaching material.
 
 **Fundamentals**
 
-- [AGI & ASI: The Intelligence Spectrum](ai-llm/agi-and-asi.md) — narrow
-  AI vs. AGI vs. ASI, how we'd measure AGI, and the alignment problem
-- [Types of AI Models & What They Actually Cost](ai-llm/types-of-ai-models-and-their-cost.md) —
-  genuinely starts from zero: what a model/training/a parameter even
-  is, then classification vs. generation vs. embeddings, and why cost
-  tracks output length, not task difficulty
-- [How LLMs Actually Work: Tokens, Attention & Generation](ai-llm/how-llms-actually-work.md) —
-  tokenization, self-attention, autoregressive sampling, why context
-  windows are a hard limit
-- [Fine-Tuning & the Model Training Lifecycle](ai-llm/fine-tuning-and-training-lifecycle.md) —
-  pretraining, SFT, RLHF/DPO, LoRA, and when to actually fine-tune
-- [Why LLMs Hallucinate](ai-llm/why-llms-hallucinate.md) — the mechanism,
-  and how to actually reduce it in production
+- [AGI & ASI: The Intelligence Spectrum](ai-llm/fundamentals/agi-and-asi.md) — narrow AI vs. AGI vs. ASI, how we'd measure AGI, and the alignment problem
+- [Types of AI Models & What They Actually Cost](ai-llm/fundamentals/types-of-ai-models-and-their-cost.md) — what a model, training and a parameter are, then classification vs. generation vs. embeddings, and why cost tracks output length
+- [How LLMs Actually Work: Tokens, Attention & Generation](ai-llm/fundamentals/how-llms-actually-work.md) — tokenization, self-attention, autoregressive sampling, why context windows are a hard limit
+- [Reasoning Models & Test-Time Compute](ai-llm/fundamentals/reasoning-models.md) — thinking tokens, effort and budgets, when reasoning helps and when it only costs more
+- [Fine-Tuning & the Model Training Lifecycle](ai-llm/fundamentals/fine-tuning-and-training-lifecycle.md) — pretraining, SFT, RLHF/DPO, LoRA, and when to actually fine-tune
+- [Why LLMs Hallucinate](ai-llm/fundamentals/why-llms-hallucinate.md) — the mechanism, and how to actually reduce it in production
 
-**Multimodal & Local Deployment**
+**Prompting & Context**
 
-- [Multimodal Models](ai-llm/multimodal-models.md) — how image/audio
-  input fits into the same transformer mechanism as text
-- [Quantization & Running Models Locally](ai-llm/quantization-and-local-models.md) —
-  GGUF, llama.cpp, Ollama, and self-hosting trade-offs
+- [Prompt Engineering & Context Management](ai-llm/prompting-and-context/prompt-engineering.md) — few-shot, chain of thought, structured output, prompt injection, long conversations
+- [Tool Calling & Structured Outputs](ai-llm/prompting-and-context/tool-calling-and-structured-outputs.md) — how tool use works on the wire, schemas, strict mode, parallel calls, validation
+- [Context Engineering & Agent Memory](ai-llm/prompting-and-context/context-engineering-and-agent-memory.md) — what goes in the window, compaction, retrieval, and memory that survives a session
 
 **LLM APIs & Gateway**
 
-- [LLM APIs & Providers](ai-llm/llm-apis-and-providers.md) — provider selection, auth, cost, async clients
-- [LLM Gateway & Multi-Provider Integration](ai-llm/llm-gateway-multi-provider.md) — LiteLLM, provider fallback
-- [LLM Response Caching](ai-llm/llm-response-caching.md) — semantic & hybrid caching
+- [LLM APIs & Providers](ai-llm/apis-and-gateway/llm-apis-and-providers.md) — provider selection, credentials, what drives cost, token counting
+- [Production LLM Clients](ai-llm/apis-and-gateway/production-llm-clients.md) — async clients, your own rate limiting, retries, monitoring, LLM-specific security
+- [LLM Gateway & Multi-Provider Integration](ai-llm/apis-and-gateway/llm-gateway-multi-provider.md) — LiteLLM, provider fallback
+- [LLM Response Caching](ai-llm/apis-and-gateway/llm-response-caching.md) — semantic and hybrid caching
 
-**Agents & Prompting**
+**Models & Deployment**
 
-- [Prompt Engineering & Context Management](ai-llm/prompt-engineering.md)
-- [Agentic AI Fundamentals](ai-llm/agentic-ai-fundamentals.md) — the agent loop, and how to actually build agents with API access
-- [Model Context Protocol (MCP)](ai-llm/model-context-protocol.md) —
-  the standard behind Claude Code's own tool/resource access
-- [Designing Adaptive AI Interview Systems](ai-llm/adaptive-ai-interview-systems.md) —
-  LLM-driven question generation, answer scoring, and Computerized Adaptive Testing
-- [Evaluating LLM Output at Scale](ai-llm/evaluating-llm-output.md) —
-  benchmarks, golden sets, and LLM-as-judge pitfalls
-- [Multi-Agent Systems](ai-llm/multi-agent-systems.md) — coordination topologies, debugging
-- [Autogen: Multi-Agent Orchestration](ai-llm/autogen-orchestration.md)
+- [Multimodal Models](ai-llm/models-and-deployment/multimodal-models.md) — how image and audio input fits into the same transformer mechanism as text
+- [Quantization & Running Models Locally](ai-llm/models-and-deployment/quantization-and-local-models.md) — GGUF, llama.cpp, Ollama, and self-hosting trade-offs
+- [Inference Serving & the KV Cache](ai-llm/models-and-deployment/inference-serving-and-kv-cache.md) — prefill vs. decode, the KV cache, continuous batching, vLLM, speculative decoding
 
 **RAG & Retrieval**
 
-- [Embeddings & Semantic Search](ai-llm/embeddings-semantic-search.md)
-- [RAG & Vector Databases](ai-llm/rag-and-vector-databases.md)
-- [RAG Project Ideas: Beginner to Production](ai-llm/rag-project-ideas.md) —
-  a progression of build projects, from a single-PDF bot to a
-  production-grade multi-tenant assistant
+- [Embeddings & Semantic Search](ai-llm/rag-and-retrieval/embeddings-semantic-search.md)
+- [RAG Pipelines & Chunking](ai-llm/rag-and-retrieval/rag-pipelines-and-chunking.md) — the pipeline end to end, chunking, context budgeting
+- [Vector Databases & Retrieval Quality](ai-llm/rag-and-retrieval/vector-databases-and-retrieval-quality.md) — choosing a vector database, hybrid search, multi-hop, query expansion, fresh indexes
+- [RAG Project Ideas: Beginner to Production](ai-llm/rag-and-retrieval/rag-project-ideas.md) — a progression of build projects, from a single-PDF bot to a production-grade multi-tenant assistant
 
-**LangChain**
+**Agents**
 
-- [LangChain Agents](ai-llm/langchain-agents.md) — agent types, tools, memory, LCEL
-- [LangChain Ecosystem: LangGraph, LangSmith, LangServe](ai-llm/langchain-ecosystem.md) — plus LangCache
+- [Agentic AI Fundamentals](ai-llm/agents/agentic-ai-fundamentals.md) — the agent loop, and how to actually build agents with API access
+- [Model Context Protocol (MCP)](ai-llm/agents/model-context-protocol.md) — the standard behind Claude Code's own tool and resource access
+- [Designing Adaptive AI Interview Systems](ai-llm/agents/adaptive-ai-interview-systems.md) — LLM-driven question generation, answer scoring, and Computerized Adaptive Testing
+- **Multi-Agent Systems**
+    - [Coordination Patterns & Debugging](ai-llm/agents/multi-agent-systems.md) — coordination topologies, debugging
+    - [Autogen: Multi-Agent Orchestration](ai-llm/agents/autogen-orchestration.md)
+- **LangChain**
+    - [LangChain Agents](ai-llm/agents/langchain-agents.md) — agent types, tools, memory, LCEL
+    - [LangChain Ecosystem: LangGraph/LangSmith/LangServe](ai-llm/agents/langchain-ecosystem.md) — plus LangCache
+
+**Evaluation & Operations**
+
+- [Evaluating LLM Output at Scale](ai-llm/evaluation-and-operations/evaluating-llm-output.md) — benchmarks, golden sets, and LLM-as-judge pitfalls
+- [LLM Observability & Guardrails](ai-llm/evaluation-and-operations/llm-observability-and-guardrails.md) — tracing, cost and quality metrics, input and output guardrails
 
 ### Machine Learning
 

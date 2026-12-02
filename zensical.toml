@@ -436,40 +436,51 @@ nav = [
   ] },
   { "AI & LLM" = [
       { "Fundamentals" = [
-          { "AGI & ASI: The Intelligence Spectrum" = "ai-llm/agi-and-asi.md" },
-          { "Types of AI Models & What They Actually Cost" = "ai-llm/types-of-ai-models-and-their-cost.md" },
-          { "How LLMs Actually Work: Tokens, Attention & Generation" = "ai-llm/how-llms-actually-work.md" },
-          { "Fine-Tuning & the Model Training Lifecycle" = "ai-llm/fine-tuning-and-training-lifecycle.md" },
-          { "Why LLMs Hallucinate" = "ai-llm/why-llms-hallucinate.md" },
+          { "AGI & ASI: The Intelligence Spectrum" = "ai-llm/fundamentals/agi-and-asi.md" },
+          { "Types of AI Models & What They Actually Cost" = "ai-llm/fundamentals/types-of-ai-models-and-their-cost.md" },
+          { "How LLMs Actually Work: Tokens, Attention & Generation" = "ai-llm/fundamentals/how-llms-actually-work.md" },
+          { "Reasoning Models & Test-Time Compute" = "ai-llm/fundamentals/reasoning-models.md" },
+          { "Fine-Tuning & the Model Training Lifecycle" = "ai-llm/fundamentals/fine-tuning-and-training-lifecycle.md" },
+          { "Why LLMs Hallucinate" = "ai-llm/fundamentals/why-llms-hallucinate.md" },
       ] },
-      { "Multimodal & Local Deployment" = [
-          { "Multimodal Models" = "ai-llm/multimodal-models.md" },
-          { "Quantization & Running Models Locally" = "ai-llm/quantization-and-local-models.md" },
+      { "Prompting & Context" = [
+          { "Prompt Engineering & Context Management" = "ai-llm/prompting-and-context/prompt-engineering.md" },
+          { "Tool Calling & Structured Outputs" = "ai-llm/prompting-and-context/tool-calling-and-structured-outputs.md" },
+          { "Context Engineering & Agent Memory" = "ai-llm/prompting-and-context/context-engineering-and-agent-memory.md" },
       ] },
       { "LLM APIs & Gateway" = [
-          { "LLM APIs & Providers" = "ai-llm/llm-apis-and-providers.md" },
-          { "LLM Gateway & Multi-Provider Integration" = "ai-llm/llm-gateway-multi-provider.md" },
-          { "LLM Response Caching" = "ai-llm/llm-response-caching.md" },
+          { "LLM APIs & Providers" = "ai-llm/apis-and-gateway/llm-apis-and-providers.md" },
+          { "Production LLM Clients" = "ai-llm/apis-and-gateway/production-llm-clients.md" },
+          { "LLM Gateway & Multi-Provider Integration" = "ai-llm/apis-and-gateway/llm-gateway-multi-provider.md" },
+          { "LLM Response Caching" = "ai-llm/apis-and-gateway/llm-response-caching.md" },
       ] },
-      { "Agents & Prompting" = [
-          { "Prompt Engineering & Context Management" = "ai-llm/prompt-engineering.md" },
-          { "Agentic AI Fundamentals" = "ai-llm/agentic-ai-fundamentals.md" },
-          { "Model Context Protocol (MCP)" = "ai-llm/model-context-protocol.md" },
-          { "Designing Adaptive AI Interview Systems" = "ai-llm/adaptive-ai-interview-systems.md" },
-          { "Evaluating LLM Output at Scale" = "ai-llm/evaluating-llm-output.md" },
-          { "Multi-Agent Systems" = [
-              { "Coordination Patterns & Debugging" = "ai-llm/multi-agent-systems.md" },
-              { "Autogen: Multi-Agent Orchestration" = "ai-llm/autogen-orchestration.md" },
-          ] },
+      { "Models & Deployment" = [
+          { "Multimodal Models" = "ai-llm/models-and-deployment/multimodal-models.md" },
+          { "Quantization & Running Models Locally" = "ai-llm/models-and-deployment/quantization-and-local-models.md" },
+          { "Inference Serving & the KV Cache" = "ai-llm/models-and-deployment/inference-serving-and-kv-cache.md" },
       ] },
       { "RAG & Retrieval" = [
-          { "Embeddings & Semantic Search" = "ai-llm/embeddings-semantic-search.md" },
-          { "RAG & Vector Databases" = "ai-llm/rag-and-vector-databases.md" },
-          { "RAG Project Ideas: Beginner to Production" = "ai-llm/rag-project-ideas.md" },
+          { "Embeddings & Semantic Search" = "ai-llm/rag-and-retrieval/embeddings-semantic-search.md" },
+          { "RAG Pipelines & Chunking" = "ai-llm/rag-and-retrieval/rag-pipelines-and-chunking.md" },
+          { "Vector Databases & Retrieval Quality" = "ai-llm/rag-and-retrieval/vector-databases-and-retrieval-quality.md" },
+          { "RAG Project Ideas: Beginner to Production" = "ai-llm/rag-and-retrieval/rag-project-ideas.md" },
       ] },
-      { "LangChain" = [
-          { "LangChain Agents" = "ai-llm/langchain-agents.md" },
-          { "LangChain Ecosystem: LangGraph/LangSmith/LangServe" = "ai-llm/langchain-ecosystem.md" },
+      { "Agents" = [
+          { "Agentic AI Fundamentals" = "ai-llm/agents/agentic-ai-fundamentals.md" },
+          { "Model Context Protocol (MCP)" = "ai-llm/agents/model-context-protocol.md" },
+          { "Designing Adaptive AI Interview Systems" = "ai-llm/agents/adaptive-ai-interview-systems.md" },
+          { "Multi-Agent Systems" = [
+              { "Coordination Patterns & Debugging" = "ai-llm/agents/multi-agent-systems.md" },
+              { "Autogen: Multi-Agent Orchestration" = "ai-llm/agents/autogen-orchestration.md" },
+          ] },
+          { "LangChain" = [
+              { "LangChain Agents" = "ai-llm/agents/langchain-agents.md" },
+              { "LangChain Ecosystem: LangGraph/LangSmith/LangServe" = "ai-llm/agents/langchain-ecosystem.md" },
+          ] },
+      ] },
+      { "Evaluation & Operations" = [
+          { "Evaluating LLM Output at Scale" = "ai-llm/evaluation-and-operations/evaluating-llm-output.md" },
+          { "LLM Observability & Guardrails" = "ai-llm/evaluation-and-operations/llm-observability-and-guardrails.md" },
       ] },
   ] },
   { "Machine Learning" = [

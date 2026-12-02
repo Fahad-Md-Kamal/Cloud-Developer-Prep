@@ -32,7 +32,7 @@ equivalent of the classic web OWASP Top 10 already covered in
 
 **Answer:**
 
-- [Prompt Engineering §4](../ai-llm/prompt-engineering.md#4-your-application-takes-untrusted-user-input-and-feeds-it-into-a-prompt-that-also-has-system-instructions-and-possibly-tool-access-whats-the-actual-attack-and-how-do-you-defend-against-it)
+- [Prompt Engineering §4](../ai-llm/prompting-and-context/prompt-engineering.md#4-your-application-takes-untrusted-user-input-and-feeds-it-into-a-prompt-that-also-has-system-instructions-and-possibly-tool-access-whats-the-actual-attack-and-how-do-you-defend-against-it)
   already covers the injection mechanism and its layered mitigations in
   full — nothing to re-derive here.
 - **Excessive agency** is the amplifier that turns a successful
@@ -46,7 +46,7 @@ equivalent of the classic web OWASP Top 10 already covered in
   and [Cloud Security §3](cloud-security-fundamentals.md#3-whats-the-actual-mechanism-behind-a-publicly-exposed-s3-bucket-or-database-how-does-this-keep-happening-despite-how-well-known-the-risk-is):
   scope an agent's actual tool access to exactly what the task needs,
   never broader "just in case" — because the
-  [tool-calling mechanism itself](../ai-llm/how-llms-actually-work.md#6-when-an-agent-decides-to-call-a-tool-is-it-actually-reasoning-about-that-decision)
+  [tool-calling mechanism itself](../ai-llm/fundamentals/how-llms-actually-work.md#6-when-an-agent-decides-to-call-a-tool-is-it-actually-reasoning-about-that-decision)
   has no built-in verification that a given call is actually
   appropriate; that check has to live in how much capability the agent
   was ever handed in the first place.
@@ -58,7 +58,7 @@ equivalent of the classic web OWASP Top 10 already covered in
 - For a model's actual training/fine-tuning data, poisoning means an
   attacker manages to get malicious or biased examples included in the
   data a model learns from (see
-  [Fine-Tuning & the Model Training Lifecycle](../ai-llm/fine-tuning-and-training-lifecycle.md)
+  [Fine-Tuning & the Model Training Lifecycle](../ai-llm/fundamentals/fine-tuning-and-training-lifecycle.md)
   for how that data actually shapes the model) — implanting a backdoor
   behavior or a specific bias that only activates under a particular
   trigger input, invisible under normal use.
@@ -67,7 +67,7 @@ equivalent of the classic web OWASP Top 10 already covered in
   the **retrieval corpus** instead. If an attacker can get a document
   into the index a RAG pipeline retrieves from (a public wiki anyone can
   edit, a support ticket system feeding
-  [incremental indexing](../ai-llm/rag-and-vector-databases.md#8-the-knowledge-base-needs-to-reflect-new-documents-within-minutes-not-after-a-nightly-batch-job-how-do-you-support-that-without-downtime)),
+  [incremental indexing](../ai-llm/rag-and-retrieval/vector-databases-and-retrieval-quality.md#5-the-knowledge-base-needs-to-reflect-new-documents-within-minutes-not-after-a-nightly-batch-job-how-do-you-support-that-without-downtime)),
   the model will confidently retrieve and repeat whatever that document
   says, with the same fluent confidence as any legitimate source —
   because retrieval has no built-in concept of "trustworthy" vs.
@@ -97,7 +97,7 @@ equivalent of the classic web OWASP Top 10 already covered in
   completely normal, intended query interface is the entire attack
   surface, which is exactly why rate limiting and usage-pattern
   monitoring on API access (see
-  [LLM APIs & Providers §6](../ai-llm/llm-apis-and-providers.md#6-how-do-you-rate-limit-your-own-outgoing-requests-to-a-provider-instead-of-just-reacting-to-429s)
+  [LLM APIs & Providers §6](../ai-llm/apis-and-gateway/production-llm-clients.md#2-how-do-you-rate-limit-your-own-outgoing-requests-to-a-provider-instead-of-just-reacting-to-429s)
   for the general rate-limiting mechanism, applied here defensively
   rather than for cost control) is a real mitigation layer specifically
   against this category, not just an API-cost concern.
@@ -113,7 +113,7 @@ equivalent of the classic web OWASP Top 10 already covered in
   in its context window and — having no inherent concept of "whose data
   is this" — reveal it just as fluently as its own legitimate context.
 - This is why the outbound PII scanning already covered in
-  [LLM APIs & Providers §9](../ai-llm/llm-apis-and-providers.md#9-what-security-and-compliance-monitoring-is-specific-to-llm-apis-as-opposed-to-a-typical-api)
+  [LLM APIs & Providers §9](../ai-llm/apis-and-gateway/production-llm-clients.md#5-what-security-and-compliance-monitoring-is-specific-to-llm-apis-as-opposed-to-a-typical-api)
   matters on **both sides** of the call — not just what leaves the
   network boundary toward a third-party provider, but what the model
   might include in a *response* back to the wrong user, if session/context

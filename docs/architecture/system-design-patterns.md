@@ -44,7 +44,7 @@ page is the interview-framing layer, not a re-derivation.
   more moving parts). See
   [Memory & Caching](../python/performance-and-memory/memory-and-caching.md)
   for the mechanics at the single-process level, and
-  [LLM Response Caching](../ai-llm/llm-response-caching.md) for a
+  [LLM Response Caching](../ai-llm/apis-and-gateway/llm-response-caching.md) for a
   worked TTL-strategy example that generalizes beyond LLM responses.
 
 ## 3. "How do you talk about sharding and replication in a system design answer?"

@@ -4,7 +4,7 @@ title: "Supervised, Unsupervised & Reinforcement Learning"
 
 # Supervised, Unsupervised & Reinforcement Learning
 
-[Types of AI Models & What They Actually Cost](../ai-llm/types-of-ai-models-and-their-cost.md)
+[Types of AI Models & What They Actually Cost](../ai-llm/fundamentals/types-of-ai-models-and-their-cost.md)
 covers what a model and training are, in the most basic terms, and
 what makes an LLM's output expensive. This page covers the other
 split that actually matters in an interview: the three fundamentally
@@ -80,7 +80,7 @@ material in the rest of this section.
   genuinely new fraud patterns, by definition, weren't in any labeled
   training set yet.
 - Embeddings (see
-  [Embeddings & Semantic Search](../ai-llm/embeddings-semantic-search.md)) are
+  [Embeddings & Semantic Search](../ai-llm/rag-and-retrieval/embeddings-semantic-search.md)) are
   also fundamentally an unsupervised/self-supervised technique — no
   human labeled "these two sentences are similar," the structure is
   learned from co-occurrence in the data itself.
@@ -90,7 +90,7 @@ material in the rest of this section.
 **Answer:**
 
 - RLHF — the alignment step covered in
-  [Fine-Tuning & the Model Training Lifecycle §4](../ai-llm/fine-tuning-and-training-lifecycle.md#4-what-is-rlhf-mechanically-and-why-not-just-supervised-fine-tune-on-only-the-best-examples)
+  [Fine-Tuning & the Model Training Lifecycle §4](../ai-llm/fundamentals/fine-tuning-and-training-lifecycle.md#4-what-is-rlhf-mechanically-and-why-not-just-supervised-fine-tune-on-only-the-best-examples)
   — is literally reinforcement learning applied to an LLM: the
   "environment" is a conversation, the "action" is the next token or
   full response generated, and the "reward" comes from a model trained
@@ -103,7 +103,7 @@ material in the rest of this section.
 - **Interview point:** "is ChatGPT reinforcement learning?" is a
   common confused question — the base model itself is trained by
   supervised next-token prediction (pretraining, see
-  [Fine-Tuning §2](../ai-llm/fine-tuning-and-training-lifecycle.md#2-what-is-pretraining-actually-learning-and-why-does-it-need-so-much-data-and-compute)),
+  [Fine-Tuning §2](../ai-llm/fundamentals/fine-tuning-and-training-lifecycle.md#2-what-is-pretraining-actually-learning-and-why-does-it-need-so-much-data-and-compute)),
   and only the *alignment* stage on top of that is RL. The honest
   answer names both stages, not just one.
 

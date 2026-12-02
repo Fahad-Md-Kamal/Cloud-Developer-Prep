@@ -4,7 +4,7 @@ title: "Deep Learning Fundamentals: Neural Networks Before Transformers"
 
 # Deep Learning Fundamentals: Neural Networks Before Transformers
 
-[How LLMs Actually Work](../ai-llm/how-llms-actually-work.md) covers the
+[How LLMs Actually Work](../ai-llm/fundamentals/how-llms-actually-work.md) covers the
 transformer architecture directly — but transformers are themselves
 built from ideas (layers, weights, backpropagation, activation
 functions) that originate in much simpler, older neural networks. This
@@ -88,7 +88,7 @@ over both.
   backward that doesn't have to pass through every intervening layer's
   multiplication, which is exactly what made training genuinely very
   deep networks (and, later, transformers — see
-  [How LLMs Actually Work](../ai-llm/how-llms-actually-work.md)) practical at
+  [How LLMs Actually Work](../ai-llm/fundamentals/how-llms-actually-work.md)) practical at
   all.
 
 ## 4. Overfitting Controls: Dropout and Batch Normalization
@@ -173,7 +173,7 @@ over both.
   (can't parallelize across time steps) and still struggles with very
   long-range dependencies despite LSTM's gating. The transformer's
   **self-attention** mechanism (see
-  [How LLMs Actually Work §3](../ai-llm/how-llms-actually-work.md#3-what-is-self-attention-and-why-is-it-the-mechanism-that-made-transformers-work))
+  [How LLMs Actually Work §3](../ai-llm/fundamentals/how-llms-actually-work.md#3-what-is-self-attention-and-why-is-it-the-mechanism-that-made-transformers-work))
   lets every position look directly at every other position in one
   parallelizable step, regardless of distance — solving both problems
   at once, which is the real reason it replaced RNNs/LSTMs as the
@@ -191,4 +191,4 @@ over both.
 
 No dedicated code samples for this page — it's architectural
 background behind the transformer mechanics in
-[How LLMs Actually Work](../ai-llm/how-llms-actually-work.md).
+[How LLMs Actually Work](../ai-llm/fundamentals/how-llms-actually-work.md).

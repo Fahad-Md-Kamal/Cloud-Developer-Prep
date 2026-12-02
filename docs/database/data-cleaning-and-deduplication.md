@@ -85,7 +85,7 @@ MinHash and LSH actually solve.
   something close to linear in practice.
 - The trade-off is the same shape as approximate nearest-neighbor search
   covered in
-  [RAG & Vector Databases §4](../ai-llm/rag-and-vector-databases.md#4-how-do-you-choose-a-vector-database-and-what-actually-differs-between-them) —
+  [RAG & Vector Databases §4](../ai-llm/rag-and-retrieval/vector-databases-and-retrieval-quality.md#1-how-do-you-choose-a-vector-database-and-what-actually-differs-between-them) —
   LSH can miss a genuine near-duplicate pair that happened to land in
   different buckets (a false negative), trading a small, tunable amount
   of recall for making the whole approach computationally possible at

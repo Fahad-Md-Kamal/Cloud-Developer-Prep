@@ -59,9 +59,9 @@ most senior loops regardless of specific role.
 **Goal:** the 2-3 domains Week 1's research identified as genuinely
 specific to this role, gone deep rather than broad.
 
-- If the role is AI/LLM-heavy: the [AI & LLM](../ai-llm/agi-and-asi.md)
+- If the role is AI/LLM-heavy: the [AI & LLM](../ai-llm/fundamentals/agi-and-asi.md)
   domain, likely starting from
-  [How LLMs Actually Work](../ai-llm/how-llms-actually-work.md) through
+  [How LLMs Actually Work](../ai-llm/fundamentals/how-llms-actually-work.md) through
   whichever of RAG, agents, or evaluation the role actually touches.
 - If the role has real testing/QA ownership: [Software
   Testing](../testing/testing-strategy-pyramid-and-trophy.md), from

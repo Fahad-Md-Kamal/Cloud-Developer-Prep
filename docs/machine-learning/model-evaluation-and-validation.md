@@ -8,7 +8,7 @@ A model's accuracy on the data it trained on tells you almost
 nothing about whether it actually works — this page covers how to
 measure a model honestly, and the metrics that come up in nearly
 every ML interview. See
-[Evaluating LLM Output at Scale](../ai-llm/evaluating-llm-output.md) for the
+[Evaluating LLM Output at Scale](../ai-llm/evaluation-and-operations/evaluating-llm-output.md) for the
 LLM-specific version of this question (benchmarks, golden sets,
 LLM-as-judge) — this page is the classical-ML foundation underneath
 it.

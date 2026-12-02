@@ -9,8 +9,8 @@ system — MLOps is the set of practices for getting a model from
 "it worked in my experiment" to "it's serving real traffic reliably,
 and we know when it stops working." For the LLM-specific side of
 shipping a model-backed feature, see
-[LLM APIs & Providers](../ai-llm/llm-apis-and-providers.md) and
-[LLM Response Caching](../ai-llm/llm-response-caching.md); this page covers the
+[LLM APIs & Providers](../ai-llm/apis-and-gateway/llm-apis-and-providers.md) and
+[LLM Response Caching](../ai-llm/apis-and-gateway/llm-response-caching.md); this page covers the
 classical-ML training-to-production pipeline underneath both.
 
 ## 1. "Why can't you just save a `.pkl` file and call it done?"

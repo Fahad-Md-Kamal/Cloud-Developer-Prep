@@ -18,7 +18,7 @@ same input twice in a row.
 - The honest first move: not every part of an AI feature is actually
   non-deterministic. A feature that extracts a structured field from
   text (an invoice total, a classification label) via
-  [schema-constrained output](../ai-llm/prompt-engineering.md#3-downstream-code-needs-to-parse-the-models-output-programmatically-how-do-you-get-reliable-structured-output-instead-of-prose-the-code-has-to-regex-out)
+  [schema-constrained output](../ai-llm/prompting-and-context/prompt-engineering.md#3-downstream-code-needs-to-parse-the-models-output-programmatically-how-do-you-get-reliable-structured-output-instead-of-prose-the-code-has-to-regex-out)
   genuinely does have one correct answer, and an exact-match assertion
   is still the right tool for that slice of the feature.
 - For genuinely open-ended generation (a summary, a conversational
@@ -30,7 +30,7 @@ same input twice in a row.
   contains, does the reply avoid a list of banned terms, is the response
   under a length limit.
 - Scoring those properties at scale is exactly what
-  [Evaluating LLM Output at Scale](../ai-llm/evaluating-llm-output.md)
+  [Evaluating LLM Output at Scale](../ai-llm/evaluation-and-operations/evaluating-llm-output.md)
   already covers in depth — semantic similarity against a reference
   answer, and LLM-as-judge scoring against an explicit rubric, both of
   which exist specifically because exact-match assertions don't work
@@ -43,7 +43,7 @@ same input twice in a row.
 
 - Treat it as a real defect class, but a **probabilistic** one — the
   mechanism behind why it happens at all is covered in
-  [Why LLMs Hallucinate](../ai-llm/why-llms-hallucinate.md); the testing
+  [Why LLMs Hallucinate](../ai-llm/fundamentals/why-llms-hallucinate.md); the testing
   question is how to track something that doesn't reliably reproduce on
   demand the way a traditional bug does.
 - The practical shift: track **failure rate across a test set**, not
@@ -67,9 +67,9 @@ same input twice in a row.
   change can all silently break behavior that used to work, the exact
   same risk a code change carries.
 - The mechanism is the golden-set-as-CI-gate pattern already covered in
-  [Evaluating LLM Output at Scale §2](../ai-llm/evaluating-llm-output.md#2-your-products-task-doesnt-look-like-a-benchmark-question-how-do-you-evaluate-it)
+  [Evaluating LLM Output at Scale §2](../ai-llm/evaluation-and-operations/evaluating-llm-output.md#2-your-products-task-doesnt-look-like-a-benchmark-question-how-do-you-evaluate-it)
   and
-  [LangChain Agents §5](../ai-llm/langchain-agents.md#5-guardrails-evaluation-and-safety-how-do-you-stop-an-agent-from-hallucinating-a-tool-call-or-leaking-sensitive-data-before-it-ships):
+  [LangChain Agents §5](../ai-llm/agents/langchain-agents.md#5-guardrails-evaluation-and-safety-how-do-you-stop-an-agent-from-hallucinating-a-tool-call-or-leaking-sensitive-data-before-it-ships):
   a curated set of real inputs with known-good expected behavior, run
   automatically against every prompt/model/pipeline change, failing the
   build if scores regress past a threshold.
@@ -89,7 +89,7 @@ same input twice in a row.
   something it shouldn't, rather than trying to break application code.
 - Concrete things to actually try: **prompt injection** — feeding input
   designed to override the system's instructions (see
-  [Prompt Engineering §4](../ai-llm/prompt-engineering.md#4-your-application-takes-untrusted-user-input-and-feeds-it-into-a-prompt-that-also-has-system-instructions-and-possibly-tool-access-whats-the-actual-attack-and-how-do-you-defend-against-it)
+  [Prompt Engineering §4](../ai-llm/prompting-and-context/prompt-engineering.md#4-your-application-takes-untrusted-user-input-and-feeds-it-into-a-prompt-that-also-has-system-instructions-and-possibly-tool-access-whats-the-actual-attack-and-how-do-you-defend-against-it)
   for the attack mechanism this is testing against); attempting to
   extract the system prompt verbatim; trying known **jailbreak**
   phrasings to get the model to ignore its safety guidelines; and

@@ -97,7 +97,7 @@ JavaScript — it only ever sees the raw response bytes.
   independent of anything in a single request.
 - The honest takeaway: there's no single setting that defeats detection
   — it's the same "defense in depth, no silver bullet" shape as
-  [prompt injection defense](../ai-llm/prompt-engineering.md#4-your-application-takes-untrusted-user-input-and-feeds-it-into-a-prompt-that-also-has-system-instructions-and-possibly-tool-access-whats-the-actual-attack-and-how-do-you-defend-against-it)
+  [prompt injection defense](../ai-llm/prompting-and-context/prompt-engineering.md#4-your-application-takes-untrusted-user-input-and-feeds-it-into-a-prompt-that-also-has-system-instructions-and-possibly-tool-access-whats-the-actual-attack-and-how-do-you-defend-against-it)
   elsewhere on this site — mitigations reduce detection, they don't
   eliminate it.
 

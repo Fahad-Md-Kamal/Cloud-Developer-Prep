@@ -4,21 +4,33 @@ title: "Autogen: Multi-Agent Orchestration"
 
 # Autogen: Multi-Agent Orchestration
 
-[Microsoft Autogen](https://microsoft.github.io/autogen/) — a concrete
+[Microsoft Autogen](https://github.com/microsoft/autogen) — a concrete
 framework for structuring a task as a conversation between multiple
 agents, and one real implementation of the peer-to-peer topology
 covered in
 [Multi-Agent Systems](multi-agent-systems.md#2-what-are-the-common-ways-to-structure-how-multiple-agents-talk-to-each-other-and-how-do-you-pick-one).
 
+!!! note "Version"
+    **Status, December 2026:** AutoGen is in maintenance mode. Its README
+    says contributions are limited to bug fixes, security patches and
+    documentation, and tells new users to start with **Microsoft Agent
+    Framework** (.NET and Python), its successor, which also merges ideas
+    from Semantic Kernel. Check the
+    [Agent Framework repo](https://github.com/microsoft/agent-framework)
+    for current status. The ideas below still apply, and §4 maps them to
+    current frameworks.
+
 ## 1. "What problem does Autogen solve that a single LLM call doesn't?"
 
 ```python
+# Legacy AutoGen 0.2-style API, shown to teach the idea. Do not start
+# new projects on it.
 from autogen import ConversableAgent
 
 assistant = ConversableAgent(
     "assistant",
     system_message="You write Python code to solve tasks.",
-    llm_config={"model": "gpt-4o"},
+    llm_config={"model": "<your-model-name>"},  # AutoGen 0.2-style API
 )
 user_proxy = ConversableAgent(
     "user_proxy",
@@ -93,9 +105,60 @@ user_proxy.initiate_chat(assistant, message="Plot y = x^2 from -10 to 10")
 | Role separation (planner/coder/critic) mirrors how a human team would tackle it | Less predictable/deterministic than a scripted chain — harder to test |
 | Built-in code execution loop is genuinely useful for coding tasks | Needs explicit turn limits and termination conditions to avoid runaway loops |
 
+## 4. "AutoGen is in maintenance mode. Where do these ideas live now?"
+
+**Answer:**
+
+- The concepts are not obsolete; the library is. Pick a maintained
+  framework and map the ideas:
+
+| AutoGen idea | Microsoft Agent Framework | LangGraph | OpenAI Agents SDK | Claude Agent SDK |
+|---|---|---|---|---|
+| Agent with role and tools | `Agent` with instructions and tools | Agent via `create_agent` or a graph node | `Agent` | Agent with allowed tools |
+| Sequential pipeline | Sequential workflow pattern | Graph with edges | Run agents one after another | Chain of calls |
+| Supervisor and workers | Group collaboration and handoff patterns | Supervisor node plus worker nodes | Handoffs, or agents as tools | Subagents |
+| Group chat (peers) | Group collaboration pattern | Possible, but you design the graph | Handoffs between peers | Not the usual shape |
+| Code-executing agent | Tools or hosted code execution | A tool node | Sandboxed tools | Built-in code and shell tools |
+| Max turns and termination | Workflow limits and checkpoints | Recursion limit, conditional edges | `max_turns` | Turn and budget limits |
+
+- Microsoft Agent Framework describes its patterns as sequential,
+  concurrent, handoff and group collaboration, on top of graph-based
+  workflows with checkpointing and human-in-the-loop. The mapping above
+  is approximate, so confirm names in each framework's docs.
+- For a graph design, see
+  [LangChain Ecosystem §1](langchain-ecosystem.md). For topologies, see
+  [Multi-Agent Systems](multi-agent-systems.md).
+- Migrating: Microsoft publishes an AutoGen migration guide for Agent
+  Framework. Check the repo for it.
+
+## 5. Interview Questions You're Likely to Get Asked
+
+**Concepts**
+
+- "What is a multi-agent conversation framework?" - expects agents with
+  roles that exchange messages until a stop condition,
+  [§1](#1-what-problem-does-autogen-solve-that-a-single-llm-call-doesnt).
+- "AutoGen versus LangChain?" - expects conversation-driven versus
+  chain or graph you design,
+  [§2](#2-how-is-autogen-different-from-langchain).
+- "What goes wrong with agent-to-agent chat?" - expects cost growth and
+  loops, so max turns and clear termination,
+  [§3](#3-what-are-the-practical-risks-of-a-multi-agent-conversation-loop).
+
+**Ecosystem**
+
+- "AutoGen is in maintenance mode. What would you use today?" - expects
+  Microsoft Agent Framework, LangGraph or a vendor SDK, chosen by
+  durability and ecosystem needs,
+  [§4](#4-autogen-is-in-maintenance-mode-where-do-these-ideas-live-now).
+- "How do you stop a runaway agent group?" - expects turn caps, a
+  respected termination condition and a cost budget,
+  [§3](#3-what-are-the-practical-risks-of-a-multi-agent-conversation-loop).
+
 ---
 
 ## Code Samples
 
-No dedicated code samples yet for this section — flag if you want a
-runnable Autogen multi-agent example added under `code_samples/`.
+No dedicated code samples for this page. The snippet in §1 uses the
+legacy AutoGen 0.2-style API; for new work see the Microsoft Agent
+Framework repository.

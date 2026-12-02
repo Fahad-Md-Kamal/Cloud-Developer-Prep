@@ -1113,91 +1113,119 @@
   },
   {
     "title": "AGI & ASI: The Intelligence Spectrum",
-    "url": "ai-llm/agi-and-asi/"
+    "url": "ai-llm/fundamentals/agi-and-asi/"
   },
   {
     "title": "Types of AI Models & What They Actually Cost",
-    "url": "ai-llm/types-of-ai-models-and-their-cost/"
+    "url": "ai-llm/fundamentals/types-of-ai-models-and-their-cost/"
   },
   {
     "title": "How LLMs Actually Work: Tokens, Attention & Generation",
-    "url": "ai-llm/how-llms-actually-work/"
+    "url": "ai-llm/fundamentals/how-llms-actually-work/"
+  },
+  {
+    "title": "Reasoning Models & Test-Time Compute",
+    "url": "ai-llm/fundamentals/reasoning-models/"
   },
   {
     "title": "Fine-Tuning & the Model Training Lifecycle",
-    "url": "ai-llm/fine-tuning-and-training-lifecycle/"
+    "url": "ai-llm/fundamentals/fine-tuning-and-training-lifecycle/"
   },
   {
     "title": "Why LLMs Hallucinate",
-    "url": "ai-llm/why-llms-hallucinate/"
-  },
-  {
-    "title": "Multimodal Models",
-    "url": "ai-llm/multimodal-models/"
-  },
-  {
-    "title": "Quantization & Running Models Locally",
-    "url": "ai-llm/quantization-and-local-models/"
-  },
-  {
-    "title": "LLM APIs & Providers",
-    "url": "ai-llm/llm-apis-and-providers/"
-  },
-  {
-    "title": "LLM Gateway & Multi-Provider Integration",
-    "url": "ai-llm/llm-gateway-multi-provider/"
-  },
-  {
-    "title": "LLM Response Caching",
-    "url": "ai-llm/llm-response-caching/"
+    "url": "ai-llm/fundamentals/why-llms-hallucinate/"
   },
   {
     "title": "Prompt Engineering & Context Management",
-    "url": "ai-llm/prompt-engineering/"
+    "url": "ai-llm/prompting-and-context/prompt-engineering/"
   },
   {
-    "title": "Agentic AI Fundamentals",
-    "url": "ai-llm/agentic-ai-fundamentals/"
+    "title": "Tool Calling & Structured Outputs",
+    "url": "ai-llm/prompting-and-context/tool-calling-and-structured-outputs/"
   },
   {
-    "title": "Model Context Protocol (MCP)",
-    "url": "ai-llm/model-context-protocol/"
+    "title": "Context Engineering & Agent Memory",
+    "url": "ai-llm/prompting-and-context/context-engineering-and-agent-memory/"
   },
   {
-    "title": "Designing Adaptive AI Interview Systems",
-    "url": "ai-llm/adaptive-ai-interview-systems/"
+    "title": "LLM APIs & Providers",
+    "url": "ai-llm/apis-and-gateway/llm-apis-and-providers/"
   },
   {
-    "title": "Evaluating LLM Output at Scale",
-    "url": "ai-llm/evaluating-llm-output/"
+    "title": "Production LLM Clients",
+    "url": "ai-llm/apis-and-gateway/production-llm-clients/"
   },
   {
-    "title": "Coordination Patterns & Debugging",
-    "url": "ai-llm/multi-agent-systems/"
+    "title": "LLM Gateway & Multi-Provider Integration",
+    "url": "ai-llm/apis-and-gateway/llm-gateway-multi-provider/"
   },
   {
-    "title": "Autogen: Multi-Agent Orchestration",
-    "url": "ai-llm/autogen-orchestration/"
+    "title": "LLM Response Caching",
+    "url": "ai-llm/apis-and-gateway/llm-response-caching/"
+  },
+  {
+    "title": "Multimodal Models",
+    "url": "ai-llm/models-and-deployment/multimodal-models/"
+  },
+  {
+    "title": "Quantization & Running Models Locally",
+    "url": "ai-llm/models-and-deployment/quantization-and-local-models/"
+  },
+  {
+    "title": "Inference Serving & the KV Cache",
+    "url": "ai-llm/models-and-deployment/inference-serving-and-kv-cache/"
   },
   {
     "title": "Embeddings & Semantic Search",
-    "url": "ai-llm/embeddings-semantic-search/"
+    "url": "ai-llm/rag-and-retrieval/embeddings-semantic-search/"
   },
   {
-    "title": "RAG & Vector Databases",
-    "url": "ai-llm/rag-and-vector-databases/"
+    "title": "RAG Pipelines & Chunking",
+    "url": "ai-llm/rag-and-retrieval/rag-pipelines-and-chunking/"
+  },
+  {
+    "title": "Vector Databases & Retrieval Quality",
+    "url": "ai-llm/rag-and-retrieval/vector-databases-and-retrieval-quality/"
   },
   {
     "title": "RAG Project Ideas: Beginner to Production",
-    "url": "ai-llm/rag-project-ideas/"
+    "url": "ai-llm/rag-and-retrieval/rag-project-ideas/"
+  },
+  {
+    "title": "Agentic AI Fundamentals",
+    "url": "ai-llm/agents/agentic-ai-fundamentals/"
+  },
+  {
+    "title": "Model Context Protocol (MCP)",
+    "url": "ai-llm/agents/model-context-protocol/"
+  },
+  {
+    "title": "Designing Adaptive AI Interview Systems",
+    "url": "ai-llm/agents/adaptive-ai-interview-systems/"
+  },
+  {
+    "title": "Coordination Patterns & Debugging",
+    "url": "ai-llm/agents/multi-agent-systems/"
+  },
+  {
+    "title": "Autogen: Multi-Agent Orchestration",
+    "url": "ai-llm/agents/autogen-orchestration/"
   },
   {
     "title": "LangChain Agents",
-    "url": "ai-llm/langchain-agents/"
+    "url": "ai-llm/agents/langchain-agents/"
   },
   {
     "title": "LangChain Ecosystem: LangGraph/LangSmith/LangServe",
-    "url": "ai-llm/langchain-ecosystem/"
+    "url": "ai-llm/agents/langchain-ecosystem/"
+  },
+  {
+    "title": "Evaluating LLM Output at Scale",
+    "url": "ai-llm/evaluation-and-operations/evaluating-llm-output/"
+  },
+  {
+    "title": "LLM Observability & Guardrails",
+    "url": "ai-llm/evaluation-and-operations/llm-observability-and-guardrails/"
   },
   {
     "title": "Supervised, Unsupervised & Reinforcement Learning",

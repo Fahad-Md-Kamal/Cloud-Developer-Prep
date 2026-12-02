@@ -48,7 +48,7 @@ graph TB
     end
     
     subgraph "Cloud LLM APIs"
-        GPT[Primary LLM: GPT-4o]
+        GPT[Primary LLM: a frontier model]
         CL[Secondary LLM: Claude]
         CA[Content Analysis]
         JG[JSON Generation]

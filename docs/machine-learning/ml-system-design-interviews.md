@@ -91,7 +91,7 @@ for the general interview framework this builds directly on top of.
   directly is a strong signal:** a cheap **candidate generation** stage
   narrows millions of items down to a few hundred plausible candidates
   (often via embeddings and approximate nearest-neighbor search — see
-  [Embeddings & Semantic Search](../ai-llm/embeddings-semantic-search.md)),
+  [Embeddings & Semantic Search](../ai-llm/rag-and-retrieval/embeddings-semantic-search.md)),
   followed by a more expensive, more accurate **ranking** model that
   scores just those few hundred precisely. Running the expensive
   ranking model over the *entire* catalog for every request is the

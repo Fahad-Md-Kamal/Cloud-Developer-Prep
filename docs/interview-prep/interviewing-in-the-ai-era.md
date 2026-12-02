@@ -10,7 +10,7 @@ ask how you actually use them day to day, some first-round panels are
 run by an AI interviewer instead of a human, and resumes increasingly
 pass through an AI-driven ATS before a person ever reads them. This
 page covers that layer directly — not AI/LLM as a technical skill
-(that's [AI & LLM System Integration](../ai-llm/llm-apis-and-providers.md)),
+(that's [AI & LLM System Integration](../ai-llm/apis-and-gateway/llm-apis-and-providers.md)),
 but AI as part of the hiring *process* itself.
 
 ## 1. "How do you use AI tools in your daily work, and what's your approach to coding with AI?"
@@ -107,7 +107,7 @@ question rather than something an interviewer infers from your code.
 - Some first-round screens are now run by an adaptive AI interviewer —
   a system that asks a question, scores the answer, and picks the next
   question based on that score, the same mechanism covered in depth in
-  [Designing Adaptive AI Interview Systems](../ai-llm/adaptive-ai-interview-systems.md).
+  [Designing Adaptive AI Interview Systems](../ai-llm/agents/adaptive-ai-interview-systems.md).
 - Practical difference from a human round: there's no reading the
   room, no partial credit for "I'm not sure but here's my reasoning"
   delivered with confidence — a structured, complete answer scores

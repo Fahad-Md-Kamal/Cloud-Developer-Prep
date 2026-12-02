@@ -88,7 +88,7 @@ chapter is the deep dive.
   directly — it typically sits alongside a relational or document store,
   handling the specific "find things that mean something similar" query
   the others aren't built for.
-- Deep dive: [RAG & Vector Databases](../ai-llm/rag-and-vector-databases.md).
+- Deep dive: [RAG & Vector Databases](../ai-llm/rag-and-retrieval/rag-pipelines-and-chunking.md).
 
 ## 7. "Time-series databases — why not just use Postgres for timestamped data?"
 

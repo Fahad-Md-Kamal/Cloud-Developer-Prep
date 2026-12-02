@@ -296,7 +296,7 @@ service OrderService {
   transient condition worth retrying; retrying `INVALID_ARGUMENT` or
   `PERMISSION_DENIED` just repeats a failure that will never succeed —
   the identical reasoning behind
-  [error-type-specific retry logic](../ai-llm/llm-apis-and-providers.md#7-walk-through-error-handling-and-retry-strategy-for-an-llm-api-call-whats-different-from-a-typical-rest-api-retry)
+  [error-type-specific retry logic](../ai-llm/apis-and-gateway/production-llm-clients.md#3-walk-through-error-handling-and-retry-strategy-for-an-llm-api-call-whats-different-from-a-typical-rest-api-retry)
   already established elsewhere on this site.
 - This is a narrower, protocol-level tool than a full
   [circuit breaker](../distributed-systems/circuit-breakers-retries-and-bulkheads.md#2-how-does-a-circuit-breaker-interact-with-retries-and-timeouts-what-breaks-if-you-get-the-order-wrong) —

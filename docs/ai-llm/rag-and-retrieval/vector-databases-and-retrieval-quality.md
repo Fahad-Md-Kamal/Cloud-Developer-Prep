@@ -1,178 +1,21 @@
 ---
-title: "RAG & Vector Databases"
+title: "Vector Databases & Retrieval Quality"
 ---
 
-# RAG & Vector Databases
+# Vector Databases & Retrieval Quality
 
-Retrieval-Augmented Generation architecture end to end: chunking and
-preprocessing documents, assembling context within a token budget,
-choosing and scaling a vector database, and the advanced retrieval
-patterns (multi-step retrieval, query expansion, hybrid search,
-real-time index updates) that go beyond a single similarity-search call.
-For embedding *model* selection specifically — Sentence-Transformers vs.
-generative models, self-hosting trade-offs — see
-[Embeddings & Semantic Search](embeddings-semantic-search.md#3-sentence-transformersminilm-vs-a-full-llm-like-mistralllama-for-generating-embeddings-whats-the-difference).
+Choosing and scaling a vector database, and the retrieval patterns that go
+beyond one similarity search: hybrid dense and keyword search, multi-hop
+retrieval, query expansion, and keeping the index fresh. Builds on
+[RAG Pipelines & Chunking](rag-pipelines-and-chunking.md) and
+[Embeddings & Semantic Search](embeddings-semantic-search.md).
 
-## 1. "Walk me through a RAG pipeline end to end — what actually happens between a user's question and the final answer?"
+!!! note "Version"
+    The product landscape reflects around December 2026. Vector database
+    features and pricing change often; this page deliberately gives no
+    version numbers. Check each vendor's documentation before deciding.
 
-```python
-async def rag_pipeline(query: str) -> str:
-    # 1. Embed the query with the same model used to embed the corpus
-    query_embedding = await embed_query(query)
-
-    # 2. Vector similarity search for candidate chunks
-    candidates = await vector_db.similarity_search(query_embedding, k=20)
-
-    # 3. Re-rank/filter down to the most relevant subset
-    relevant_docs = await rerank_documents(query, candidates)
-
-    # 4. Assemble a context block within the model's token budget
-    context = assemble_context(relevant_docs, max_tokens=4000)
-
-    # 5. Generate the answer grounded in that context
-    return await generate_response(query, context)
-```
-
-**Answer:** Five stages, and the failure mode at each stage is
-different, which is why "the RAG system is wrong" is rarely one bug.
-Query embedding uses the *same* embedding model the corpus was indexed
-with — a mismatch there silently tanks recall because the two vector
-spaces aren't comparable. The similarity search over-fetches (`k=20`
-when you only need ~5) because raw vector similarity is a noisy
-relevance signal on its own. Re-ranking narrows that noisy candidate set
-down using a stronger, more expensive signal — a cross-encoder, an LLM
-call, or metadata rules. Context assembly fits the *survivors* into the
-generation model's context window, in priority order, and the
-generation step is a normal LLM call with an explicit instruction to
-answer from the provided context. The whole point of separating
-retrieval from generation is that each stage is independently
-debuggable: a bad answer with the right sources in context is a
-generation/prompting bug, a bad answer with the wrong sources in context
-is a retrieval bug.
-
-**Likely follow-up — "why retrieve 20 candidates and re-rank down to 5
-instead of just retrieving 5 directly?"** Vector similarity search
-optimizes for *recall* at low latency — cheap, approximate, and prone to
-returning near-misses that are lexically or topically related but not
-actually the best answer. A re-ranker (typically a cross-encoder that
-scores the query and each candidate jointly, which is more accurate but
-too slow to run over the whole corpus) trades a small amount of extra
-latency on a small candidate set for a large precision gain on the
-handful of chunks that actually make it into the prompt.
-
-| Pros | Cons / Trade-offs |
-|---|---|
-| Grounds generation in retrieved facts, cutting [hallucination](why-llms-hallucinate.md) vs. relying on parametric knowledge alone | Answer quality is bounded by retrieval quality — a perfect generator can't fix a bad retrieval set |
-| Retrieve-then-rerank separates a cheap recall step from an expensive precision step | Extra re-ranking hop adds latency the naive "just embed and search" pipeline doesn't have |
-| Each stage (embed, retrieve, rerank, assemble, generate) is independently testable | More moving parts than a single LLM call — more places for something to silently degrade |
-
-## 2. "How do you chunk documents for RAG, and what breaks if you get chunk size wrong?"
-
-```python
-def semantic_chunking(document: str, max_chunk_size: int = 512) -> list[str]:
-    sentences = split_into_sentences(document)
-    chunks, current = [], []
-
-    for sentence in sentences:
-        if len(" ".join(current + [sentence])) <= max_chunk_size:
-            current.append(sentence)
-        else:
-            if current:
-                chunks.append(" ".join(current))
-            current = [sentence]
-
-    if current:
-        chunks.append(" ".join(current))
-    return chunks
-```
-
-**Answer:** Chunking is a trade-off between semantic coherence and
-retrieval granularity, and getting it wrong shows up as a specific,
-recognizable symptom. Chunks too large (a whole document section)
-dilute the embedding — a chunk covering five different sub-topics
-produces a vector that's mediocre-similar to queries about any one of
-them, so it under-ranks even when it contains the answer. Chunks too
-small (a single sentence) lose the surrounding context needed to make
-sense of the sentence on its own — "it must be filed within 30 days"
-retrieved without the paragraph that says what "it" refers to is
-useless. The common middle ground is sentence- or paragraph-boundary
-chunking with a target size (a few hundred tokens) and a small overlap
-between consecutive chunks, so a sentence that would otherwise sit right
-at a chunk boundary still has its immediate context in at least one of
-the neighboring chunks.
-
-**Likely follow-up — "would you use the same chunking strategy for every
-document type?"** No — structure should drive the split where it's
-available. Headings-and-sections documents (docs, wikis) chunk cleanly
-along their own structure (recursive chunking by heading, falling back
-to sentence-boundary within a section). Loosely structured text falls
-back to sentence-boundary chunking with overlap. Short, already-atomic
-content (a product title, an FAQ answer) often shouldn't be chunked at
-all — chunking a single sentence just to hit a target size adds no
-value. The one thing that should carry through every strategy is
-metadata: source, section heading, position in the parent document —
-because you need it later both to reconstruct context around a
-retrieved chunk and to attribute the answer back to its source.
-
-| Pros | Cons / Trade-offs |
-|---|---|
-| Structure-aware (heading/section) chunking preserves semantic coherence better than fixed-size splitting | Requires the document to actually have usable structure — plain text or scanned PDFs don't |
-| Overlap between chunks protects against losing context at a boundary | Overlap means the same content is stored (and embedded) more than once — more index size and cost |
-| Smaller chunks improve retrieval precision (less dilution per chunk) | Smaller chunks lose surrounding context and multiply the total chunk count, both of which can hurt |
-
-## 3. "How do you decide what to include in the context window, and what happens when everything relevant doesn't fit?"
-
-```python
-def assemble_context(documents: list[Document], max_tokens: int = 4000) -> str:
-    parts, used = [], 0
-    for doc in sorted(documents, key=lambda d: d.score, reverse=True):
-        doc_tokens = estimate_tokens(doc.content)
-        if used + doc_tokens > max_tokens:
-            break
-        parts.append(f"Source: {doc.metadata['source']}\n{doc.content}")
-        used += doc_tokens
-    return "\n\n---\n\n".join(parts)
-```
-
-**Answer:** Context assembly is a budgeting problem: rank retrieved
-chunks by relevance score, then greedily add them to the prompt until
-the token budget for context is exhausted, leaving separate budget for
-the system prompt, the conversation history, and the generation itself.
-The chunks that don't fit are simply dropped — which is why over-fetch
-and re-rank (question 1) matters so much: if re-ranking put the actually
-useful chunk in position 3, it survives a budget that only fits 5; if
-it's in position 15 out of 20 raw candidates, it doesn't. Ordering
-inside the assembled context also matters for generation quality, not
-just which chunks make the cut — putting the single most relevant chunk
-first (or, for some models, last, immediately before the question) tends
-to get it attended to more reliably than burying it in the middle of a
-long context block, an effect sometimes called "lost in the middle."
-
-**Likely follow-up — "when do you stuff more into the context window
-instead of retrieving more precisely?"** This is really the RAG-vs-long-context
-question. Larger context windows on modern models make "just include
-everything" tempting, but it doesn't remove the trade-off: bigger
-context means higher latency and cost per call (you pay per token
-whether or not the model uses it), and retrieval quality still matters
-because a large but poorly-ranked context has the same "lost in the
-middle" problem, just with a bigger haystack. RAG earns its cost when
-the corpus is far larger than any context window (a legal corpus,
-company-wide documentation) or when the answer needs to be grounded and
-attributable to specific sources — retrieval keeps both the prompt and
-the citation trail small and precise. Stuffing more into context is
-reasonable for corpora that genuinely fit (a single document, a small
-codebase) where the retrieval step would only add latency without
-improving on "the model can just read all of it." See
-[Prompt Engineering & Context Management](prompt-engineering.md#6-when-do-you-reach-for-rag-retrieval-vs-just-putting-more-into-the-context-window)
-for the budgeting side of this same question.
-
-| Pros | Cons / Trade-offs |
-|---|---|
-| Relevance-ordered greedy assembly is simple and keeps the most useful chunks even under a tight budget | Chunks that don't fit are silently dropped — a real answer can be in the corpus and never reach the prompt |
-| Source attribution per chunk enables citations and audit trails | Formatting overhead (source labels, separators) eats into the same token budget as the content |
-| Placing the top-ranked chunk first/last mitigates "lost in the middle" | Requires re-testing prompt layout per model — attention-to-position behavior isn't identical across models |
-
-## 4. "How do you choose a vector database, and what actually differs between them?"
+## 1. "How do you choose a vector database, and what actually differs between them?"
 
 ```python
 class VectorDatabase:
@@ -230,6 +73,28 @@ in spirit to a skip list, trading a small, bounded chance of missing the
 true nearest neighbor (hence "approximate") for avoiding a full scan of
 every vector in the database.
 
+**The landscape in layers (at the time of writing):**
+
+- **A vector extension on a database you already run** — PostgreSQL with
+  pgvector is the usual first choice: vectors sit next to your relational
+  data, so one query can join, filter by tenant and search by similarity,
+  and you have no new system to operate. It is enough for many
+  applications up to a few million vectors; very large or very
+  high-query-rate workloads may outgrow it. Elasticsearch/OpenSearch and
+  MongoDB also offer vector search, which helps when you already run them.
+- **Object-storage-backed vector storage** — Amazon S3 Vectors (generally
+  available since December 2025) stores vectors in S3 with a query API.
+  It aims at large, cheap, less latency-sensitive collections; check the
+  AWS documentation for current limits and latency. Amazon Bedrock
+  Knowledge Bases is a managed RAG layer (ingest, chunk, embed, retrieve)
+  that can use S3 Vectors and other stores as its backend.
+- **Dedicated vector databases** — managed (Pinecone) or self-hosted
+  (Qdrant, Weaviate, Milvus), for high scale, rich filtering or
+  specialised indexes.
+- Decision rule: start with what you already operate (often pgvector),
+  and move to a dedicated service when measured latency, scale or
+  filtering needs show it is required, not before.
+
 | Pros | Cons / Trade-offs |
 |---|---|
 | Managed services (Pinecone) remove index tuning and scaling ops entirely | Managed services cost more per vector at volume and add a hard external dependency |
@@ -237,7 +102,7 @@ every vector in the database.
 | HNSW gives near-exact recall at low latency for the common mid-size range | HNSW's graph lives in memory — cost scales with vector count long before disk would be the bottleneck |
 | Metadata filtering combined with vector search enables precise, access-controlled retrieval | Filter expressiveness and performance vary a lot between providers — verify it isn't just a slow post-filter |
 
-## 5. "Pure vector similarity missed an obviously-relevant document that shares exact keywords with the query — how do you fix that class of problem?"
+## 2. "Pure vector similarity missed an obviously-relevant document that shares exact keywords with the query — how do you fix that class of problem?"
 
 ```python
 async def hybrid_search(query: str, filters: dict, k: int = 10) -> list[Document]:
@@ -278,7 +143,7 @@ plausibly rank the literal match below a merely-related document.
 | Reciprocal rank fusion avoids the pitfall of blending two differently-scaled similarity scores | Fusion weighting is itself a tunable that needs real query data to get right |
 | Metadata filters compose cleanly on top for access control and structured constraints | Adds latency (two searches + a fusion + re-rank) versus a single vector search |
 
-## 6. "A query needs information that no single retrieved chunk contains on its own — how do you handle multi-hop questions?"
+## 3. "A query needs information that no single retrieved chunk contains on its own — how do you handle multi-hop questions?"
 
 ```python
 async def multi_step_retrieval(query: str) -> str:
@@ -328,7 +193,7 @@ when those don't close the gap.
 | Feeding earlier results into later sub-queries lets retrieval build on itself | Query decomposition quality is itself an LLM call that can decompose badly |
 | Refinement step catches and retries a sub-query that came back weak | Harder to reason about and test than a deterministic single-pass pipeline |
 
-## 7. "Users search with different vocabulary than the corpus uses — how do you improve recall for that?"
+## 4. "Users search with different vocabulary than the corpus uses — how do you improve recall for that?"
 
 **Answer:** Query expansion — generate related terms, synonyms, and
 contextual variations of the original query and search on the expanded
@@ -353,7 +218,7 @@ re-rank the combined candidate pool against the *original* query (not
 the expanded ones) so precision is restored before anything reaches the
 context window.
 
-## 8. "The knowledge base needs to reflect new documents within minutes, not after a nightly batch job — how do you support that without downtime?"
+## 5. "The knowledge base needs to reflect new documents within minutes, not after a nightly batch job — how do you support that without downtime?"
 
 **Answer:** Incremental indexing rather than full reindexing — new or
 changed documents are embedded and upserted into the vector database as
@@ -380,14 +245,106 @@ offline metrics alone. Without that check, "we updated the embedding
 model" and "retrieval quality quietly dropped" are indistinguishable
 until users notice.
 
+## 6. "Vector search returns plausible chunks but the best one is rarely first. What is reranking and how do you add it?"
+
+**Answer:**
+
+- Core idea: retrieve many candidates cheaply, then rerank a few
+  precisely. Stage one favors recall at low cost; stage two favors precision.
+- A **bi-encoder** (the embedding model) turns query and chunk into
+  vectors *separately*, so chunk vectors are precomputed and search is
+  fast, but the model never sees the query and chunk together.
+- A **cross-encoder** reads the query and one chunk *together* in a
+  single pass and outputs a relevance score. It is more accurate but too
+  slow to run over the whole corpus, so it only scores the top 20 to 100
+  candidates.
+- An **LLM reranker** asks a language model to order or score candidates.
+  It is more flexible (can follow instructions such as "prefer the newest
+  policy") but slower and more expensive.
+- Typical shape: hybrid search returns 50 to 100, the reranker keeps 5 to
+  20, and those go into the prompt (see
+  [RAG Pipelines & Chunking §1](rag-pipelines-and-chunking.md)).
+- Reranking models come from several vendors and as open weights. This
+  page does not name a "best" one; measure two or three on your own data
+  with recall@k and answer quality (see
+  [Evaluating LLM Output](../evaluation-and-operations/evaluating-llm-output.md)).
+- Trade-off: adds latency (tens to hundreds of milliseconds) and cost per
+  query. Skip it if retrieval already puts the right chunk first.
+
+## 7. "Chunks lose their context when split. What is contextual retrieval, and when is GraphRAG worth it?"
+
+**Answer:**
+
+- Core idea: fix the *chunk* so retrieval finds it, instead of only
+  fixing the search.
+- **Contextual retrieval**: before embedding, an LLM writes one or two
+  sentences that situate the chunk in its document ("This is from the
+  2024 refund policy, section on EU customers") and prepends them to the
+  chunk. Then you embed *and* keyword-index the enriched text. It fixes
+  chunks such as "it must be filed within 30 days" that mean nothing alone.
+- Cost: one LLM call per chunk at indexing time, paid once. Prompt
+  caching the full document across its chunks cuts that cost
+  considerably. Combine it with hybrid search and reranking, and measure
+  the gain on your data; it is not free quality.
+- **GraphRAG**: an LLM extracts entities and relationships from the
+  corpus into a knowledge graph, groups it into communities and summarises
+  them; queries can then use the graph. It helps with whole-corpus
+  questions ("what are the main themes?") and relationship-heavy
+  questions that plain chunk retrieval answers badly.
+- GraphRAG caveats:
+    - Indexing is expensive (many LLM calls over the whole corpus), and
+      the graph goes stale when documents change.
+    - Entity extraction errors become wrong graph edges.
+    - Lighter variants exist (for example Microsoft's LazyGraphRAG aims
+      to cut indexing cost); check current product status before relying
+      on one.
+    - Try cheaper tools first: hybrid search, reranking, query
+      decomposition (§3).
+- Related: agents can run retrieval as a tool, deciding when and what to
+  search (see
+  [Tool Calling & Structured Outputs](../prompting-and-context/tool-calling-and-structured-outputs.md));
+  watch retrieval quality in production with
+  [LLM Observability & Guardrails](../evaluation-and-operations/llm-observability-and-guardrails.md).
+
+## 8. Interview Questions You're Likely to Get Asked
+
+**Storage and indexing**
+
+- "How would you choose a vector database?" — expects start with what you
+  run (pgvector), then managed or dedicated for scale or filtering; test
+  filtering, not just speed,
+  [§1](#1-how-do-you-choose-a-vector-database-and-what-actually-differs-between-them).
+- "Explain HNSW and when you would use a flat index." — expects layered
+  graph search, approximate, memory-hungry; flat for small sets,
+  [§1](#1-how-do-you-choose-a-vector-database-and-what-actually-differs-between-them).
+- "How do you update the index without downtime?" — expects incremental
+  upserts with versions, blue-green for model changes,
+  [§5](#5-the-knowledge-base-needs-to-reflect-new-documents-within-minutes-not-after-a-nightly-batch-job-how-do-you-support-that-without-downtime).
+
+**Retrieval quality**
+
+- "A user searches an exact error code and gets nothing. Why?" — expects
+  dense search misses exact tokens; add BM25 and fuse with reciprocal rank
+  fusion,
+  [§2](#2-pure-vector-similarity-missed-an-obviously-relevant-document-that-shares-exact-keywords-with-the-query-how-do-you-fix-that-class-of-problem).
+- "What is a cross-encoder and why not use it for all retrieval?" —
+  expects joint query-chunk scoring is accurate but too slow for the whole
+  corpus, so use it on the top candidates,
+  [§6](#6-vector-search-returns-plausible-chunks-but-the-best-one-is-rarely-first-what-is-reranking-and-how-do-you-add-it).
+- "What is contextual retrieval?" — expects prepend an LLM-written
+  situating summary to each chunk before embedding and BM25,
+  [§7](#7-chunks-lose-their-context-when-split-what-is-contextual-retrieval-and-when-is-graphrag-worth-it).
+- "When is GraphRAG worth the cost?" — expects whole-corpus and
+  relationship questions, with high indexing cost and staleness,
+  [§7](#7-chunks-lose-their-context-when-split-what-is-contextual-retrieval-and-when-is-graphrag-worth-it).
+- "How do you handle questions that need several documents?" — expects
+  decomposition and iterative retrieval, only when single-shot fails,
+  [§3](#3-a-query-needs-information-that-no-single-retrieved-chunk-contains-on-its-own-how-do-you-handle-multi-hop-questions).
+
 ---
 
 ## Code Samples
 
-- `code_samples/chapter-23/rag_pipeline.py` — a complete end-to-end RAG
-  pipeline: query embedding, vector similarity search, context assembly,
-  and generation, wired together with mocked embedding/LLM clients so it
-  runs standalone.
 - `code_samples/chapter-23/vector_databases.py` — a provider-abstraction
   layer over multiple vector databases (mocked Pinecone/Qdrant-style
   clients) covering upsert, similarity search, metadata filtering, and
@@ -395,9 +352,3 @@ until users notice.
 - `code_samples/chapter-23/advanced_rag_patterns.py` — multi-step
   (decompose-and-refine) retrieval, query expansion, hybrid dense/sparse
   search, and document-relationship-graph-based retrieval expansion.
-- `code_samples/chapter-23/document_processing.py` — multi-format
-  document parsing (PDF/DOCX/HTML/Markdown, mocked) with semantic
-  chunking, overlap handling, and metadata extraction.
-- `code_samples/chapter-23/production_rag_system.py` — a production-shaped
-  RAG service: caching (mocked Redis), monitoring/metrics hooks, and
-  access-control filtering layered around the core pipeline.

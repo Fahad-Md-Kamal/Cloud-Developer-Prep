@@ -184,7 +184,7 @@ async def fetch(session, url):
 - It's the same shape as "use `asyncio.gather` for concurrent I/O," with
   a backpressure mechanism added once concurrency is high enough that
   the downstream service itself becomes the constraint — see
-  [LLM APIs & Providers §4](../../ai-llm/llm-apis-and-providers.md#4-design-an-async-client-for-calling-an-llm-api-under-load-what-does-it-need-beyond-await-clientchatcompletionscreate)
+  [LLM APIs & Providers §4](../../ai-llm/apis-and-gateway/production-llm-clients.md#1-design-an-async-client-for-calling-an-llm-api-under-load-what-does-it-need-beyond-await-clientchatcompletionscreate)
   for this exact pattern applied to a real production client.
 
 | Pros | Cons / Trade-offs |

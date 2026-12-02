@@ -150,10 +150,30 @@ shipped technology.
   researchers expected over the past few years.
 - Some AI lab leaders have publicly guessed within this decade; many
   academic researchers remain considerably more conservative.
+- Newer models add long-running agent work and strong reasoning (see
+  [Reasoning Models](reasoning-models.md)), which narrows some gaps but
+  does not remove the transfer and continual-learning limits in §2.
 - The honest, interview-safe answer: there's real, substantial
   disagreement among experts, timelines have been shortening, and no
   consensus date exists. Naming one specific year confidently reads as
   overconfidence, not insight.
+
+## 7. Interview Questions You're Likely to Get Asked
+
+**Definitions**
+
+- "What is the difference between narrow AI, AGI and ASI?" — expects narrow = fixed tasks, AGI = human-level on any intellectual task, ASI = beyond humans everywhere ([§1](#1-whats-the-difference-between-narrow-ai-agi-and-asi)).
+- "Is a current frontier LLM AGI?" — expects no: weak transfer to truly novel tasks and no continual learning, even though it is broadly useful ([§2](#2-isnt-a-model-like-gpt-or-claude-already-general-purpose-why-doesnt-that-count-as-agi)).
+
+**Measuring and timelines**
+
+- "How would you know AGI had been reached?" — expects no agreed test, the Turing Test is too weak, ARC-AGI targets novel reasoning, goalposts keep moving ([§3](#3-how-would-anyone-even-know-if-agi-had-been-reached)).
+- "When will AGI arrive?" — expects real expert disagreement and shortening timelines, with no confident single year ([§6](#6-when-do-people-think-agi-will-actually-arrive)).
+
+**Safety**
+
+- "What is recursive self-improvement?" — expects an AI improving its own successor, a hypothesis that assumes no diminishing returns ([§4](#4-what-is-asi-and-why-do-some-researchers-think-it-follows-agi-quickly)).
+- "What are the orthogonality thesis and instrumental convergence?" — expects goals independent of intelligence, and shared sub-goals such as resource acquisition and avoiding shutdown ([§5](#5-whats-the-alignment-problem-and-why-is-it-specifically-tied-to-agiasi)).
 
 ---
 

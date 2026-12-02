@@ -8,6 +8,12 @@ If you've never worked with AI models before, this page genuinely
 starts from zero — before types, before cost, before anything else:
 what an AI model actually *is*.
 
+!!! note "Version"
+
+    Price figures reflect late 2026 and are examples only. Prices and
+    model names change often, so check the vendor's model and pricing
+    page before estimating a real bill.
+
 ## 1. "What even is an 'AI model,' in the most basic possible terms?"
 
 **Answer:**
@@ -101,7 +107,7 @@ what an AI model actually *is*.
 - **Embedding models** — don't write any text back at all. They turn
   your input into a list of numbers representing its meaning, used for
   search and matching rather than conversation. See
-  [Embeddings & Semantic Search](embeddings-semantic-search.md) for
+  [Embeddings & Semantic Search](../rag-and-retrieval/embeddings-semantic-search.md) for
   what that's actually for — worth knowing here mainly because this
   category is usually the *cheapest* of all, since there's no text
   output to pay for at all, just a small, fixed-size number list.
@@ -113,7 +119,7 @@ what an AI model actually *is*.
 
 **Answer:**
 
-- [LLM APIs & Providers §3](llm-apis-and-providers.md#3-what-actually-drives-llm-api-cost-and-how-do-you-estimate-it-before-shipping-a-feature)
+- [LLM APIs & Providers §3](../apis-and-gateway/llm-apis-and-providers.md#3-what-actually-drives-llm-api-cost-and-how-do-you-estimate-it-before-shipping-a-feature)
   already covers the real formula: cost = (text you send in × its
   price) + (text you get back × its price) — and the price per word
   for what comes *back* is typically 2-4x higher than for what goes
@@ -140,7 +146,7 @@ what an AI model actually *is*.
   genuinely benefits from a larger, more capable one.
 - This is exactly the idea behind
   [routing simple queries to a cheap model and only using an expensive
-  one when the task actually needs it](llm-gateway-multi-provider.md#6-beyond-routing-by-provider-health-or-cost-how-do-you-cut-spend-on-queries-that-dont-need-your-best-model) —
+  one when the task actually needs it](../apis-and-gateway/llm-gateway-multi-provider.md#6-beyond-routing-by-provider-health-or-cost-how-do-you-cut-spend-on-queries-that-dont-need-your-best-model) —
   picking the cheapest model that can reliably do a given job is one of
   the single biggest cost-saving decisions in working with AI at all,
   bigger than almost any other optimization.
@@ -170,9 +176,9 @@ what an AI model actually *is*.
   by default — reach for the cheapest one that can still do the job
   reliably).
 - Every other page on this site about AI cost — from
-  [token counting](llm-apis-and-providers.md#5-how-do-you-count-and-manage-tokens-before-sending-a-request-and-why-does-it-matter)
-  to [caching repeated queries](llm-response-caching.md) to
-  [model routing by complexity](llm-gateway-multi-provider.md#6-beyond-routing-by-provider-health-or-cost-how-do-you-cut-spend-on-queries-that-dont-need-your-best-model) —
+  [token counting](../apis-and-gateway/llm-apis-and-providers.md#4-how-do-you-count-and-manage-tokens-before-sending-a-request-and-why-does-it-matter)
+  to [caching repeated queries](../apis-and-gateway/llm-response-caching.md) to
+  [model routing by complexity](../apis-and-gateway/llm-gateway-multi-provider.md#6-beyond-routing-by-provider-health-or-cost-how-do-you-cut-spend-on-queries-that-dont-need-your-best-model) —
   is really a more detailed version of one of those two levers.
 
 | Model type | What it outputs | Typical cost | Why |
@@ -183,10 +189,58 @@ what an AI model actually *is*.
 | Code generation | Dozens to hundreds of lines | High | Output is usually long by nature |
 | Image/audio/video generation | A picture, clip, or video | Priced per item, not per word | A genuinely different pricing unit |
 
+## 10. "What do real prices look like today, and what are reasoning tokens?"
+
+**Answer:**
+
+- APIs bill per million tokens, with input and output priced separately.
+  At the time of writing, the rough pattern across vendors is:
+
+| Tier | Typical input per 1M tokens | Typical output per 1M tokens |
+|---|---|---|
+| Flagship | about $2-8 | about $10-40 |
+| Mid-tier | about $1-2 | about $5-10 |
+| Small and fast | about $0.1-0.5 | about $0.5-2.5 |
+
+- Output costs about 4-5x input, which matches §6.
+- Example from Anthropic's published list at the time of writing: Claude
+  Fable 5.2 is $8 input and $40 output, Claude Sonnet 5.5 is $2 and $10,
+  and Claude Haiku 5.5 is $0.10 and $0.50, all per million tokens. Other
+  vendors have similar tiers. Check each vendor's pricing page.
+- **Reasoning (thinking) models** produce hidden thinking tokens before
+  the answer. These are billed as output tokens and use up context, so a
+  short visible answer can still cost a lot. Most vendors let you set an
+  effort level. See [Reasoning Models](reasoning-models.md).
+- Cost levers beyond model choice: prompt caching (cache reads cost
+  about 10% of the normal input price on Anthropic), and batch APIs
+  (about 50% off for asynchronous work on Anthropic). See
+  [LLM Response Caching](../apis-and-gateway/llm-response-caching.md).
+- Open-weight models can be cheaper at high volume but add hosting work.
+  See [Inference Serving & the KV Cache](../models-and-deployment/inference-serving-and-kv-cache.md)
+  and [Quantization & Local Models](../models-and-deployment/quantization-and-local-models.md).
+- AI-assisted workflow note: interviewers like a back-of-envelope cost
+  estimate. Be ready to compute requests per day times tokens in and out.
+
+## 11. Interview Questions You're Likely to Get Asked
+
+**Basics**
+
+- "What is an AI model, simply?" — expects a large set of learned numbers (parameters) tuned on examples, not hand-written rules ([§1](#1-what-even-is-an-ai-model-in-the-most-basic-possible-terms)).
+- "What makes models different from each other?" — expects training data and the kind of output they produce ([§3](#3-given-that-what-actually-makes-different-ai-models-different-from-each-other)).
+- "What are the main model categories?" — expects classification, text, code, embedding, image/audio generation ([§5](#5-beyond-just-cheap-vs-expensive-what-are-the-actual-categories-of-ai-models)).
+
+**Cost**
+
+- "Why is code generation costlier than classification?" — expects output length, since output tokens cost more than input ([§6](#6-why-exactly-does-a-yesno-question-cost-almost-nothing-walk-through-the-actual-math)).
+- "How do you cut cost without hurting quality?" — expects the cheapest capable model, routing, caching, shorter outputs ([§7](#7-does-a-yesno-task-actually-need-the-same-expensive-ai-model-as-code-generation)).
+- "How are image or video models priced?" — expects per item or per second, not per token ([§8](#8-what-about-models-that-generate-images-audio-or-video-priced-the-same-way)).
+- "Why can a reasoning model be expensive for a short answer?" — expects hidden thinking tokens billed as output ([§10](#10-what-do-real-prices-look-like-today-and-what-are-reasoning-tokens)).
+- "What are the two main cost levers?" — expects output volume and model size ([§9](#9-so-whats-the-one-thing-actually-worth-remembering-about-ai-model-costs)).
+
 ---
 
 ## Code Samples
 
 No dedicated code samples for this page — see
-[LLM APIs & Providers](llm-apis-and-providers.md#code-samples) for a
+[LLM APIs & Providers](../apis-and-gateway/llm-apis-and-providers.md#code-samples) for a
 real, runnable cost-tracking example.
