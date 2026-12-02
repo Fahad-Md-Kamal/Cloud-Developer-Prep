@@ -122,7 +122,7 @@ most common mistake to avoid making along the way.
   "depth over tools" gap this entire site is built around correcting
   everywhere else, from
   [Docker](../cloud-devops/docker/docker-production-images.md) to
-  [Database Types](../database/database-types-overview.md): knowing
+  [Database Types](../database/architecture/database-types-overview.md): knowing
   which command to run isn't the same as understanding the system
   underneath it, and a beginner who only learned the tool has nothing
   left to reason with the moment something doesn't match what a

@@ -152,7 +152,7 @@ duplicated here:
   [Clean Code Practices' Testing Strategy](../../architecture/clean-code-practices.md#testing-strategy).
 - **MySQL vs. NoSQL, slow-query optimization, sharding and
   partitioning** — see
-  [SQL & Relational Data Modeling §6](../../database/sql-data-modeling-fundamentals.md#6-how-would-you-handle-mysql-slow-query-optimization-sharding-and-partitioning).
+  [SQL & Relational Data Modeling §6](../../database/fundamentals/sql-data-modeling-fundamentals.md#6-how-would-you-handle-mysql-slow-query-optimization-sharding-and-partitioning).
 - **"Every pipeline stage is green but production still fails" —**
   see [CI/CD & Progressive Delivery](../../cloud-devops/ci-cd/cicd-and-progressive-delivery.md#every-pipeline-stage-is-green-but-the-change-still-failed-in-production).
 - **"How do you use AI tools in your daily work?"** — see

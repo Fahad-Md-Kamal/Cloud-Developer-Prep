@@ -56,7 +56,7 @@ Expected:
   testing isolates which layer actually has the problem.
 - It's also dramatically faster and more stable than UI testing for the
   same underlying check — no browser to launch, no page to render, no
-  [DOM to wait for](../database/web-crawling-at-scale.md#why-some-pages-need-a-real-browser-at-all) —
+  [DOM to wait for](../data-engineering/web-crawling/web-crawling-at-scale.md#why-some-pages-need-a-real-browser-at-all) —
   which is exactly why API tests sit lower in the test pyramid than UI/E2E
   tests, the same reasoning covered generally in
   [Testing Strategy](testing-strategy-pyramid-and-trophy.md).
@@ -93,7 +93,7 @@ Expected:
   background: start with API testing (a smaller, more learnable surface
   than full UI automation), then move to UI automation
   (Selenium/Playwright — see
-  [Web Crawling at Scale](../database/web-crawling-at-scale.md#selenium-vs-playwright-the-actual-protocol-difference)
+  [Web Crawling at Scale](../data-engineering/web-crawling/web-crawling-at-scale.md#selenium-vs-playwright-the-actual-protocol-difference)
   for the underlying mechanism, identical whether the target is scraping
   or testing a page), then CI integration — each step adds real,
   demonstrable engineering skill rather than requiring a full rewrite of

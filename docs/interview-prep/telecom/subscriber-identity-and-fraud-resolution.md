@@ -69,7 +69,7 @@ real-world driver rather than clinical safety or financial compliance.
   established for
   [beneficial ownership chains](../fintech/kyc-aml-entity-resolution.md#2-whats-genuinely-different-about-entity-resolution-in-finance-vs-healthcare-whats-beneficial-ownership) —
   a graph-traversal problem, not a record-linkage one. The same
-  [index-free adjacency](../../database/graph-databases-neo4j.md#1-whats-actually-different-about-a-graph-databases-storage-model-vs-a-relational-join)
+  [index-free adjacency](../../database/architecture/graph-databases-neo4j.md#1-whats-actually-different-about-a-graph-databases-storage-model-vs-a-relational-join)
   reasoning applies directly: finding "every account connected to this
   one, two or three hops out" is exactly the kind of query that gets
   painfully slow as a chain of relational joins and stays fast as a

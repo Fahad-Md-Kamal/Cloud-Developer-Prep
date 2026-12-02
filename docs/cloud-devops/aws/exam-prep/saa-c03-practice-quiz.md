@@ -531,7 +531,7 @@ port only. Which two actions meet this? (Select TWO.)
     IP range) as the source means only traffic actually originating from
     that tier is allowed, over exactly the port specified.
 
-    See: [Keeping the database layer unreachable from outside](../../../database/database-security-and-breach-prevention.md#2-how-do-you-architect-a-database-so-its-not-directly-reachable-even-if-the-application-layer-is-compromised)
+    See: [Keeping the database layer unreachable from outside](../../../database/fundamentals/database-security-and-breach-prevention.md#2-how-do-you-architect-a-database-so-its-not-directly-reachable-even-if-the-application-layer-is-compromised)
 
 **Q19.** An application runs on two EC2 instances behind a Network Load
 Balancer, both in a single Availability Zone. What should a solutions

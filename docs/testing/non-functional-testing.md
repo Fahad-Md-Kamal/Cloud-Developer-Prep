@@ -47,7 +47,7 @@ completely fail on.
 - The developer-prevention side of this (parameterized queries against
   SQL injection, output escaping against XSS, the actual mechanisms)
   is covered in
-  [Database Security & Breach Prevention](../database/database-security-and-breach-prevention.md).
+  [Database Security & Breach Prevention](../database/fundamentals/database-security-and-breach-prevention.md).
   Security *testing* is the adversarial-mindset complement: deliberately
   trying to break the application's security the way an attacker would,
   to confirm those preventive mechanisms actually hold up in practice.

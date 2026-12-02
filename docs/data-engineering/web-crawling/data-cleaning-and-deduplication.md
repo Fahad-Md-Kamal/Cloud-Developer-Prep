@@ -85,7 +85,7 @@ MinHash and LSH actually solve.
   something close to linear in practice.
 - The trade-off is the same shape as approximate nearest-neighbor search
   covered in
-  [RAG & Vector Databases §4](../ai-llm/rag-and-retrieval/vector-databases-and-retrieval-quality.md#1-how-do-you-choose-a-vector-database-and-what-actually-differs-between-them) —
+  [RAG & Vector Databases §4](../../ai-llm/rag-and-retrieval/vector-databases-and-retrieval-quality.md#1-how-do-you-choose-a-vector-database-and-what-actually-differs-between-them) —
   LSH can miss a genuine near-duplicate pair that happened to land in
   different buckets (a false negative), trading a small, tunable amount
   of recall for making the whole approach computationally possible at
@@ -97,7 +97,7 @@ MinHash and LSH actually solve.
 
 - **Batch** — compute MinHash signatures and LSH buckets over an entire
   accumulated dataset at once, typically with
-  [Spark](spark-pyspark.md#1-explain-how-spark-achieves-parallelism-whats-a-partition),
+  [Spark](../big-data/spark-pyspark.md#1-explain-how-spark-achieves-parallelism-whats-a-partition),
   partitioning the work across a cluster the same way any other
   large-scale transformation would be distributed.
 - **Streaming** — for deduplication that needs to happen as records

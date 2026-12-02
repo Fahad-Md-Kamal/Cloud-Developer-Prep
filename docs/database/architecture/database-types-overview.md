@@ -25,7 +25,7 @@ chapter is the deep dive.
   matters more than raw write throughput — orders, payments, inventory,
   anything where a half-applied transaction would be a real problem.
 - Deep dive: [PostgreSQL for Scale](postgresql-for-scale.md),
-  [SQL & Relational Data Modeling](sql-data-modeling-fundamentals.md).
+  [SQL & Relational Data Modeling](../fundamentals/sql-data-modeling-fundamentals.md).
 
 ## 2. "Document stores — what makes this a genuinely different shape, not just 'schema-less SQL'?"
 
@@ -88,7 +88,7 @@ chapter is the deep dive.
   directly — it typically sits alongside a relational or document store,
   handling the specific "find things that mean something similar" query
   the others aren't built for.
-- Deep dive: [RAG & Vector Databases](../ai-llm/rag-and-retrieval/rag-pipelines-and-chunking.md).
+- Deep dive: [RAG & Vector Databases](../../ai-llm/rag-and-retrieval/rag-pipelines-and-chunking.md).
 
 ## 7. "Time-series databases — why not just use Postgres for timestamped data?"
 

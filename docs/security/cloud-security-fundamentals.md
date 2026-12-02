@@ -76,7 +76,7 @@ the provider's own infrastructure.
   misconfiguration has a smaller realistic blast radius.
 - This is the cloud-infrastructure-level application of the same
   database-specific principle already covered in
-  [Database Security §2](../database/database-security-and-breach-prevention.md#2-how-do-you-architect-a-database-so-its-not-directly-reachable-even-if-the-application-layer-is-compromised)
+  [Database Security §2](../database/fundamentals/database-security-and-breach-prevention.md#2-how-do-you-architect-a-database-so-its-not-directly-reachable-even-if-the-application-layer-is-compromised)
   — architecting so a single mistake doesn't cascade into full exposure,
   rather than relying entirely on every individual configuration step
   being done correctly forever.

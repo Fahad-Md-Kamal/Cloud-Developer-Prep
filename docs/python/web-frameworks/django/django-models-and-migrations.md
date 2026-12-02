@@ -9,7 +9,7 @@ a live schema without downtime. The query side is in
 [ORM Internals & Performance](django-orm-internals-and-performance.md)
 and the [ORM Query Cheat Sheet](django-orm.md). The Postgres side of
 indexes and locks is in
-[PostgreSQL for Scale](../../../database/postgresql-for-scale.md).
+[PostgreSQL for Scale](../../../database/architecture/postgresql-for-scale.md).
 
 ## 1. "What is a Django model, in plain terms?"
 

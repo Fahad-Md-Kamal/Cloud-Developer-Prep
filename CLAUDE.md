@@ -15,7 +15,7 @@ same way regardless of session.
   Computer Science Fundamentals (first: computer and networking basics
   before depth), Frontend, Python, Rust, Backend, Architecture,
   Microservices & Distributed Systems, Software Testing, Cyber Security,
-  Database, Cloud & DevOps, AI & LLM, Machine Learning, Algorithms,
+  Database, Data Engineering, Cloud & DevOps, AI & LLM, Machine Learning, Algorithms,
   Interview Prep.
 - **Promote a nested group to its own top-level domain** (or fold one
   into a better-fitting parent) when its scale or scope outgrows its

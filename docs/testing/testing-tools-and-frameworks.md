@@ -82,7 +82,7 @@ with patch("myapp.services.order_service.send_email") as mock_send:
 
 **Answer:**
 
-- [Web Crawling at Scale §2](../database/web-crawling-at-scale.md#selenium-vs-playwright-the-actual-protocol-difference)
+- [Web Crawling at Scale §2](../data-engineering/web-crawling/web-crawling-at-scale.md#selenium-vs-playwright-the-actual-protocol-difference)
   already covers Selenium's WebDriver protocol vs. Playwright's direct
   DevTools Protocol connection — both drive the browser **externally**,
   as a separate process issuing commands to it.
@@ -206,7 +206,7 @@ def step_impl(context, price):
 | Test type | Tools/frameworks | Deeper coverage |
 |---|---|---|
 | Unit | pytest, unittest, JUnit5/TestNG, Jest, Mocha+Chai+Sinon, Go `testing` | [Test Doubles & TDD](test-doubles-and-tdd.md) |
-| UI/E2E | Selenium, Playwright, Cypress, WebdriverIO | [Web Crawling at Scale §2](../database/web-crawling-at-scale.md#selenium-vs-playwright-the-actual-protocol-difference), [Integration & E2E Testing](integration-and-e2e-testing.md) |
+| UI/E2E | Selenium, Playwright, Cypress, WebdriverIO | [Web Crawling at Scale §2](../data-engineering/web-crawling/web-crawling-at-scale.md#selenium-vs-playwright-the-actual-protocol-difference), [Integration & E2E Testing](integration-and-e2e-testing.md) |
 | API | Postman, REST Assured, pytest+httpx/requests, Supertest | [QA Tools §2](qa-tools-and-the-sdet-path.md#2-what-does-api-testing-with-a-tool-like-postman-actually-verify-that-ui-testing-doesnt) |
 | BDD | Cucumber, Behave, SpecFlow | [Manual Testing Fundamentals](manual-testing-fundamentals.md) |
 | Mobile | Appium | — same mechanism as Selenium, above |

@@ -6,7 +6,7 @@ title: "SQL & Relational Data Modeling"
 
 Schema design fundamentals — normalization, keys, relationships, JOIN
 types, and constraints — as distinct from
-[PostgreSQL for Scale](postgresql-for-scale.md), which covers indexing,
+[PostgreSQL for Scale](../architecture/postgresql-for-scale.md), which covers indexing,
 replication, and sharding for a schema that's already well-designed.
 Flagged from a Senior Python Developer JD's "Proficient in SQL
 (data modeling and structuring relational databases)" requirement.
@@ -23,9 +23,9 @@ revisited, and worth being able to answer directly.
     (indexed JSON, not just a text blob), window functions, CTEs,
     full-text search, and genuine extensibility (PostGIS for
     geospatial data, `pgvector` for AI embeddings, custom types). The
-    [B-tree/MVCC/WAL fundamentals](postgresql-for-scale.md#how-postgres-actually-works)
+    [B-tree/MVCC/WAL fundamentals](../architecture/postgresql-for-scale.md#how-postgres-actually-works)
     and indexing/replication decisions covered in
-    [PostgreSQL for Scale](postgresql-for-scale.md) are Postgres's own.
+    [PostgreSQL for Scale](../architecture/postgresql-for-scale.md) are Postgres's own.
     Best fit when the queries themselves are genuinely complex, or the
     schema needs to evolve in ways a rigid relational model resists.
 
@@ -259,7 +259,7 @@ JOIN employees e2 ON e1.manager_id = e2.manager_id AND e1.id <> e2.id;
   table on every page load. Trades a small write-time cost (updating
   one extra column) for a much cheaper read.
 - This is the same territory as
-  [the JSONB question in PostgreSQL for Scale](postgresql-for-scale.md#5-when-does-jsonb-in-postgres-make-sense-vs-a-normalized-column-or-vs-reaching-for-mongo) —
+  [the JSONB question in PostgreSQL for Scale](../architecture/postgresql-for-scale.md#5-when-does-jsonb-in-postgres-make-sense-vs-a-normalized-column-or-vs-reaching-for-mongo) —
   denormalization and "store it as JSONB instead of a normalized
   column" are the same underlying trade-off (read simplicity vs. write
   correctness/queryability) at different scales.
@@ -341,19 +341,19 @@ ALTER TABLE orders
     - **Slow-query diagnosis** — `EXPLAIN` on the query, check whether
       it's actually using an index or falling back to a table scan,
       same workflow as
-      [PostgreSQL for Scale's query-diagnosis section](postgresql-for-scale.md#2-how-do-you-find-out-why-a-query-is-slow-instead-of-guessing).
+      [PostgreSQL for Scale's query-diagnosis section](../architecture/postgresql-for-scale.md#2-how-do-you-find-out-why-a-query-is-slow-instead-of-guessing).
     - **Partitioning** — splitting one table into smaller physical
       pieces by a key (commonly date range) so queries that filter on
       that key only scan the relevant partition — the same trade-off
       (query speed on the partition key vs. complexity for queries that
       don't filter on it) as
-      [PostgreSQL for Scale §3](postgresql-for-scale.md#3-when-would-you-reach-for-table-partitioning-and-what-does-it-cost-you).
+      [PostgreSQL for Scale §3](../architecture/postgresql-for-scale.md#3-when-would-you-reach-for-table-partitioning-and-what-does-it-cost-you).
     - **Sharding** — splitting data *horizontally across separate
       database instances* (not just separate tables on one instance)
       by a shard key, trading single-instance capacity limits for the
       operational complexity of cross-shard queries — the same
       shard-key-selection problem as
-      [MongoDB for Scale §3](mongodb-for-scale.md#3-how-does-mongodb-scale-writes-and-reads-and-how-do-you-pick-a-shard-key).
+      [MongoDB for Scale §3](../architecture/mongodb-for-scale.md#3-how-does-mongodb-scale-writes-and-reads-and-how-do-you-pick-a-shard-key).
 - **The one real MySQL-specific wrinkle**: MySQL's query planner
   (especially on older versions, and depending on storage engine —
   InnoDB vs. the legacy MyISAM) has historically been less sophisticated

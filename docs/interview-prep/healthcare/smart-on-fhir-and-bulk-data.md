@@ -135,7 +135,7 @@ Prefer: respond-async
   patient population from one system to another — the same "this is a
   batch extraction problem, not an interactive query problem" reasoning
   that distinguishes
-  [ETL/ELT-style batch processing](../../database/etl-vs-elt.md) from a
+  [ETL/ELT-style batch processing](../../data-engineering/big-data/etl-vs-elt.md) from a
   normal application query path elsewhere on this site.
 - The deciding signal, practically: if the question is "give me this one
   patient's data right now," that's normal FHIR search; if it's "give me

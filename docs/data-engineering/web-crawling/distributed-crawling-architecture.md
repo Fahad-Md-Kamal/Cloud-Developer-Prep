@@ -17,7 +17,7 @@ worker dying mid-task. Each tool below answers a different one of those.
 **Answer:**
 
 - This is exactly the
-  [from-scratch worker pool to Celery](../python/concurrency/worker-pools-and-backpressure.md#from-your-own-worker-pool-to-celery)
+  [from-scratch worker pool to Celery](../../python/concurrency/worker-pools-and-backpressure.md#from-your-own-worker-pool-to-celery)
   jump already covered in Worker Pools & Backpressure — a crawling task
   queue is a direct application of that same pattern, not a different
   one.
@@ -46,7 +46,7 @@ worker dying mid-task. Each tool below answers a different one of those.
   and an archival system, or just one of them — it publishes "URL
   discovered" events, and each downstream system subscribes
   independently.
-- See [Messaging: Kafka, Redis & AWS §1](../distributed-systems/messaging-kafka-redis-and-aws.md#1-choosing-between-kafka-and-redis)
+- See [Messaging: Kafka, Redis & AWS §1](../../distributed-systems/messaging-kafka-redis-and-aws.md#1-choosing-between-kafka-and-redis)
   for the deeper mechanism of why Kafka fits this "many independent
   consumers, replayable log" shape specifically, versus a task queue's
   "one worker takes this task, then it's gone" model.
@@ -106,7 +106,7 @@ worker dying mid-task. Each tool below answers a different one of those.
   SQS: a task pulled off the queue becomes invisible to other workers
   for a configured window, and is automatically redelivered if that
   window expires without the task being marked complete. See
-  [SQS: Standard vs FIFO, Visibility Timeout & DLQs](../cloud-devops/aws/integration-and-analytics/messaging-and-event-driven-services.md#sqs-standard-vs-fifo-visibility-timeout-dlqs)
+  [SQS: Standard vs FIFO, Visibility Timeout & DLQs](../../cloud-devops/aws/integration-and-analytics/messaging-and-event-driven-services.md#sqs-standard-vs-fifo-visibility-timeout-dlqs)
   for the full mechanism — Celery's broker-backed task queues implement
   the identical idea under different naming.
 - The practical tuning question is the same one raised there too: the

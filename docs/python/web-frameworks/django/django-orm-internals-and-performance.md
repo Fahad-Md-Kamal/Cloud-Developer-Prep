@@ -10,7 +10,7 @@ of queries, and how to find and fix slow data access. This page explains
 (`F()`, `Subquery`, window functions). Models are in
 [Models & Migrations](django-models-and-migrations.md). The database side
 (plans, indexes) is in
-[PostgreSQL for Scale](../../../database/postgresql-for-scale.md).
+[PostgreSQL for Scale](../../../database/architecture/postgresql-for-scale.md).
 
 ## 1. "What is a QuerySet, really?"
 
@@ -57,7 +57,7 @@ tree, then a compiler writes the SQL.
 
 - **See the SQL without running it:** `print(qs.query)`.
 - **See the plan:** `qs.explain(analyze=True)`, then read it using
-  [PostgreSQL for Scale](../../../database/postgresql-for-scale.md).
+  [PostgreSQL for Scale](../../../database/architecture/postgresql-for-scale.md).
 - **Raw SQL escape hatch:** `Model.objects.raw(...)` or
   `connection.cursor()`. **Always pass parameters** (`%s`), never format
   strings. See [Raw SQL escape hatches](django-orm.md#16-raw-sql-escape-hatches).

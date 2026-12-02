@@ -62,7 +62,7 @@ is actually worth what it costs.
 - The mechanism question — why these tools need a real browser, and
   what makes Playwright more reliable than Selenium's WebDriver protocol
   — is covered in
-  [Web Crawling at Scale](../database/web-crawling-at-scale.md#selenium-vs-playwright-the-actual-protocol-difference);
+  [Web Crawling at Scale](../data-engineering/web-crawling/web-crawling-at-scale.md#selenium-vs-playwright-the-actual-protocol-difference);
   the tools are the same regardless of whether they're scraping a page
   or testing one, only the purpose differs.
 - E2E tests catch a specific, real class of bug that nothing earlier in

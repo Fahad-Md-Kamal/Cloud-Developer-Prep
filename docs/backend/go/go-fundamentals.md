@@ -26,9 +26,9 @@ Go workloads.
   HashiCorp's Consul and Vault, Prometheus, and etcd (the distributed
   key-value store Kubernetes itself runs on) are all written in Go.
 - **Databases** — CockroachDB (see
-  [NewSQL: Distributed SQL](../../database/newsql-distributed-sql.md))
+  [NewSQL: Distributed SQL](../../database/architecture/newsql-distributed-sql.md))
   and InfluxDB (see
-  [Time-Series Databases](../../database/time-series-databases.md))
+  [Time-Series Databases](../../database/architecture/time-series-databases.md))
   are both written in Go.
 - **At company scale** — Google (which created Go specifically for
   this kind of large-scale infrastructure work), Uber, Cloudflare, and

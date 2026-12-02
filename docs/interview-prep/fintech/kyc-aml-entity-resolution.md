@@ -43,7 +43,7 @@ identified isn't always a person at all.
   potentially several layers deep, not matching one flat record to
   another.
 - This is a direct, practical application of
-  [Graph Databases §2](../../database/graph-databases-neo4j.md#2-give-a-concrete-example-where-a-join-heavy-query-becomes-painful-but-a-graph-traversal-doesnt) —
+  [Graph Databases §2](../../database/architecture/graph-databases-neo4j.md#2-give-a-concrete-example-where-a-join-heavy-query-becomes-painful-but-a-graph-traversal-doesnt) —
   "who ultimately owns this account" is structurally the same multi-hop
   traversal problem as "friend of a friend of a friend," and a
   relational join chained several layers deep to answer it gets

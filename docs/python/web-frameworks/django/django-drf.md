@@ -320,7 +320,7 @@ needs.
 does a `JOIN` + `LIKE` — fine occasionally, but a frequently-searched
 field benefits from a real database index (or a dedicated search
 engine — see
-[Elasticsearch Architecture](../../../database/elasticsearch-architecture.md))
+[Elasticsearch Architecture](../../../database/architecture/elasticsearch-architecture.md))
 rather than a `LIKE '%term%'` scan on every request.
 
 ## 12. Throttling

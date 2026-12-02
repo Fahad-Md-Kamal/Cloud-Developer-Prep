@@ -51,7 +51,7 @@ consequence.
   "which customers are actually affected if this specific transformer
   fails" is a multi-hop traversal query up the grid hierarchy, exactly
   the kind of query where
-  [graph-based index-free adjacency](../../database/graph-databases-neo4j.md#2-give-a-concrete-example-where-a-join-heavy-query-becomes-painful-but-a-graph-traversal-doesnt)
+  [graph-based index-free adjacency](../../database/architecture/graph-databases-neo4j.md#2-give-a-concrete-example-where-a-join-heavy-query-becomes-painful-but-a-graph-traversal-doesnt)
   stays fast at scale where a chain of relational joins gets painfully
   slow.
 - The practical stakes are also physical, not just informational: an

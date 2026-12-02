@@ -8,7 +8,7 @@ Most of the real, day-to-day work in a classical ML project isn't
 choosing or tuning an algorithm — it's getting raw data into a shape
 a model can actually learn from. For the data-wrangling tools
 themselves (Pandas/NumPy mechanics), see
-[Data Preprocessing: Pandas & NumPy](../database/data-preprocessing-pandas-numpy.md);
+[Data Preprocessing: Pandas & NumPy](../data-engineering/big-data/data-preprocessing-pandas-numpy.md);
 this page covers the ML-specific *decisions* made while using them.
 
 ## 1. Handling Missing Data

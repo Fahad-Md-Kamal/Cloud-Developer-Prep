@@ -13,7 +13,7 @@ and [Caching Layers & Global Accelerator](../../cloud-devops/aws/networking/cach
 for caching, [Load Balancing & Auto-Scaling](../../distributed-systems/load-balancing-and-autoscaling.md)
 and [Data & Capacity Scaling](../../distributed-systems/data-and-capacity-scaling.md) for
 scaling, [Circuit Breakers, Retries & Bulkheads](../../distributed-systems/circuit-breakers-retries-and-bulkheads.md)
-for resilience, and [PostgreSQL for Scale](../../database/postgresql-for-scale.md)
+for resilience, and [PostgreSQL for Scale](../../database/architecture/postgresql-for-scale.md)
 for query diagnosis and index selection.
 
 ## 1. "Where do you actually start when someone says an endpoint is slow?"

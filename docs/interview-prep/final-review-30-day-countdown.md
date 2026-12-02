@@ -45,7 +45,7 @@ most senior loops regardless of specific role.
 - [Scalability Case Studies](../architecture/scalability-case-studies.md) —
   CAP/PACELC and worked examples, a near-universal interview topic.
 - The database layer relevant to the target role — [Database Types: The
-  Decision Framework](../database/database-types-overview.md) as the
+  Decision Framework](../database/architecture/database-types-overview.md) as the
   map, then the specific deep-dive (Postgres, MongoDB, a specialized
   store) the role actually needs.
 - Cloud/DevOps fundamentals proportional to the role — not every role

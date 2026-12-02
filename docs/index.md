@@ -9,8 +9,8 @@ icon: lucide/house
 
 A full map of software engineering — Computer Science Fundamentals, Frontend, Python, Rust, Backend,
 Architecture, Microservices & Distributed Systems, Software Testing,
-Cyber Security, Database, Cloud & DevOps, AI & LLM, Machine Learning,
-Algorithms, and Interview Prep — fifteen domains, 260+ chapters and
+Cyber Security, Database, Data Engineering, Cloud & DevOps, AI & LLM, Machine Learning,
+Algorithms, and Interview Prep — sixteen domains, 260+ chapters and
 still growing, built from real practice sessions rather than a static
 checklist.
 
@@ -93,7 +93,7 @@ inside the relevant chapter, not on separate pages:
 
 - Mutable default arguments → [Practical Patterns](python/language-fundamentals/practical-patterns.md#practice-notes-from-live-session)
 - `select_related` vs `prefetch_related` → [Django ORM Query Cheat Sheet](python/web-frameworks/django/django-orm.md#practice-notes-from-live-session)
-- SQL window functions + practice sandbox → [PostgreSQL for Scale](database/postgresql-for-scale.md#practice-notes-from-live-session)
+- SQL window functions + practice sandbox → [PostgreSQL for Scale](database/architecture/postgresql-for-scale.md#practice-notes-from-live-session)
 - Project stories for system-design questions → [Personal Project Stories](interview-prep/project-stories.md)
 - Django & DRF in depth (serializers, permissions, auth, signals, migrations, testing, caching) → [Django & DRF Deep Dive](python/web-frameworks/django/django-drf.md)
 
@@ -545,59 +545,63 @@ content rather than duplicating it.
 
 ### Database
 
-Everything database- and data-engineering-related in one place —
-database architecture, fundamentals & security, web crawling/pipelines,
-and distributed big-data compute.
-
-**Database Architecture for Scale**
-
-- [Database Types: The Decision Framework](database/database-types-overview.md) —
-  relational, document, key-value, wide-column, graph, vector,
-  time-series, search-engine, and NewSQL, each explained by the
-  mechanism that fits its use case
-- [PostgreSQL for Scale](database/postgresql-for-scale.md)
-- [MongoDB for Scale](database/mongodb-for-scale.md)
-- [Elasticsearch Architecture](database/elasticsearch-architecture.md)
-- [Redis as a Database](database/redis-as-a-database.md) — beyond
-  caching: persistence, data structures, when it's the primary store
-- [Graph Databases (Neo4j)](database/graph-databases-neo4j.md) —
-  index-free adjacency and when relationship traversal earns its cost
-- [Time-Series Databases](database/time-series-databases.md) —
-  InfluxDB, TimescaleDB, Prometheus, and why Postgres alone struggles here
-- [Wide-Column Stores (Cassandra)](database/wide-column-stores-cassandra.md) —
-  the LSM-tree write path, partition keys, tunable consistency
-- [NewSQL: Distributed SQL](database/newsql-distributed-sql.md) —
-  Raft consensus, and how it gets ACID plus horizontal scale
-- [Cross-Store Architecture Patterns](database/cross-store-architecture-patterns.md)
+How data is stored and queried — relational fundamentals and security,
+then the database types and how each one scales.
 
 **Fundamentals**
 
-- [SQL & Relational Data Modeling](database/sql-data-modeling-fundamentals.md) —
+- [SQL & Relational Data Modeling](database/fundamentals/sql-data-modeling-fundamentals.md) —
   normalization, keys, JOINs, denormalization, DB-level constraints, MySQL-specific notes
-- [Database Security & Breach Prevention](database/database-security-and-breach-prevention.md) —
+- [Database Security & Breach Prevention](database/fundamentals/database-security-and-breach-prevention.md) —
   network isolation, PII encryption, secure backup handling
 
-**Web Crawling & Pipelines**
+**Database Architecture for Scale**
 
-- [Web Crawling at Scale](database/web-crawling-at-scale.md) —
-  why some pages need a real browser, Selenium vs. Playwright's
-  actual protocol difference, anti-bot fingerprinting
-- [HTML Parsing & Data Pipelines](database/html-parsing-and-data-pipelines.md) —
-  the DOM tree, BeautifulSoup vs. lxml, CSS selectors vs. XPath
-- [Distributed Crawling Architecture](database/distributed-crawling-architecture.md) —
-  Celery, Kafka, Ray, Bloom-filter frontiers, visibility timeouts
-- [Data Cleaning, Normalization & Deduplication](database/data-cleaning-and-deduplication.md) —
-  MinHash and LSH for near-duplicate detection at scale
+- [Database Types: The Decision Framework](database/architecture/database-types-overview.md) —
+  relational, document, key-value, wide-column, graph, vector,
+  time-series, search-engine, and NewSQL, each explained by the
+  mechanism that fits its use case
+- [PostgreSQL for Scale](database/architecture/postgresql-for-scale.md)
+- [MongoDB for Scale](database/architecture/mongodb-for-scale.md)
+- [Elasticsearch Architecture](database/architecture/elasticsearch-architecture.md)
+- [Redis as a Database](database/architecture/redis-as-a-database.md) — beyond
+  caching: persistence, data structures, when it's the primary store
+- [Graph Databases (Neo4j)](database/architecture/graph-databases-neo4j.md) —
+  index-free adjacency and when relationship traversal earns its cost
+- [Time-Series Databases](database/architecture/time-series-databases.md) —
+  InfluxDB, TimescaleDB, Prometheus, and why Postgres alone struggles here
+- [Wide-Column Stores (Cassandra)](database/architecture/wide-column-stores-cassandra.md) —
+  the LSM-tree write path, partition keys, tunable consistency
+- [NewSQL: Distributed SQL](database/architecture/newsql-distributed-sql.md) —
+  Raft consensus, and how it gets ACID plus horizontal scale
+- [Cross-Store Architecture Patterns](database/architecture/cross-store-architecture-patterns.md)
+
+### Data Engineering
+
+Moving and processing data at scale — pipelines, distributed compute,
+and crawling.
 
 **Big Data & Distributed Compute**
 
-- [ETL vs. ELT: Data Pipeline Architecture](database/etl-vs-elt.md) —
+- [ETL vs. ELT: Data Pipeline Architecture](data-engineering/big-data/etl-vs-elt.md) —
   the one real difference, why ELT became viable, and when ETL still wins
-- [Apache Spark & PySpark](database/spark-pyspark.md)
-- [Databricks & Delta Lake](database/databricks-delta-lake.md)
-- [Data Preprocessing: Pandas & NumPy](database/data-preprocessing-pandas-numpy.md)
-- [Large-Scale Report Generation](database/large-scale-report-generation.md) —
+- [Apache Spark & PySpark](data-engineering/big-data/spark-pyspark.md)
+- [Databricks & Delta Lake](data-engineering/big-data/databricks-delta-lake.md)
+- [Data Preprocessing: Pandas & NumPy](data-engineering/big-data/data-preprocessing-pandas-numpy.md)
+- [Large-Scale Report Generation](data-engineering/big-data/large-scale-report-generation.md) —
   memory-efficient PDF/XLSX export from 10+GB source data
+
+**Web Crawling & Pipelines**
+
+- [Web Crawling at Scale](data-engineering/web-crawling/web-crawling-at-scale.md) —
+  why some pages need a real browser, Selenium vs. Playwright's
+  actual protocol difference, anti-bot fingerprinting
+- [HTML Parsing & Data Pipelines](data-engineering/web-crawling/html-parsing-and-data-pipelines.md) —
+  the DOM tree, BeautifulSoup vs. lxml, CSS selectors vs. XPath
+- [Distributed Crawling Architecture](data-engineering/web-crawling/distributed-crawling-architecture.md) —
+  Celery, Kafka, Ray, Bloom-filter frontiers, visibility timeouts
+- [Data Cleaning, Normalization & Deduplication](data-engineering/web-crawling/data-cleaning-and-deduplication.md) —
+  MinHash and LSH for near-duplicate detection at scale
 
 ### Cloud & DevOps
 

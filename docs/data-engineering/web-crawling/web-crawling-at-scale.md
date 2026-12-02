@@ -14,7 +14,7 @@ something the tool's defaults never covered.
 ## Why Some Pages Need a Real Browser at All
 
 A plain HTTP `GET` (see
-[how a browser actually fetches a page](../computer-science/networking-fundamentals/how-the-internet-moves-files.md))
+[how a browser actually fetches a page](../../computer-science/networking-fundamentals/how-the-internet-moves-files.md))
 returns whatever HTML the server sent — for a traditional server-rendered
 page, that's the full content. For a modern single-page application, the
 server often sends back a nearly empty HTML shell plus a bundle of
@@ -63,8 +63,8 @@ JavaScript — it only ever sees the raw response bytes.
   can have hundreds of requests in flight at once, switching to whichever
   response arrives next instead of blocking on one request at a time.
 - This is the same underlying reasoning as
-  [AsyncIO Internals](../python/concurrency/asyncio-internals.md) and
-  [Choosing a Concurrency Model](../python/concurrency/choosing-a-concurrency-model.md) —
+  [AsyncIO Internals](../../python/concurrency/asyncio-internals.md) and
+  [Choosing a Concurrency Model](../../python/concurrency/choosing-a-concurrency-model.md) —
   I/O-bound work is exactly where concurrency multiplies real throughput,
   because the bottleneck is waiting, not computing.
 - This is also why a naive sequential crawler (one `requests.get()` at a
@@ -97,7 +97,7 @@ JavaScript — it only ever sees the raw response bytes.
   independent of anything in a single request.
 - The honest takeaway: there's no single setting that defeats detection
   — it's the same "defense in depth, no silver bullet" shape as
-  [prompt injection defense](../ai-llm/prompting-and-context/prompt-engineering.md#4-your-application-takes-untrusted-user-input-and-feeds-it-into-a-prompt-that-also-has-system-instructions-and-possibly-tool-access-whats-the-actual-attack-and-how-do-you-defend-against-it)
+  [prompt injection defense](../../ai-llm/prompting-and-context/prompt-engineering.md#4-your-application-takes-untrusted-user-input-and-feeds-it-into-a-prompt-that-also-has-system-instructions-and-possibly-tool-access-whats-the-actual-attack-and-how-do-you-defend-against-it)
   elsewhere on this site — mitigations reduce detection, they don't
   eliminate it.
 
@@ -109,7 +109,7 @@ JavaScript — it only ever sees the raw response bytes.
   convention a crawler has to actually choose to read and respect; both
   Scrapy and most serious crawling setups parse and honor it by default.
 - Per-domain rate limiting matters independently of being polite — the
-  same [token-bucket reasoning](../distributed-systems/rate-limiting-strategies.md#1-compare-token-bucket-and-sliding-window-rate-limiting-which-would-you-pick-and-why)
+  same [token-bucket reasoning](../../distributed-systems/rate-limiting-strategies.md#1-compare-token-bucket-and-sliding-window-rate-limiting-which-would-you-pick-and-why)
   covered for API gateways applies directly here: cap concurrent
   requests and request rate *per target domain*, not just globally,
   since a target site's own capacity is what you're actually bound by.
