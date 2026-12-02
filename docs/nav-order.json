@@ -100,8 +100,40 @@
     "url": "python/web-frameworks/choosing-a-python-web-framework/"
   },
   {
+    "title": "Request Lifecycle & Middleware",
+    "url": "python/web-frameworks/django/django-request-lifecycle-and-middleware/"
+  },
+  {
+    "title": "Models & Migrations",
+    "url": "python/web-frameworks/django/django-models-and-migrations/"
+  },
+  {
+    "title": "ORM Internals & Performance",
+    "url": "python/web-frameworks/django/django-orm-internals-and-performance/"
+  },
+  {
     "title": "ORM Query Cheat Sheet",
     "url": "python/web-frameworks/django/django-orm/"
+  },
+  {
+    "title": "Views, Forms & Templates",
+    "url": "python/web-frameworks/django/django-views-forms-and-templates/"
+  },
+  {
+    "title": "Auth, Sessions & Security",
+    "url": "python/web-frameworks/django/django-auth-sessions-and-security/"
+  },
+  {
+    "title": "Caching, Async & Tasks",
+    "url": "python/web-frameworks/django/django-caching-async-and-tasks/"
+  },
+  {
+    "title": "Settings & Deployment",
+    "url": "python/web-frameworks/django/django-settings-and-deployment/"
+  },
+  {
+    "title": "Testing in Depth",
+    "url": "python/web-frameworks/django/testing-django-in-depth/"
   },
   {
     "title": "Deep Dive: Serializers, Auth, Signals, Testing",

@@ -48,7 +48,17 @@ nav = [
       { "Web Frameworks" = [
           { "Choosing a Python Web Framework" = "python/web-frameworks/choosing-a-python-web-framework.md" },
           { "Django & DRF" = [
-              { "ORM Query Cheat Sheet" = "python/web-frameworks/django/django-orm.md" },
+              { "Django In Depth" = [
+                  { "Request Lifecycle & Middleware" = "python/web-frameworks/django/django-request-lifecycle-and-middleware.md" },
+                  { "Models & Migrations" = "python/web-frameworks/django/django-models-and-migrations.md" },
+                  { "ORM Internals & Performance" = "python/web-frameworks/django/django-orm-internals-and-performance.md" },
+                  { "ORM Query Cheat Sheet" = "python/web-frameworks/django/django-orm.md" },
+                  { "Views, Forms & Templates" = "python/web-frameworks/django/django-views-forms-and-templates.md" },
+                  { "Auth, Sessions & Security" = "python/web-frameworks/django/django-auth-sessions-and-security.md" },
+                  { "Caching, Async & Tasks" = "python/web-frameworks/django/django-caching-async-and-tasks.md" },
+                  { "Settings & Deployment" = "python/web-frameworks/django/django-settings-and-deployment.md" },
+                  { "Testing in Depth" = "python/web-frameworks/django/testing-django-in-depth.md" },
+              ] },
               { "Deep Dive: Serializers, Auth, Signals, Testing" = "python/web-frameworks/django/django-drf.md" },
           ] },
           { "FastAPI" = [

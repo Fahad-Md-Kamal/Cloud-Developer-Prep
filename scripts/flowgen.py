@@ -103,11 +103,13 @@ class Diagram:
         self.caps.append(f'<rect x="{n(x)}" y="{n(y)}" width="0" height="{n(h)}" rx="{rx}" fill="{color}" fill-opacity="{n(opacity)}">'
                          f'<animate attributeName="width" values="{";".join(n(v) for v in vs)}" keyTimes="{";".join(n(k) for k in kt)}" dur="{n(D)}s" repeatCount="indefinite"/></rect>')
 
-    def stream(self, pts, speed, color, labels=None, count=3, gap=0.8, offset=0.0, marks=None, r=7):
+    def stream(self, pts, speed, color, labels=None, count=3, gap=0.8, offset=0.0, marks=None, r=7, track=True):
         """A continuous flow: `count` packets travel the path, all looping at once.
         Use several streams with different colors to show everything moving together.
         labels: [(waypoint_index, text), ...] - the label changes when a packet passes that waypoint.
         marks:  {waypoint_index: node_key} - the node rings in this flow's color on each arrival."""
+        if track:
+            self.links.append((pts, color, 0.4))   # a faint dashed track, so packets never cross empty space
         cum = self.seglen(pts)
         total = cum[-1]
         move = total / speed
@@ -197,9 +199,11 @@ class Diagram:
         out = [f'<svg viewBox="0 {self.y0} {self.w} {self.h - self.y0}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(self.label)}" '
                f'style="width:100%;max-width:{self.maxw}px;height:auto;{FONT}">']
         out += self.back
-        for pts, color in self.links:
+        for link in self.links:
+            pts, color = link[0], link[1]
+            op = link[2] if len(link) > 2 else 1.0
             path = "M" + " L".join(f"{n(x)} {n(y)}" for x, y in pts)
-            out.append(f'<path d="{path}" fill="none" stroke="{color}" stroke-width="2" stroke-dasharray="6 6">'
+            out.append(f'<path d="{path}" fill="none" stroke="{color}" stroke-width="2" stroke-opacity="{n(op)}" stroke-dasharray="6 6">'
                        f'<animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>')
         for key, (x, y, w, h, rx, color, wins) in self.rings.items():
             if not wins:

@@ -149,7 +149,16 @@ or otherwise), not just Django/FastAPI.
     - [Choosing a Python Web Framework](python/web-frameworks/choosing-a-python-web-framework.md) —
       Django vs. FastAPI vs. Node/Rails/Spring Boot, and when each wins
     - **Django & DRF**
-        - [Django ORM Query Cheat Sheet](python/web-frameworks/django/django-orm.md)
+        - **Django In Depth**
+            - [Request Lifecycle & Middleware](python/web-frameworks/django/django-request-lifecycle-and-middleware.md) — WSGI/ASGI, middleware order, URL routing, errors
+            - [Models & Migrations](python/web-frameworks/django/django-models-and-migrations.md) — fields, constraints, migration internals, zero-downtime schema changes
+            - [ORM Internals & Performance](python/web-frameworks/django/django-orm-internals-and-performance.md) — lazy QuerySets, N+1, transactions, measuring queries
+            - [Django ORM Query Cheat Sheet](python/web-frameworks/django/django-orm.md)
+            - [Views, Forms & Templates](python/web-frameworks/django/django-views-forms-and-templates.md) — class-based views, form validation, templates, partials
+            - [Auth, Sessions & Security](python/web-frameworks/django/django-auth-sessions-and-security.md) — login, sessions, CSRF, XSS, production hardening
+            - [Caching, Async & Tasks](python/web-frameworks/django/django-caching-async-and-tasks.md) — cache levels and stampedes, ASGI, Celery vs Django tasks
+            - [Settings & Deployment](python/web-frameworks/django/django-settings-and-deployment.md) — settings, gunicorn, connections, static files, containers
+            - [Testing in Depth](python/web-frameworks/django/testing-django-in-depth.md) — test database, TestCase, pytest-django, parallel runs
         - [Django & DRF Deep Dive](python/web-frameworks/django/django-drf.md) — serializers, permissions,
           auth, signals, migrations, testing, caching
     - **FastAPI**
