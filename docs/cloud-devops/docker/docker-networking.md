@@ -15,34 +15,54 @@ on [Production Container Images](docker-production-images.md#namespaces-what-the
 **Answer:** Each container has its own network namespace, connected to a
 virtual switch on the host by a virtual cable.
 
-<svg viewBox="0 0 780 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two containers connected by veth pairs to a docker0 bridge, with NAT to the host network card and the internet" style="width:100%;max-width:780px;height:auto;font-family:sans-serif">
-<rect x="4" y="4" width="772" height="322" rx="10" fill="#fafafa" stroke="#bbb"/>
-<text x="20" y="26" font-size="13" font-weight="bold" fill="#1a1a1a">Docker host</text>
+<svg viewBox="0 0 860 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of container networking: an outbound request with NAT, its reply, an inbound published-port request, and container to container traffic" style="width:100%;max-width:860px;height:auto;font-family:sans-serif">
+<rect x="4" y="4" width="764" height="300" rx="10" fill="#fafafa" stroke="#bbb"/>
+<text x="20" y="26" text-anchor="start" font-size="13" font-weight="bold" fill="#1a1a1a">Docker host</text>
 <rect x="30" y="50" width="150" height="76" rx="8" fill="#fff4e0" stroke="#b9822f"/>
-<text x="105" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Container A</text>
-<text x="105" y="96" text-anchor="middle" font-size="11" fill="#1a1a1a">eth0 172.17.0.2</text>
-<text x="105" y="114" text-anchor="middle" font-size="11" fill="#1a1a1a">own network namespace</text>
+<text x="105" y="83.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Container A</text>
+<text x="105" y="100.5" text-anchor="middle" font-size="11" fill="#1a1a1a">eth0 172.17.0.2</text>
 <rect x="230" y="50" width="150" height="76" rx="8" fill="#fff4e0" stroke="#b9822f"/>
-<text x="305" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Container B</text>
-<text x="305" y="96" text-anchor="middle" font-size="11" fill="#1a1a1a">eth0 172.17.0.3</text>
-<text x="305" y="114" text-anchor="middle" font-size="11" fill="#1a1a1a">own network namespace</text>
-<line x1="105" y1="126" x2="105" y2="190" stroke="#4a6fa5" stroke-width="2"/>
-<line x1="305" y1="126" x2="305" y2="190" stroke="#4a6fa5" stroke-width="2"/>
-<text x="112" y="162" font-size="11" fill="#4a6fa5">veth pair</text>
-<text x="312" y="162" font-size="11" fill="#4a6fa5">veth pair</text>
+<text x="305" y="83.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Container B</text>
+<text x="305" y="100.5" text-anchor="middle" font-size="11" fill="#1a1a1a">eth0 172.17.0.3</text>
 <rect x="30" y="190" width="350" height="48" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
-<text x="205" y="212" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">docker0 bridge (a virtual switch)</text>
-<text x="205" y="229" text-anchor="middle" font-size="11" fill="#1a1a1a">172.17.0.1, default subnet 172.17.0.0/16</text>
-<line x1="380" y1="214" x2="470" y2="214" stroke="#4a6fa5" stroke-width="2"/>
-<rect x="470" y="170" width="160" height="88" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
-<text x="550" y="196" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">iptables / nftables</text>
-<text x="550" y="216" text-anchor="middle" font-size="11" fill="#1a1a1a">MASQUERADE: outbound NAT</text>
-<text x="550" y="234" text-anchor="middle" font-size="11" fill="#1a1a1a">DNAT: published ports</text>
-<line x1="630" y1="214" x2="680" y2="214" stroke="#4a6fa5" stroke-width="2"/>
-<rect x="680" y="180" width="90" height="68" rx="8" fill="#f0f0f0" stroke="#999"/>
-<text x="725" y="208" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">Host NIC</text>
-<text x="725" y="226" text-anchor="middle" font-size="11" fill="#1a1a1a">eth0 / internet</text>
-<text x="390" y="304" text-anchor="middle" font-size="11" fill="#555">A and B reach each other through the bridge. Everything else leaves through NAT on the host.</text>
+<text x="205" y="209.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">docker0 bridge</text>
+<text x="205" y="226.5" text-anchor="middle" font-size="11" fill="#1a1a1a">virtual switch 172.17.0.1</text>
+<rect x="440" y="170" width="160" height="88" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="520" y="201" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">NAT rules</text>
+<text x="520" y="218" text-anchor="middle" font-size="11" fill="#1a1a1a">iptables / nftables</text>
+<text x="520" y="235" text-anchor="middle" font-size="11" fill="#1a1a1a">rewrite addresses</text>
+<rect x="640" y="180" width="96" height="68" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="688" y="209.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Host NIC</text>
+<text x="688" y="226.5" text-anchor="middle" font-size="11" fill="#1a1a1a">203.0.113.10</text>
+<rect x="780" y="180" width="76" height="68" rx="8" fill="#ffffff" stroke="#555"/>
+<text x="818" y="218" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Internet</text>
+<text x="112" y="162" text-anchor="start" font-size="10" fill="#4a6fa5">veth</text>
+<text x="312" y="162" text-anchor="start" font-size="10" fill="#4a6fa5">veth</text>
+<path d="M105 126 L105 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M305 126 L305 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M380 214 L440 214" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M600 214 L640 214" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M736 214 L780 214" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="27" y="47" width="156" height="82" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.0038;0.0115;0.0385;0.0462;0.5689;0.5766;0.6035;0.6112;0.8269;0.8346;0.8615;0.8692;1" dur="26s" repeatCount="indefinite"/></rect>
+<rect x="227" y="47" width="156" height="82" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.8048;0.8125;0.8394;0.8471;0.9718;0.9795;0.9923;1;1" dur="26s" repeatCount="indefinite"/></rect>
+<rect x="27" y="187" width="356" height="54" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.0442;0.0519;0.0788;0.0865;0.5285;0.5362;0.5631;0.5708;0.7644;0.7721;0.799;0.8067;0.8673;0.875;0.9019;0.9096;1" dur="26s" repeatCount="indefinite"/></rect>
+<rect x="437" y="167" width="166" height="94" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1772;0.1849;0.2119;0.2196;0.3955;0.4032;0.4301;0.4378;0.6955;0.7032;0.7301;0.7378;1" dur="26s" repeatCount="indefinite"/></rect>
+<rect x="637" y="177" width="102" height="74" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.2311;0.2388;0.2657;0.2734;0.3417;0.3494;0.3763;0.384;0.6417;0.6494;0.6763;0.684;1" dur="26s" repeatCount="indefinite"/></rect>
+<rect x="777" y="177" width="82" height="74" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.2728;0.2804;0.3346;0.3423;0.6;0.6077;0.6346;0.6423;1" dur="26s" repeatCount="indefinite"/></rect>
+<text x="430" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0115;0.0192;0.1769;0.1846;1" dur="26s" repeatCount="indefinite"/>1. Container A sends a request out. Its source address is private (172.17.0.2)</text>
+<text x="430" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1846;0.1923;0.2769;0.2846;1" dur="26s" repeatCount="indefinite"/>2. NAT rewrites the source to the host's address, so the internet can reply</text>
+<text x="430" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3077;0.3154;0.4;0.4077;1" dur="26s" repeatCount="indefinite"/>3. The reply arrives at the host's public address</text>
+<text x="430" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4077;0.4154;0.5769;0.5846;1" dur="26s" repeatCount="indefinite"/>4. NAT maps it back to container A and the bridge delivers it</text>
+<text x="430" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6077;0.6154;0.7;0.7077;1" dur="26s" repeatCount="indefinite"/>5. A request arrives for published port 8080 on the host</text>
+<text x="430" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7077;0.7154;0.8077;0.8154;1" dur="26s" repeatCount="indefinite"/>6. DNAT rewrites the destination to container B, port 80</text>
+<text x="430" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8346;0.8423;0.9769;0.9846;1" dur="26s" repeatCount="indefinite"/>7. A talks to B straight through the bridge. No NAT is involved</text>
+<g opacity="0"><animateMotion dur="26s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0115;0.1849;1" path="M105 88 L105 214 L520 214"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0115;0.0173;0.1792;0.1849;1" dur="26s" repeatCount="indefinite"/><circle r="7" fill="#d9534f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">src 172.17.0.2</text></g>
+<g opacity="0"><animateMotion dur="26s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1849;0.2804;1" path="M520 214 L688 214 L818 214"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1849;0.1907;0.2747;0.2804;1" dur="26s" repeatCount="indefinite"/><circle r="7" fill="#d9534f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">src 203.0.113.10</text></g>
+<g opacity="0"><animateMotion dur="26s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3077;0.4032;1" path="M818 214 L688 214 L520 214"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3077;0.3135;0.3974;0.4032;1" dur="26s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">dst 203.0.113.10</text></g>
+<g opacity="0"><animateMotion dur="26s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.4032;0.5766;1" path="M520 214 L105 214 L105 88"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4032;0.409;0.5708;0.5766;1" dur="26s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">dst 172.17.0.2</text></g>
+<g opacity="0"><animateMotion dur="26s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.6077;0.7032;1" path="M818 214 L688 214 L520 214"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6077;0.6135;0.6974;0.7032;1" dur="26s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">host:8080</text></g>
+<g opacity="0"><animateMotion dur="26s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.7032;0.8125;1" path="M520 214 L305 214 L305 88"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7032;0.709;0.8067;0.8125;1" dur="26s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">172.17.0.3:80</text></g>
+<g opacity="0"><animateMotion dur="26s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.8346;0.9795;1" path="M105 88 L105 214 L305 214 L305 88"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8346;0.8404;0.9737;0.9795;1" dur="26s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">A to B</text></g>
 </svg>
 
 - **Network namespace:** the container's private network stack (own

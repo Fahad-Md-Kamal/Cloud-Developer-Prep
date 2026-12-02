@@ -37,35 +37,53 @@ networks and volumes. `docker compose up` makes Docker match it.
   (override with `-p` or `name:`). The name prefixes container, network
   and volume names, which is how two copies of a stack avoid clashing.
 
-<svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Compose startup order: database becomes healthy, migrations complete, then the API starts, then the web service" style="width:100%;max-width:780px;height:auto;font-family:sans-serif">
-<rect x="4" y="4" width="772" height="242" rx="10" fill="#fafafa" stroke="#bbb"/>
-<text x="18" y="24" font-size="12" font-weight="bold" fill="#1a1a1a">One Compose project, one default network</text>
-<rect x="20" y="60" width="140" height="70" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
-<text x="90" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">db</text>
-<text x="90" y="106" text-anchor="middle" font-size="11" fill="#1a1a1a">postgres + healthcheck</text>
-<rect x="215" y="60" width="140" height="70" rx="8" fill="#fff4e0" stroke="#b9822f"/>
-<text x="285" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">migrate</text>
-<text x="285" y="106" text-anchor="middle" font-size="11" fill="#1a1a1a">runs once, then exits</text>
-<rect x="410" y="60" width="140" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
-<text x="480" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">api</text>
-<text x="480" y="106" text-anchor="middle" font-size="11" fill="#1a1a1a">the application</text>
-<rect x="605" y="60" width="150" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
-<text x="680" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">web</text>
-<text x="680" y="106" text-anchor="middle" font-size="11" fill="#1a1a1a">proxy, published port</text>
-<line x1="160" y1="95" x2="213" y2="95" stroke="#555" stroke-width="2"/>
-<polygon points="215,95 207,91 207,99" fill="#555"/>
-<line x1="355" y1="95" x2="408" y2="95" stroke="#555" stroke-width="2"/>
-<polygon points="410,95 402,91 402,99" fill="#555"/>
-<line x1="550" y1="95" x2="603" y2="95" stroke="#555" stroke-width="2"/>
-<polygon points="605,95 597,91 597,99" fill="#555"/>
-<text x="187" y="52" text-anchor="middle" font-size="10" fill="#3f8f5a">service_healthy</text>
-<text x="382" y="52" text-anchor="middle" font-size="10" fill="#b9822f">service_completed_</text>
-<text x="382" y="63" text-anchor="middle" font-size="10" fill="#b9822f">successfully</text>
-<text x="577" y="52" text-anchor="middle" font-size="10" fill="#4a6fa5">service_started</text>
-<rect x="20" y="170" width="140" height="40" rx="20" fill="#f0f0f0" stroke="#999" stroke-dasharray="5,3"/>
-<text x="90" y="194" text-anchor="middle" font-size="11" fill="#1a1a1a">volume: pgdata</text>
-<line x1="90" y1="130" x2="90" y2="170" stroke="#999" stroke-width="2" stroke-dasharray="5,3"/>
-<text x="470" y="200" text-anchor="middle" font-size="11" fill="#555">Arrows show depends_on conditions. A condition is checked at startup only.</text>
+<svg viewBox="0 0 830 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of Compose startup order: db becomes healthy, migrate runs and exits, then api and web start" style="width:100%;max-width:830px;height:auto;font-family:sans-serif">
+<rect x="14" y="60" width="150" height="80" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="89" y="95.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">db</text>
+<text x="89" y="112.5" text-anchor="middle" font-size="11" fill="#1a1a1a">postgres</text>
+<rect x="224" y="60" width="150" height="80" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="299" y="95.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">migrate</text>
+<text x="299" y="112.5" text-anchor="middle" font-size="11" fill="#1a1a1a">one-off job</text>
+<rect x="434" y="60" width="150" height="80" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="509" y="95.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">api</text>
+<text x="509" y="112.5" text-anchor="middle" font-size="11" fill="#1a1a1a">the application</text>
+<rect x="644" y="60" width="150" height="80" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="719" y="95.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">web</text>
+<text x="719" y="112.5" text-anchor="middle" font-size="11" fill="#1a1a1a">proxy</text>
+<text x="194" y="50" text-anchor="middle" font-size="10" fill="#555">service_healthy</text>
+<text x="404" y="38" text-anchor="middle" font-size="10" fill="#555">service_completed_</text>
+<text x="404" y="50" text-anchor="middle" font-size="10" fill="#555">successfully</text>
+<text x="614" y="50" text-anchor="middle" font-size="10" fill="#555">service_started</text>
+<rect x="14" y="205" width="780" height="28" rx="14" fill="#f5f5f5" stroke="#bbb"/>
+<text x="404" y="224" text-anchor="middle" font-size="11" fill="#555">default network: services reach each other by name (db, api, ...)</text>
+<path d="M89 100 L299 100" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M299 100 L509 100" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M509 100 L719 100" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="11" y="57" width="156" height="86" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.17;0.18;0.215;0.225;1" dur="20s" repeatCount="indefinite"/></rect>
+<rect x="221" y="57" width="156" height="86" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.2575;0.2675;0.3025;0.3125;0.395;0.405;0.44;0.45;1" dur="20s" repeatCount="indefinite"/></rect>
+<rect x="431" y="57" width="156" height="86" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.4825;0.4925;0.5275;0.5375;0.595;0.605;0.64;0.65;1" dur="20s" repeatCount="indefinite"/></rect>
+<rect x="641" y="57" width="156" height="86" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6825;0.6925;0.7275;0.7375;1" dur="20s" repeatCount="indefinite"/></rect>
+<text x="89" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#888" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0075;0.0125;0.02;1" dur="20s" repeatCount="indefinite"/>waiting</text>
+<text x="89" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#e08a1e" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.02;0.0275;0.1675;0.175;1" dur="20s" repeatCount="indefinite"/>starting...</text>
+<text x="89" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e9b5f" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.175;0.1825;0.9725;0.98;1" dur="20s" repeatCount="indefinite"/>healthy</text>
+<text x="299" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#888" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0075;0.2625;0.27;1" dur="20s" repeatCount="indefinite"/>waiting for db</text>
+<text x="299" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#e08a1e" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.27;0.2775;0.3925;0.4;1" dur="20s" repeatCount="indefinite"/>running...</text>
+<text x="299" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e9b5f" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.4075;0.9725;0.98;1" dur="20s" repeatCount="indefinite"/>exited 0</text>
+<text x="509" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#888" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0075;0.4875;0.495;1" dur="20s" repeatCount="indefinite"/>waiting</text>
+<text x="509" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#e08a1e" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.495;0.5025;0.5925;0.6;1" dur="20s" repeatCount="indefinite"/>starting...</text>
+<text x="509" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e9b5f" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6;0.6075;0.9725;0.98;1" dur="20s" repeatCount="indefinite"/>running</text>
+<text x="719" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#888" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0075;0.6875;0.695;1" dur="20s" repeatCount="indefinite"/>waiting</text>
+<text x="719" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#e08a1e" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.695;0.7025;0.7425;0.75;1" dur="20s" repeatCount="indefinite"/>starting...</text>
+<text x="719" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e9b5f" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.75;0.7575;0.9725;0.98;1" dur="20s" repeatCount="indefinite"/>running</text>
+<text x="404" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.01;0.02;0.165;0.175;1" dur="20s" repeatCount="indefinite"/>db starts and its health check runs. Everything else waits</text>
+<text x="404" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.18;0.19;0.26;0.27;1" dur="20s" repeatCount="indefinite"/>db is healthy. Compose lets migrate start</text>
+<text x="404" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.27;0.28;0.39;0.4;1" dur="20s" repeatCount="indefinite"/>migrate applies the database changes, then exits</text>
+<text x="404" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.405;0.415;0.485;0.495;1" dur="20s" repeatCount="indefinite"/>migrate exited with 0. api may start</text>
+<text x="404" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.495;0.505;0.685;0.695;1" dur="20s" repeatCount="indefinite"/>api starts, then web</text>
+<text x="404" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.695;0.705;0.97;0.98;1" dur="20s" repeatCount="indefinite"/>All running. These conditions are checked at startup only</text>
+<g opacity="0"><animateMotion dur="20s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.18;0.2675;1" path="M89 100 L299 100"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.18;0.1875;0.26;0.2675;1" dur="20s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">healthy</text></g>
+<g opacity="0"><animateMotion dur="20s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.405;0.4925;1" path="M299 100 L509 100"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.405;0.4125;0.485;0.4925;1" dur="20s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">exit 0</text></g>
+<g opacity="0"><animateMotion dur="20s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.605;0.6925;1" path="M509 100 L719 100"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.605;0.6125;0.685;0.6925;1" dur="20s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">started</text></g>
 </svg>
 
 ```yaml

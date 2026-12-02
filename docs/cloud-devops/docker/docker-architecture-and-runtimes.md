@@ -21,30 +21,45 @@ Builds on [Docker: Production Container Images](docker-production-images.md)
 **Answer:** Five programs pass the request down, and the last one starts
 your process.
 
-<svg viewBox="0 0 800 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A docker run request passing from the CLI through dockerd, containerd, the shim and runc to the container process" style="width:100%;max-width:800px;height:auto;font-family:sans-serif">
-<rect x="4" y="50" width="136" height="64" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
-<text x="72" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">docker CLI</text>
-<text x="72" y="96" text-anchor="middle" font-size="11" fill="#1a1a1a">sends the command</text>
-<rect x="164" y="50" width="136" height="64" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
-<text x="232" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">dockerd</text>
-<text x="232" y="96" text-anchor="middle" font-size="11" fill="#1a1a1a">API, build, networks</text>
-<rect x="324" y="50" width="136" height="64" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
-<text x="392" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">containerd</text>
-<text x="392" y="96" text-anchor="middle" font-size="11" fill="#1a1a1a">images, lifecycle</text>
-<rect x="484" y="50" width="136" height="64" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
-<text x="552" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">shim + runc</text>
-<text x="552" y="96" text-anchor="middle" font-size="11" fill="#1a1a1a">sets up, then starts</text>
-<rect x="644" y="50" width="150" height="64" rx="8" fill="#fff4e0" stroke="#b9822f"/>
-<text x="719" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Your process</text>
-<text x="719" y="96" text-anchor="middle" font-size="11" fill="#1a1a1a">PID 1 in its namespace</text>
-<line x1="140" y1="82" x2="160" y2="82" stroke="#555" stroke-width="2"/>
-<line x1="300" y1="82" x2="320" y2="82" stroke="#555" stroke-width="2"/>
-<line x1="460" y1="82" x2="480" y2="82" stroke="#555" stroke-width="2"/>
-<line x1="620" y1="82" x2="640" y2="82" stroke="#555" stroke-width="2"/>
-<circle cx="0" cy="82" r="8" fill="#d9534f">
-<animate attributeName="cx" values="72;232;392;552;719;719" keyTimes="0;0.2;0.4;0.6;0.8;1" dur="8s" repeatCount="indefinite"/>
-</circle>
-<text x="400" y="160" text-anchor="middle" font-size="11" fill="#555">The red dot is the request. runc exits after starting the process. The shim stays.</text>
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of docker run: the request passes from the CLI through dockerd, containerd, the shim and runc to the process, then output flows back" style="width:100%;max-width:860px;height:auto;font-family:sans-serif">
+<rect x="6" y="70" width="140" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="76" y="100.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">docker CLI</text>
+<text x="76" y="117.5" text-anchor="middle" font-size="11" fill="#1a1a1a">sends the command</text>
+<rect x="168" y="70" width="140" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="238" y="100.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">dockerd</text>
+<text x="238" y="117.5" text-anchor="middle" font-size="11" fill="#1a1a1a">API, builds, networks</text>
+<rect x="330" y="70" width="140" height="70" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="400" y="100.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">containerd</text>
+<text x="400" y="117.5" text-anchor="middle" font-size="11" fill="#1a1a1a">images, lifecycle</text>
+<rect x="492" y="70" width="140" height="70" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="562" y="100.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">shim + runc</text>
+<text x="562" y="117.5" text-anchor="middle" font-size="11" fill="#1a1a1a">runc sets up, then exits</text>
+<rect x="654" y="70" width="170" height="70" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="739" y="100.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Your process</text>
+<text x="739" y="117.5" text-anchor="middle" font-size="11" fill="#1a1a1a">PID 1 in its namespace</text>
+<path d="M76 105 L238 105" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M238 105 L400 105" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M400 105 L562 105" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M562 105 L739 105" fill="none" stroke="#8a98ab" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="3" y="67" width="146" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.0053;0.0158;0.0526;0.0632;0.8346;0.8452;0.882;0.8925;1" dur="19s" repeatCount="indefinite"/></rect>
+<rect x="165" y="67" width="146" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.095;0.1055;0.1424;0.1529;0.7449;0.7554;0.7922;0.8028;1" dur="19s" repeatCount="indefinite"/></rect>
+<rect x="327" y="67" width="146" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1848;0.1953;0.2321;0.2427;0.6551;0.6657;0.7025;0.713;1" dur="19s" repeatCount="indefinite"/></rect>
+<rect x="489" y="67" width="146" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.2745;0.285;0.3219;0.3324;0.5654;0.5759;0.6127;0.6233;1" dur="19s" repeatCount="indefinite"/></rect>
+<rect x="651" y="67" width="176" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.3726;0.3831;0.4199;0.4305;0.4673;0.4778;0.5147;0.5252;1" dur="19s" repeatCount="indefinite"/></rect>
+<text x="430" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0158;0.0263;0.095;0.1055;1" dur="19s" repeatCount="indefinite"/>1. The CLI sends the command to dockerd over the Unix socket (/var/run/docker.sock)</text>
+<text x="430" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1055;0.1161;0.1848;0.1953;1" dur="19s" repeatCount="indefinite"/>2. dockerd asks containerd to create and start the container</text>
+<text x="430" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1953;0.2058;0.2745;0.285;1" dur="19s" repeatCount="indefinite"/>3. containerd starts a shim, which runs runc</text>
+<text x="430" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.285;0.2956;0.3726;0.3831;1" dur="19s" repeatCount="indefinite"/>4. runc builds the namespaces and cgroup, then execs your process and exits</text>
+<text x="430" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3831;0.3936;0.4568;0.4673;1" dur="19s" repeatCount="indefinite"/>5. runc has exited. The shim stays as the process's parent and holds its output</text>
+<text x="430" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4778;0.4884;0.8357;0.8463;1" dur="19s" repeatCount="indefinite"/>6. Output travels back up the same chain to your terminal</text>
+<g opacity="0"><animateMotion dur="19s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0158;0.1055;1" path="M76 105 L238 105"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0158;0.0237;0.0976;0.1055;1" dur="19s" repeatCount="indefinite"/><circle r="7" fill="#d9534f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">HTTP over unix socket</text></g>
+<g opacity="0"><animateMotion dur="19s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1055;0.1953;1" path="M238 105 L400 105"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1055;0.1134;0.1874;0.1953;1" dur="19s" repeatCount="indefinite"/><circle r="7" fill="#d9534f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">gRPC: create + start</text></g>
+<g opacity="0"><animateMotion dur="19s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1953;0.285;1" path="M400 105 L562 105"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1953;0.2032;0.2771;0.285;1" dur="19s" repeatCount="indefinite"/><circle r="7" fill="#d9534f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">start the task</text></g>
+<g opacity="0"><animateMotion dur="19s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.285;0.3831;1" path="M562 105 L739 105"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.285;0.2929;0.3752;0.3831;1" dur="19s" repeatCount="indefinite"/><circle r="7" fill="#d9534f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">runc execs your command</text></g>
+<g opacity="0"><animateMotion dur="19s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.4778;0.5759;1" path="M739 105 L562 105"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4778;0.4857;0.568;0.5759;1" dur="19s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">stdout and exit code</text></g>
+<g opacity="0"><animateMotion dur="19s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5759;0.6657;1" path="M562 105 L400 105"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5759;0.5838;0.6578;0.6657;1" dur="19s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">output stream</text></g>
+<g opacity="0"><animateMotion dur="19s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.6657;0.7554;1" path="M400 105 L238 105"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6657;0.6735;0.7475;0.7554;1" dur="19s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">log stream</text></g>
+<g opacity="0"><animateMotion dur="19s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.7554;0.8452;1" path="M238 105 L76 105"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7554;0.7633;0.8373;0.8452;1" dur="19s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">text on your terminal</text></g>
 </svg>
 
 - **docker CLI (Command Line Interface):** only parses your command and
