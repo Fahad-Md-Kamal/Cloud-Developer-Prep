@@ -1048,6 +1048,10 @@
     "url": "cloud-devops/aws/exam-prep/saa-c03-practice-quiz/"
   },
   {
+    "title": "Mock Exams (Interactive)",
+    "url": "cloud-devops/aws/exam-prep/saa-c03-mock-exams/"
+  },
+  {
     "title": "Architecture & Control Plane",
     "url": "cloud-devops/kubernetes/kubernetes-architecture/"
   },

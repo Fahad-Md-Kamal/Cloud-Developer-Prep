@@ -409,6 +409,7 @@ nav = [
           { "Exam Prep (SAA-C03)" = [
               { "SAA-C03 Exam Prep: Domain Review Index" = "cloud-devops/aws/exam-prep/saa-c03-exam-prep-index.md" },
               { "SAA-C03 Practice Quiz" = "cloud-devops/aws/exam-prep/saa-c03-practice-quiz.md" },
+              { "Mock Exams (Interactive)" = "cloud-devops/aws/exam-prep/saa-c03-mock-exams.md" },
           ] },
       ] },
       { "Kubernetes" = [

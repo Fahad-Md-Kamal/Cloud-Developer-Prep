@@ -671,6 +671,7 @@ mistakes and fixes kept in as teaching material.
     - **Exam Prep (SAA-C03)**
         - [SAA-C03 Exam Prep: Domain Review Index](cloud-devops/aws/exam-prep/saa-c03-exam-prep-index.md)
         - [SAA-C03 Practice Quiz](cloud-devops/aws/exam-prep/saa-c03-practice-quiz.md)
+        - [Mock Exams (Interactive)](cloud-devops/aws/exam-prep/saa-c03-mock-exams.md) — three timed 65-question SAA-C03 exams with scoring, flagging and explanations
 - **Kubernetes**
     - [Architecture & Control Plane](cloud-devops/kubernetes/kubernetes-architecture.md) — control plane, nodes, etcd, the reconciliation loop
     - [Workloads & Probes](cloud-devops/kubernetes/kubernetes-workloads-and-probes.md) — Pods, Deployments, StatefulSets, Jobs, probes, graceful shutdown
