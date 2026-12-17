@@ -1180,6 +1180,10 @@
     "url": "ai-llm/prompting-and-context/prompt-engineering/"
   },
   {
+    "title": "Reasoning Prompts: CoT & ReAct",
+    "url": "ai-llm/prompting-and-context/reasoning-prompting-cot-and-react/"
+  },
+  {
     "title": "Tool Calling & Structured Outputs",
     "url": "ai-llm/prompting-and-context/tool-calling-and-structured-outputs/"
   },
@@ -1212,6 +1216,10 @@
     "url": "ai-llm/models-and-deployment/quantization-and-local-models/"
   },
   {
+    "title": "Domain Adaptation in Practice",
+    "url": "ai-llm/models-and-deployment/domain-adaptation-and-fine-tuning-in-practice/"
+  },
+  {
     "title": "Inference Serving & the KV Cache",
     "url": "ai-llm/models-and-deployment/inference-serving-and-kv-cache/"
   },
@@ -1226,6 +1234,14 @@
   {
     "title": "Vector Databases & Retrieval Quality",
     "url": "ai-llm/rag-and-retrieval/vector-databases-and-retrieval-quality/"
+  },
+  {
+    "title": "RAG on Pinecone & Weaviate",
+    "url": "ai-llm/rag-and-retrieval/pinecone-and-weaviate-in-practice/"
+  },
+  {
+    "title": "LlamaIndex in Depth",
+    "url": "ai-llm/rag-and-retrieval/llamaindex-in-depth/"
   },
   {
     "title": "RAG Project Ideas: Beginner to Production",
@@ -1250,6 +1266,10 @@
   {
     "title": "Autogen: Multi-Agent Orchestration",
     "url": "ai-llm/agents/autogen-orchestration/"
+  },
+  {
+    "title": "CrewAI in Depth",
+    "url": "ai-llm/agents/crewai-in-depth/"
   },
   {
     "title": "LangChain Agents",

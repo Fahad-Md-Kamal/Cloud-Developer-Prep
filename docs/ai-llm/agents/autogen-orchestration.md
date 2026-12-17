@@ -11,14 +11,18 @@ covered in
 [Multi-Agent Systems](multi-agent-systems.md#2-what-are-the-common-ways-to-structure-how-multiple-agents-talk-to-each-other-and-how-do-you-pick-one).
 
 !!! note "Version"
-    **Status, December 2026:** AutoGen is in maintenance mode. Its README
-    says contributions are limited to bug fixes, security patches and
-    documentation, and tells new users to start with **Microsoft Agent
-    Framework** (.NET and Python), its successor, which also merges ideas
-    from Semantic Kernel. Check the
+    **Status, December 2026:** the AutoGen repository was **archived on
+    November 20, 2026** (read-only). Its README says Microsoft provides
+    no bug fixes, security fixes, new features or support, calls the
+    project community-managed, and tells new users to start with
+    **Microsoft Agent Framework** (Python and .NET), described as its
+    successor and built by the core AutoGen and Semantic Kernel teams.
+    The last PyPI release of `autogen-agentchat`, `autogen-core` and
+    `autogen-ext` is **0.7.5** (September 30, 2025). A community fork,
+    **AG2** (`pip install ag2`), continues separately. The ideas below
+    still apply, and §4 maps them to current frameworks. Check the
     [Agent Framework repo](https://github.com/microsoft/agent-framework)
-    for current status. The ideas below still apply, and §4 maps them to
-    current frameworks.
+    for its current status.
 
 ## 1. "What problem does Autogen solve that a single LLM call doesn't?"
 

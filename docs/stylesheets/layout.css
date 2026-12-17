@@ -9,3 +9,11 @@
     padding: 0 1.5rem;
   }
 }
+
+/* The read-aloud script makes headings position: relative, which paints
+   them above the floated "Edit"/"View source" buttons and swallows their
+   clicks. Lift the buttons above the heading. */
+.md-content__button {
+  position: relative;
+  z-index: 2;
+}

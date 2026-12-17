@@ -5,6 +5,7 @@ site_description = "A living, multi-domain software engineering interview-prep g
 
 repo_url = "https://github.com/Fahad-Md-Kamal/Cloud-Developer-Prep"
 repo_name = "Fahad-Md-Kamal/Cloud-Developer-Prep"
+edit_uri = "edit/main/docs/"
 
 extra_javascript = ["javascripts/download-pdf.js", "javascripts/read-aloud.js", "javascripts/nav-accordion.js"]
 extra_css = ["stylesheets/print.css", "stylesheets/read-aloud.css", "stylesheets/layout.css"]
@@ -459,6 +460,7 @@ nav = [
       ] },
       { "Prompting & Context" = [
           { "Prompt Engineering & Context Management" = "ai-llm/prompting-and-context/prompt-engineering.md" },
+          { "Reasoning Prompts: CoT & ReAct" = "ai-llm/prompting-and-context/reasoning-prompting-cot-and-react.md" },
           { "Tool Calling & Structured Outputs" = "ai-llm/prompting-and-context/tool-calling-and-structured-outputs.md" },
           { "Context Engineering & Agent Memory" = "ai-llm/prompting-and-context/context-engineering-and-agent-memory.md" },
       ] },
@@ -471,12 +473,15 @@ nav = [
       { "Models & Deployment" = [
           { "Multimodal Models" = "ai-llm/models-and-deployment/multimodal-models.md" },
           { "Quantization & Running Models Locally" = "ai-llm/models-and-deployment/quantization-and-local-models.md" },
+          { "Domain Adaptation in Practice" = "ai-llm/models-and-deployment/domain-adaptation-and-fine-tuning-in-practice.md" },
           { "Inference Serving & the KV Cache" = "ai-llm/models-and-deployment/inference-serving-and-kv-cache.md" },
       ] },
       { "RAG & Retrieval" = [
           { "Embeddings & Semantic Search" = "ai-llm/rag-and-retrieval/embeddings-semantic-search.md" },
           { "RAG Pipelines & Chunking" = "ai-llm/rag-and-retrieval/rag-pipelines-and-chunking.md" },
           { "Vector Databases & Retrieval Quality" = "ai-llm/rag-and-retrieval/vector-databases-and-retrieval-quality.md" },
+          { "RAG on Pinecone & Weaviate" = "ai-llm/rag-and-retrieval/pinecone-and-weaviate-in-practice.md" },
+          { "LlamaIndex in Depth" = "ai-llm/rag-and-retrieval/llamaindex-in-depth.md" },
           { "RAG Project Ideas: Beginner to Production" = "ai-llm/rag-and-retrieval/rag-project-ideas.md" },
       ] },
       { "Agents" = [
@@ -486,6 +491,7 @@ nav = [
           { "Multi-Agent Systems" = [
               { "Coordination Patterns & Debugging" = "ai-llm/agents/multi-agent-systems.md" },
               { "Autogen: Multi-Agent Orchestration" = "ai-llm/agents/autogen-orchestration.md" },
+              { "CrewAI in Depth" = "ai-llm/agents/crewai-in-depth.md" },
           ] },
           { "LangChain" = [
               { "LangChain Agents" = "ai-llm/agents/langchain-agents.md" },
@@ -604,6 +610,7 @@ variant = "classic"
 language = "en"
 features = [
   "announce.dismiss",
+  "content.action.view",
   "content.code.annotate",
   "content.code.copy",
   "content.code.select",

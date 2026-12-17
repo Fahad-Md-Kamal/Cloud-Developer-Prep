@@ -723,6 +723,7 @@ mistakes and fixes kept in as teaching material.
 **Prompting & Context**
 
 - [Prompt Engineering & Context Management](ai-llm/prompting-and-context/prompt-engineering.md) — few-shot, chain of thought, structured output, prompt injection, long conversations
+- [Reasoning Prompts: CoT & ReAct](ai-llm/prompting-and-context/reasoning-prompting-cot-and-react.md) — chain-of-thought, self-consistency, the ReAct loop and how it maps to tool calling
 - [Tool Calling & Structured Outputs](ai-llm/prompting-and-context/tool-calling-and-structured-outputs.md) — how tool use works on the wire, schemas, strict mode, parallel calls, validation
 - [Context Engineering & Agent Memory](ai-llm/prompting-and-context/context-engineering-and-agent-memory.md) — what goes in the window, compaction, retrieval, and memory that survives a session
 
@@ -737,6 +738,7 @@ mistakes and fixes kept in as teaching material.
 
 - [Multimodal Models](ai-llm/models-and-deployment/multimodal-models.md) — how image and audio input fits into the same transformer mechanism as text
 - [Quantization & Running Models Locally](ai-llm/models-and-deployment/quantization-and-local-models.md) — GGUF, llama.cpp, Ollama, and self-hosting trade-offs
+- [Domain Adaptation in Practice](ai-llm/models-and-deployment/domain-adaptation-and-fine-tuning-in-practice.md) — the playbook for fine-tuning and optimizing an LLM for a domain
 - [Inference Serving & the KV Cache](ai-llm/models-and-deployment/inference-serving-and-kv-cache.md) — prefill vs. decode, the KV cache, continuous batching, vLLM, speculative decoding
 
 **RAG & Retrieval**
@@ -744,6 +746,8 @@ mistakes and fixes kept in as teaching material.
 - [Embeddings & Semantic Search](ai-llm/rag-and-retrieval/embeddings-semantic-search.md)
 - [RAG Pipelines & Chunking](ai-llm/rag-and-retrieval/rag-pipelines-and-chunking.md) — the pipeline end to end, chunking, context budgeting
 - [Vector Databases & Retrieval Quality](ai-llm/rag-and-retrieval/vector-databases-and-retrieval-quality.md) — choosing a vector database, hybrid search, multi-hop, query expansion, fresh indexes
+- [RAG on Pinecone & Weaviate](ai-llm/rag-and-retrieval/pinecone-and-weaviate-in-practice.md) — a hands-on pipeline on both: namespaces, metadata filters, hybrid search, multi-tenancy
+- [LlamaIndex in Depth](ai-llm/rag-and-retrieval/llamaindex-in-depth.md) — the data-to-answer pipeline, ingestion, query engines, agents and workflows
 - [RAG Project Ideas: Beginner to Production](ai-llm/rag-and-retrieval/rag-project-ideas.md) — a progression of build projects, from a single-PDF bot to a production-grade multi-tenant assistant
 
 **Agents**
@@ -754,6 +758,7 @@ mistakes and fixes kept in as teaching material.
 - **Multi-Agent Systems**
     - [Coordination Patterns & Debugging](ai-llm/agents/multi-agent-systems.md) — coordination topologies, debugging
     - [Autogen: Multi-Agent Orchestration](ai-llm/agents/autogen-orchestration.md)
+    - [CrewAI in Depth](ai-llm/agents/crewai-in-depth.md) — agents, tasks, crews, processes and Flows
 - **LangChain**
     - [LangChain Agents](ai-llm/agents/langchain-agents.md) — agent types, tools, memory, LCEL
     - [LangChain Ecosystem: LangGraph/LangSmith/LangServe](ai-llm/agents/langchain-ecosystem.md) — plus LangCache
