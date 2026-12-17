@@ -34,6 +34,67 @@ Builds on [RAG Pipelines & Chunking](rag-pipelines-and-chunking.md),
 
 ## 2. "What does a complete RAG pipeline look like, independent of the database?"
 
+<svg viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a RAG pipeline on a vector database: documents are chunked, embedded and upserted with metadata, then a question is embedded, searched with a filter, reranked and sent to the LLM" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<path d="M130 75 L160 75" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M280 75 L310 75" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M430 75 L460 75" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M130 325 L160 325" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M280 325 L310 325" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M430 325 L460 325" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M580 325 L610 325" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M580 75 L815 75 L815 150" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M370 290 L370 270 L815 270 L815 250" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="10" y="40" width="120" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="70" y="70.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Documents</text>
+<text x="70" y="87.5" text-anchor="middle" font-size="11" fill="#1a1a1a">files, pages</text>
+<rect x="160" y="40" width="120" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="220" y="70.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Chunk</text>
+<text x="220" y="87.5" text-anchor="middle" font-size="11" fill="#1a1a1a">split + metadata</text>
+<rect x="310" y="40" width="120" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="370" y="70.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Embed</text>
+<text x="370" y="87.5" text-anchor="middle" font-size="11" fill="#1a1a1a">vector per chunk</text>
+<rect x="460" y="40" width="120" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="520" y="70.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Upsert</text>
+<text x="520" y="87.5" text-anchor="middle" font-size="11" fill="#1a1a1a">ids + vectors + metadata</text>
+<rect x="10" y="290" width="120" height="70" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="70" y="320.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Question</text>
+<text x="70" y="337.5" text-anchor="middle" font-size="11" fill="#1a1a1a">user text</text>
+<rect x="160" y="290" width="120" height="70" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="220" y="320.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Embed</text>
+<text x="220" y="337.5" text-anchor="middle" font-size="11" fill="#1a1a1a">same model!</text>
+<rect x="310" y="290" width="120" height="70" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="370" y="320.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Search + filter</text>
+<text x="370" y="337.5" text-anchor="middle" font-size="11" fill="#1a1a1a">top&#95;k, tenant, date</text>
+<rect x="460" y="290" width="120" height="70" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="520" y="320.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Rerank</text>
+<text x="520" y="337.5" text-anchor="middle" font-size="11" fill="#1a1a1a">best chunks first</text>
+<rect x="610" y="290" width="120" height="70" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="670" y="320.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">LLM answer</text>
+<text x="670" y="337.5" text-anchor="middle" font-size="11" fill="#1a1a1a">with citations</text>
+<rect x="740" y="150" width="150" height="100" rx="8" fill="#f3e8fa" stroke="#8e44ad"/>
+<text x="815" y="195.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Vector database</text>
+<text x="815" y="212.5" text-anchor="middle" font-size="11" fill="#1a1a1a">Pinecone or Weaviate</text>
+<text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e5f9a">Ingest path (offline)</text>
+<text x="300" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e7d4f">Query path (every question)</text>
+<rect x="307" y="37" width="126" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1492;0.1573;0.254;0.2621;1" dur="24.8s" repeatCount="indefinite"/></rect>
+<rect x="157" y="287" width="126" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4435;0.4516;0.4798;0.4879;1" dur="24.8s" repeatCount="indefinite"/></rect>
+<rect x="457" y="287" width="126" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6935;0.7016;0.7298;0.7379;1" dur="24.8s" repeatCount="indefinite"/></rect>
+<rect x="607" y="287" width="126" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8145;0.8226;0.8508;0.8589;1" dur="24.8s" repeatCount="indefinite"/></rect>
+<rect x="737" y="147" width="156" height="106" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1861;0.1942;0.2224;0.2305;0.2702;0.2782;0.375;0.3831;0.6344;0.6425;0.6707;0.6788;1" dur="24.8s" repeatCount="indefinite"/></rect>
+<text x="450" y="412" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0202;0.0282;0.1411;0.1492;1" dur="24.8s" repeatCount="indefinite"/>1. Documents are split into chunks and each chunk keeps metadata such as source, tenant and date</text>
+<text x="450" y="412" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1492;0.1573;0.2621;0.2702;1" dur="24.8s" repeatCount="indefinite"/>2. An embedding model turns each chunk into a vector</text>
+<text x="450" y="412" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2702;0.2782;0.3831;0.3911;1" dur="24.8s" repeatCount="indefinite"/>3. Vectors, ids and metadata are upserted. Freshness is eventual, so a new record may take a moment to appear</text>
+<text x="450" y="412" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3911;0.3992;0.504;0.5121;1" dur="24.8s" repeatCount="indefinite"/>4. At query time the question is embedded with the SAME model and dimension</text>
+<text x="450" y="412" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5121;0.5202;0.6331;0.6411;1" dur="24.8s" repeatCount="indefinite"/>5. The database returns the nearest chunks that also pass the metadata filter</text>
+<text x="450" y="412" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6411;0.6492;0.754;0.7621;1" dur="24.8s" repeatCount="indefinite"/>6. A reranker reorders the candidates. The top few go into the prompt</text>
+<text x="450" y="412" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7621;0.7702;0.8831;0.8911;1" dur="24.8s" repeatCount="indefinite"/>7. The LLM answers from those chunks and cites them</text>
+<g opacity="0"><animateMotion dur="24.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0202;0.1942;1" path="M70 75 L190 75 L340 75 L490 75 L640 75 L815 75 L815 150"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0202;0.0262;0.1881;0.1942;1" dur="24.8s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">chunks</text></g>
+<g opacity="0"><animateMotion dur="24.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3911;0.4516;1" path="M70 325 L220 325"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3911;0.3972;0.4456;0.4516;1" dur="24.8s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="24.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5121;0.6425;1" path="M370 290 L370 270 L815 270 L815 250"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5121;0.5181;0.6364;0.6425;1" dur="24.8s" repeatCount="indefinite"/><circle r="7" fill="#17a2b8" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">vector + filter</text></g>
+<g opacity="0"><animateMotion dur="24.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.6411;0.7016;1" path="M520 325 L670 325"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6411;0.6472;0.6956;0.7016;1" dur="24.8s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="24.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.7621;0.8226;1" path="M670 325 L820 325"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7621;0.7681;0.8165;0.8226;1" dur="24.8s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/></g>
+</svg>
+
 **Answer:**
 
 - Two phases that share one rule: **the same embedding model must be used for documents and queries**.
@@ -144,6 +205,45 @@ index.upsert(
 
 ## 5. "How do namespaces, metadata and filters work in Pinecone, and what are the limits?"
 
+<svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of Pinecone namespaces for multi-tenancy: each tenant's queries are scoped to their own namespace inside one index, so other tenants' vectors are never scanned" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<rect x="300" y="25" width="590" height="330" rx="10" fill="#f7f9fc" stroke="#4a6fa5"/>
+<circle cx="335.76" cy="381" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="456" cy="381" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M170 130 L320 130" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M170 275 L595 275 L595 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M170 125 L320 125" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M170 270 L595 270 L595 190" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="320" y="70" width="170" height="120" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="405" y="117" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">namespace: tenant-a</text>
+<text x="405" y="134" text-anchor="middle" font-size="11" fill="#1a1a1a">vectors + metadata</text>
+<text x="405" y="151" text-anchor="middle" font-size="11" fill="#1a1a1a">for this tenant only</text>
+<rect x="510" y="70" width="170" height="120" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="595" y="117" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">namespace: tenant-b</text>
+<text x="595" y="134" text-anchor="middle" font-size="11" fill="#1a1a1a">vectors + metadata</text>
+<text x="595" y="151" text-anchor="middle" font-size="11" fill="#1a1a1a">for this tenant only</text>
+<rect x="700" y="70" width="170" height="120" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="785" y="117" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">namespace: tenant-c</text>
+<text x="785" y="134" text-anchor="middle" font-size="11" fill="#1a1a1a">vectors + metadata</text>
+<text x="785" y="151" text-anchor="middle" font-size="11" fill="#1a1a1a">for this tenant only</text>
+<rect x="10" y="90" width="160" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="90" y="120.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Tenant A app</text>
+<text x="90" y="137.5" text-anchor="middle" font-size="11" fill="#1a1a1a">namespace = tenant-a</text>
+<rect x="10" y="240" width="160" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="90" y="270.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Tenant B app</text>
+<text x="90" y="287.5" text-anchor="middle" font-size="11" fill="#1a1a1a">namespace = tenant-b</text>
+<text x="595" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e5f9a">One Pinecone index</text>
+<text x="595" y="225" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Tenant A's query never touches the other namespaces</text>
+<text x="595" y="330" text-anchor="middle" font-size="12" fill="#555">Namespaces are created on first upsert. Queries scan only the named namespace, which also makes them faster.</text>
+<text x="345.76" y="385" text-anchor="start" font-size="11" fill="#1a1a1a">tenant A query</text>
+<text x="466" y="385" text-anchor="start" font-size="11" fill="#1a1a1a">tenant B query</text>
+<rect x="317" y="67" width="176" height="126" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.8387;0.9677;0.9677;1;1;1;1;1;1" dur="1.55s" repeatCount="indefinite"/></rect>
+<rect x="507" y="67" width="176" height="126" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1825;0.2409;0.4161;0.4745;1" dur="3.425s" repeatCount="indefinite"/></rect>
+<g opacity="0"><animateMotion dur="3.1s" begin="-0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4839;1" path="M170 125 L320 125"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0387;0.4452;0.4839;1" dur="3.1s" begin="-0s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0323;0.4516;0.4839;1" dur="3.1s" repeatCount="indefinite"/>query</text></g>
+<g opacity="0"><animateMotion dur="3.1s" begin="-1.55s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4839;1" path="M170 125 L320 125"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0387;0.4452;0.4839;1" dur="3.1s" begin="-1.55s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="6.85s" begin="-0.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.7372;1" path="M170 270 L595 270 L595 190"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0365;0.7007;0.7372;1" dur="6.85s" begin="-0.8s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0.8s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0146;0.7226;0.7372;1" dur="6.85s" repeatCount="indefinite"/>query</text></g>
+<g opacity="0"><animateMotion dur="6.85s" begin="-4.225s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.7372;1" path="M170 270 L595 270 L595 190"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0365;0.7007;0.7372;1" dur="6.85s" begin="-4.225s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/></g>
+</svg>
+
 **Answer:**
 
 - A **namespace** is a partition inside one index. A query only scans the namespace you name.
@@ -177,6 +277,80 @@ Documented limits (check the docs for your plan before relying on them):
 | Sparse vector | up to 2,048 non-zero values |
 
 ## 6. "Does Pinecone do hybrid search? How is it different from a single fused score?"
+
+<svg viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of two hybrid search patterns: filter then rank in one request on Pinecone, versus running a vector search and a full-text search separately and merging the rankings with reciprocal rank fusion in your own code" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<path d="M120 85 L190 85" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M390 85 L460 85" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M650 85 L720 85" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M120 300 L190 260" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M120 310 L190 350" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M390 260 L460 285" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M390 350 L460 320" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M670 300 L740 300" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M120 85 L190 85" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M390 85 L460 85" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M650 85 L720 85" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M120 300 L190 260" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M120 310 L190 350" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M390 260 L460 285" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M390 350 L460 320" fill="none" stroke="#17a2b8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M670 300 L740 300" fill="none" stroke="#8e44ad" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="10" y="50" width="110" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="65" y="80.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Query</text>
+<text x="65" y="97.5" text-anchor="middle" font-size="11" fill="#1a1a1a">text</text>
+<rect x="190" y="50" width="200" height="70" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="290" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Filter</text>
+<text x="290" y="89" text-anchor="middle" font-size="11" fill="#1a1a1a">match&#95;phrase or metadata</text>
+<text x="290" y="106" text-anchor="middle" font-size="11" fill="#1a1a1a">narrows the pool</text>
+<rect x="460" y="50" width="190" height="70" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="555" y="80.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Rank</text>
+<text x="555" y="97.5" text-anchor="middle" font-size="11" fill="#1a1a1a">one score: embedding</text>
+<rect x="720" y="50" width="160" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="800" y="80.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Top results</text>
+<text x="800" y="97.5" text-anchor="middle" font-size="11" fill="#1a1a1a"></text>
+<rect x="10" y="270" width="110" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="65" y="300.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Query</text>
+<text x="65" y="317.5" text-anchor="middle" font-size="11" fill="#1a1a1a">text</text>
+<rect x="190" y="230" width="200" height="60" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="290" y="255.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Vector search</text>
+<text x="290" y="272.5" text-anchor="middle" font-size="11" fill="#1a1a1a">meaning</text>
+<rect x="190" y="320" width="200" height="60" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="290" y="345.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Full-text search</text>
+<text x="290" y="362.5" text-anchor="middle" font-size="11" fill="#1a1a1a">exact words</text>
+<rect x="460" y="260" width="210" height="80" rx="8" fill="#f3e8fa" stroke="#8e44ad"/>
+<text x="565" y="287" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Merge with RRF</text>
+<text x="565" y="304" text-anchor="middle" font-size="11" fill="#1a1a1a">1 / (k + rank) summed</text>
+<text x="565" y="321" text-anchor="middle" font-size="11" fill="#1a1a1a">per document</text>
+<rect x="740" y="270" width="140" height="60" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="810" y="295.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Top results</text>
+<text x="810" y="312.5" text-anchor="middle" font-size="11" fill="#1a1a1a"></text>
+<text x="450" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e5f9a">Pattern A: filter-then-rank (one request)</text>
+<text x="450" y="205" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e5f9a">Pattern B: two searches, merged in your code (RRF)</text>
+<text x="450" y="420" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Pinecone ranks by one scoring type per request, so a true blend uses pattern B. Weaviate offers hybrid in one call.</text>
+<rect x="187" y="47" width="206" height="76" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.4762;0.6667;0.8095;1;1;1;1;1;1" dur="1.05s" repeatCount="indefinite"/></rect>
+<rect x="457" y="47" width="196" height="76" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.7143;0.9048;0.9048;1;1;1;1;1;1" dur="1.05s" repeatCount="indefinite"/></rect>
+<rect x="717" y="47" width="166" height="76" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0;0.1905;0.7143;0.9048;0.9524;1;1;1;1" dur="1.05s" repeatCount="indefinite"/></rect>
+<rect x="187" y="227" width="206" height="66" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1869;0.3683;0.8187;1;1;1;1;1;1" dur="1.1031s" repeatCount="indefinite"/></rect>
+<rect x="187" y="317" width="206" height="66" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1869;0.3683;0.8187;1;1;1;1;1;1" dur="1.1031s" repeatCount="indefinite"/></rect>
+<rect x="457" y="257" width="216" height="86" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.2688;0.4395;0.8293;1;1;1;1;1;1" dur="1.1717s" repeatCount="indefinite"/></rect>
+<rect x="737" y="267" width="146" height="66" rx="10" fill="none" stroke="#8e44ad" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1905;0.381;0.8095;1;1;1;1;1;1" dur="1.05s" repeatCount="indefinite"/></rect>
+<g opacity="0"><animateMotion dur="2.1s" begin="-0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3333;1" path="M120 85 L190 85"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0267;0.3067;0.3333;1" dur="2.1s" begin="-0s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0476;0.2857;0.3333;1" dur="2.1s" repeatCount="indefinite"/></text></g>
+<g opacity="0"><animateMotion dur="2.1s" begin="-1.05s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3333;1" path="M120 85 L190 85"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0267;0.3067;0.3333;1" dur="2.1s" begin="-1.05s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="2.1s" begin="-0.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3333;1" path="M390 85 L460 85"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0267;0.3067;0.3333;1" dur="2.1s" begin="-0.8s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0.8s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0476;0.2857;0.3333;1" dur="2.1s" repeatCount="indefinite"/>fewer docs</text></g>
+<g opacity="0"><animateMotion dur="2.1s" begin="-1.85s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3333;1" path="M390 85 L460 85"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0267;0.3067;0.3333;1" dur="2.1s" begin="-1.85s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="2.1s" begin="-1.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3333;1" path="M650 85 L720 85"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0267;0.3067;0.3333;1" dur="2.1s" begin="-1.6s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-1.6s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0476;0.2857;0.3333;1" dur="2.1s" repeatCount="indefinite"/></text></g>
+<g opacity="0"><animateMotion dur="2.1s" begin="-2.65s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3333;1" path="M650 85 L720 85"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0267;0.3067;0.3333;1" dur="2.1s" begin="-2.65s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="2.2062s" begin="-0.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3654;1" path="M120 300 L190 260"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0292;0.3362;0.3654;1" dur="2.2062s" begin="-0.4s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0.4s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0453;0.3201;0.3654;1" dur="2.2062s" repeatCount="indefinite"/></text></g>
+<g opacity="0"><animateMotion dur="2.2062s" begin="-1.5031s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3654;1" path="M120 300 L190 260"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0292;0.3362;0.3654;1" dur="2.2062s" begin="-1.5031s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="2.2062s" begin="-0.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3654;1" path="M120 310 L190 350"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0292;0.3362;0.3654;1" dur="2.2062s" begin="-0.4s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0.4s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0453;0.3201;0.3654;1" dur="2.2062s" repeatCount="indefinite"/></text></g>
+<g opacity="0"><animateMotion dur="2.2062s" begin="-1.5031s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3654;1" path="M120 310 L190 350"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0292;0.3362;0.3654;1" dur="2.2062s" begin="-1.5031s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="2.3433s" begin="-1.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3172;1" path="M390 260 L460 285"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0254;0.2918;0.3172;1" dur="2.3433s" begin="-1.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-1.4s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0427;0.2745;0.3172;1" dur="2.3433s" repeatCount="indefinite"/>ranked list 1</text></g>
+<g opacity="0"><animateMotion dur="2.3433s" begin="-2.5717s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3172;1" path="M390 260 L460 285"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0254;0.2918;0.3172;1" dur="2.3433s" begin="-2.5717s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="2.3616s" begin="-1.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3225;1" path="M390 350 L460 320"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0258;0.2967;0.3225;1" dur="2.3616s" begin="-1.4s" repeatCount="indefinite"/><circle r="7" fill="#17a2b8" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-1.4s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0423;0.2801;0.3225;1" dur="2.3616s" repeatCount="indefinite"/>ranked list 2</text></g>
+<g opacity="0"><animateMotion dur="2.3616s" begin="-2.5808s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3225;1" path="M390 350 L460 320"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0258;0.2967;0.3225;1" dur="2.3616s" begin="-2.5808s" repeatCount="indefinite"/><circle r="7" fill="#17a2b8" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="2.1s" begin="-2.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3333;1" path="M670 300 L740 300"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0267;0.3067;0.3333;1" dur="2.1s" begin="-2.4s" repeatCount="indefinite"/><circle r="7" fill="#8e44ad" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-2.4s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0476;0.2857;0.3333;1" dur="2.1s" repeatCount="indefinite"/></text></g>
+<g opacity="0"><animateMotion dur="2.1s" begin="-3.45s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3333;1" path="M670 300 L740 300"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0267;0.3067;0.3333;1" dur="2.1s" begin="-3.45s" repeatCount="indefinite"/><circle r="7" fill="#8e44ad" stroke="#ffffff" stroke-width="2"/></g>
+</svg>
 
 **Answer:**
 

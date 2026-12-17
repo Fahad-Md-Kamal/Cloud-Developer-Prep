@@ -69,6 +69,65 @@ pip install llama-index-core llama-index-llms-openai llama-index-embeddings-hugg
 
 ## 3. "Walk me through the mental model of a LlamaIndex pipeline."
 
+<svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a LlamaIndex pipeline: documents are loaded and split into nodes, embedded, indexed and stored once, then every question retrieves nodes, reranks them and synthesizes an answer" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<path d="M112 135 L121 135" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M223 135 L232 135" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M334 135 L343 135" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M445 135 L454 135" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M556 135 L565 135" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M667 135 L676 135" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M778 135 L787 135" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="10" y="90" width="102" height="90" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="61" y="130.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Documents</text>
+<text x="61" y="147.5" text-anchor="middle" font-size="11" fill="#1a1a1a">loaded by a reader</text>
+<rect x="121" y="90" width="102" height="90" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="172" y="130.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Nodes</text>
+<text x="172" y="147.5" text-anchor="middle" font-size="11" fill="#1a1a1a">chunks + metadata</text>
+<rect x="232" y="90" width="102" height="90" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="283" y="130.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Embed</text>
+<text x="283" y="147.5" text-anchor="middle" font-size="11" fill="#1a1a1a">vector per node</text>
+<rect x="343" y="90" width="102" height="90" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="394" y="130.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Index + store</text>
+<text x="394" y="147.5" text-anchor="middle" font-size="11" fill="#1a1a1a">vector store</text>
+<rect x="454" y="90" width="102" height="90" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="505" y="130.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Retrieve</text>
+<text x="505" y="147.5" text-anchor="middle" font-size="11" fill="#1a1a1a">top-k nodes</text>
+<rect x="565" y="90" width="102" height="90" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="616" y="130.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Postprocess</text>
+<text x="616" y="147.5" text-anchor="middle" font-size="11" fill="#1a1a1a">filter, rerank</text>
+<rect x="676" y="90" width="102" height="90" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="727" y="130.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Synthesize</text>
+<text x="727" y="147.5" text-anchor="middle" font-size="11" fill="#1a1a1a">LLM writes answer</text>
+<rect x="787" y="90" width="102" height="90" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="838" y="130.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Answer</text>
+<text x="838" y="147.5" text-anchor="middle" font-size="11" fill="#1a1a1a">with sources</text>
+<text x="240" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e5f9a">Ingest: once, or when data changes</text>
+<text x="680" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d4f">Query: every question</text>
+<rect x="7" y="87" width="108" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0148;0.0221;0.1033;0.1107;1" dur="27.1s" repeatCount="indefinite"/></rect>
+<rect x="118" y="87" width="108" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.151;0.1584;0.1842;0.1916;1" dur="27.1s" repeatCount="indefinite"/></rect>
+<rect x="229" y="87" width="108" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2617;0.2691;0.2949;0.3023;1" dur="27.1s" repeatCount="indefinite"/></rect>
+<rect x="340" y="87" width="108" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3724;0.3798;0.4056;0.413;1" dur="27.1s" repeatCount="indefinite"/></rect>
+<rect x="451" y="87" width="108" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4831;0.4905;0.5163;0.5237;1" dur="27.1s" repeatCount="indefinite"/></rect>
+<rect x="562" y="87" width="108" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5938;0.6012;0.627;0.6344;1" dur="27.1s" repeatCount="indefinite"/></rect>
+<rect x="673" y="87" width="108" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7045;0.7119;0.7377;0.7451;1" dur="27.1s" repeatCount="indefinite"/></rect>
+<rect x="784" y="87" width="108" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8152;0.8226;0.8484;0.8558;1" dur="27.1s" repeatCount="indefinite"/></rect>
+<text x="450" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0221;0.0295;0.1255;0.1328;1" dur="27.1s" repeatCount="indefinite"/>A reader loads files, web pages or database rows as Document objects</text>
+<text x="450" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1328;0.1402;0.2362;0.2435;1" dur="27.1s" repeatCount="indefinite"/>A node parser splits each document into nodes and keeps metadata and links to the source</text>
+<text x="450" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2435;0.2509;0.3469;0.3542;1" dur="27.1s" repeatCount="indefinite"/>The embedding model turns each node into a vector</text>
+<text x="450" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3542;0.3616;0.4576;0.4649;1" dur="27.1s" repeatCount="indefinite"/>The vectors go into an index backed by a vector store, which can be persisted or external</text>
+<text x="450" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4649;0.4723;0.5683;0.5756;1" dur="27.1s" repeatCount="indefinite"/>A question is embedded and the retriever returns the most similar nodes</text>
+<text x="450" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5756;0.583;0.679;0.6863;1" dur="27.1s" repeatCount="indefinite"/>Postprocessors drop low scores, filter by metadata or rerank the candidates</text>
+<text x="450" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6863;0.6937;0.7897;0.797;1" dur="27.1s" repeatCount="indefinite"/>The response synthesizer gives the best nodes to the LLM and asks for an answer</text>
+<text x="450" y="305" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.797;0.8044;0.9004;0.9077;1" dur="27.1s" repeatCount="indefinite"/>The answer comes back with the source nodes so you can show citations</text>
+<g opacity="0"><animateMotion dur="27.1s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1292;0.1584;1" path="M61 135 L172 135"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1292;0.1347;0.1529;0.1584;1" dur="27.1s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="27.1s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.2399;0.2691;1" path="M172 135 L283 135"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2399;0.2454;0.2636;0.2691;1" dur="27.1s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="27.1s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3506;0.3798;1" path="M283 135 L394 135"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3506;0.3561;0.3743;0.3798;1" dur="27.1s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="27.1s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.4613;0.4905;1" path="M394 135 L505 135"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4613;0.4668;0.485;0.4905;1" dur="27.1s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="27.1s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.572;0.6012;1" path="M505 135 L616 135"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.572;0.5775;0.5957;0.6012;1" dur="27.1s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="27.1s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.6827;0.7119;1" path="M616 135 L727 135"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6827;0.6882;0.7064;0.7119;1" dur="27.1s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="27.1s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.7934;0.8226;1" path="M727 135 L838 135"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7934;0.7989;0.8171;0.8226;1" dur="27.1s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+</svg>
+
 **Answer:**
 
 - **Core idea:** every RAG app is the same pipeline. LlamaIndex names
@@ -178,6 +237,43 @@ nodes = SentenceSplitter(chunk_size=512, chunk_overlap=50).get_nodes_from_docume
   example to pull in surrounding text. See the "Retriever modules" guide.
 
 ## 7. "Re-running ingestion is slow and creates duplicates. What does `IngestionPipeline` do?"
+
+<svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a LlamaIndex ingestion pipeline with a docstore: each incoming document's id and content hash are compared, unchanged documents are skipped, and new or changed ones are split, embedded and upserted" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<path d="M150 195 L210 195" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M400 175 L480 80" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M400 215 L480 270" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M690 270 L740 270" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="10" y="150" width="140" height="90" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="80" y="190.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Source files</text>
+<text x="80" y="207.5" text-anchor="middle" font-size="11" fill="#1a1a1a">3 documents arrive</text>
+<rect x="210" y="150" width="190" height="90" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="305" y="182" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Docstore</text>
+<text x="305" y="199" text-anchor="middle" font-size="11" fill="#1a1a1a">doc id + content hash</text>
+<text x="305" y="216" text-anchor="middle" font-size="11" fill="#1a1a1a">from the last run</text>
+<rect x="480" y="40" width="210" height="80" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="585" y="75.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Unchanged: skip</text>
+<text x="585" y="92.5" text-anchor="middle" font-size="11" fill="#1a1a1a">no embedding cost</text>
+<rect x="480" y="230" width="210" height="80" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="585" y="265.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">New or changed</text>
+<text x="585" y="282.5" text-anchor="middle" font-size="11" fill="#1a1a1a">re-process this one</text>
+<rect x="740" y="230" width="150" height="80" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="815" y="265.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Split, embed, upsert</text>
+<text x="815" y="282.5" text-anchor="middle" font-size="11" fill="#1a1a1a">cached steps are reused</text>
+<rect x="207" y="147" width="196" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.0541;0.0634;0.0961;0.1055;0.1636;0.1729;0.285;0.2944;1" dur="21.4s" repeatCount="indefinite"/></rect>
+<rect x="477" y="37" width="216" height="86" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3773;0.3866;0.4194;0.4287;1" dur="21.4s" repeatCount="indefinite"/></rect>
+<rect x="477" y="227" width="216" height="86" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4994;0.5087;0.5414;0.5508;1" dur="21.4s" repeatCount="indefinite"/></rect>
+<rect x="737" y="227" width="156" height="86" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6137;0.6231;0.6558;0.6651;1" dur="21.4s" repeatCount="indefinite"/></rect>
+<text x="450" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0234;0.0327;0.1542;0.1636;1" dur="21.4s" repeatCount="indefinite"/>1. The pipeline runs over the source files again, for example after a nightly sync</text>
+<text x="450" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1636;0.1729;0.2944;0.3037;1" dur="21.4s" repeatCount="indefinite"/>2. Each document's id and content hash are compared with the docstore</text>
+<text x="450" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3037;0.3131;0.4346;0.4439;1" dur="21.4s" repeatCount="indefinite"/>3. Same id, same hash: the document is skipped. Nothing is re-embedded, so it costs nothing</text>
+<text x="450" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4439;0.4533;0.5748;0.5841;1" dur="21.4s" repeatCount="indefinite"/>4. Same id, new hash: the document changed, so it goes through the transformations</text>
+<text x="450" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5841;0.5935;0.715;0.7243;1" dur="21.4s" repeatCount="indefinite"/>5. The new nodes are upserted into the vector store, replacing the old version of that document</text>
+<text x="450" y="355" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7243;0.7336;0.8645;0.8738;1" dur="21.4s" repeatCount="indefinite"/>The IngestionCache can also reuse the output of unchanged transformation steps</text>
+<g opacity="0"><animateMotion dur="21.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0234;0.0634;1" path="M150 195 L210 195"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0234;0.0304;0.0564;0.0634;1" dur="21.4s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">3 docs</text></g>
+<g opacity="0"><animateMotion dur="21.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3037;0.3866;1" path="M400 175 L480 80"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3037;0.3107;0.3796;0.3866;1" dur="21.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">same hash</text></g>
+<g opacity="0"><animateMotion dur="21.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.4439;0.5087;1" path="M400 215 L480 270"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4439;0.4509;0.5017;0.5087;1" dur="21.4s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">new hash</text></g>
+<g opacity="0"><animateMotion dur="21.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5841;0.6231;1" path="M690 270 L740 270"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5841;0.5911;0.616;0.6231;1" dur="21.4s" repeatCount="indefinite"/><circle r="7" fill="#17a2b8" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">upsert</text></g>
+</svg>
 
 ```python
 from llama_index.core import Settings
@@ -354,6 +450,50 @@ synthesizer = get_response_synthesizer(response_mode="tree_summarize")
   [Why LLMs Hallucinate](../fundamentals/why-llms-hallucinate.md).
 
 ## 12. "A question needs more than one data source, or is really several questions. How does LlamaIndex handle it?"
+
+<svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of query routing in LlamaIndex: a question goes to a router that picks the best query engine, the chosen engine retrieves from its own data, and the synthesizer returns the answer" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<path d="M360 195 L470 75" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M670 75 L740 195" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M360 195 L470 195" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M670 195 L740 195" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M360 195 L470 315" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M670 315 L740 195" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M130 195 L200 195" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M130 195 L200 195" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M360 195 L470 75" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M360 195 L470 195" fill="none" stroke="#7a7a7a" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M670 75 L740 195" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="10" y="160" width="120" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="70" y="190.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Question</text>
+<text x="70" y="207.5" text-anchor="middle" font-size="11" fill="#1a1a1a">what is our refund policy?</text>
+<rect x="200" y="150" width="160" height="90" rx="8" fill="#f3e8fa" stroke="#8e44ad"/>
+<text x="280" y="182" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Router</text>
+<text x="280" y="199" text-anchor="middle" font-size="11" fill="#1a1a1a">LLM picks a tool</text>
+<text x="280" y="216" text-anchor="middle" font-size="11" fill="#1a1a1a">from the descriptions</text>
+<rect x="470" y="30" width="200" height="90" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="570" y="70.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Policy docs</text>
+<text x="570" y="87.5" text-anchor="middle" font-size="11" fill="#1a1a1a">vector index</text>
+<rect x="470" y="150" width="200" height="90" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="570" y="190.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Sales database</text>
+<text x="570" y="207.5" text-anchor="middle" font-size="11" fill="#1a1a1a">text-to-SQL engine</text>
+<rect x="470" y="270" width="200" height="90" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="570" y="310.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Product wiki</text>
+<text x="570" y="327.5" text-anchor="middle" font-size="11" fill="#1a1a1a">summary index</text>
+<rect x="740" y="160" width="150" height="70" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="815" y="190.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Answer</text>
+<text x="815" y="207.5" text-anchor="middle" font-size="11" fill="#1a1a1a">with sources</text>
+<text x="450" y="385" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Router engines choose among tools by their descriptions. Sub-question engines instead split one question into several.</text>
+<rect x="197" y="147" width="166" height="96" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.4286;0.625;0.8036;1;1;1;1;1;1" dur="1.0182s" repeatCount="indefinite"/></rect>
+<rect x="467" y="27" width="206" height="96" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.3333;0.4722;0.8611;1;1;1;1;1;1" dur="1.4399s" repeatCount="indefinite"/></rect>
+<rect x="737" y="157" width="156" height="76" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.5966;0.7469;0.8498;1;1;1;1;1;1" dur="1.3315s" repeatCount="indefinite"/></rect>
+<g opacity="0"><animateMotion dur="2.0364s" begin="-0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3125;1" path="M130 195 L200 195"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.025;0.2875;0.3125;1" dur="2.0364s" begin="-0s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0491;0.2634;0.3125;1" dur="2.0364s" repeatCount="indefinite"/>question</text></g>
+<g opacity="0"><animateMotion dur="2.0364s" begin="-1.0182s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3125;1" path="M130 195 L200 195"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.025;0.2875;0.3125;1" dur="2.0364s" begin="-1.0182s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="2.8799s" begin="-0.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5139;1" path="M360 195 L470 75"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0411;0.4728;0.5139;1" dur="2.8799s" begin="-0.8s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0.8s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0347;0.4791;0.5139;1" dur="2.8799s" repeatCount="indefinite"/>chosen</text></g>
+<g opacity="0"><animateMotion dur="2.8799s" begin="-2.2399s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5139;1" path="M360 195 L470 75"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0411;0.4728;0.5139;1" dur="2.8799s" begin="-2.2399s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="4s" begin="-1.2s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.25;1" path="M360 195 L470 195"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.23;0.25;1" dur="4s" begin="-1.2s" repeatCount="indefinite"/><circle r="7" fill="#7a7a7a" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-1.2s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.025;0.225;0.25;1" dur="4s" repeatCount="indefinite"/>not chosen</text></g>
+<g opacity="0"><animateMotion dur="2.6629s" begin="-1.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4743;1" path="M670 75 L740 195"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0379;0.4363;0.4743;1" dur="2.6629s" begin="-1.6s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-1.6s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0376;0.4367;0.4743;1" dur="2.6629s" repeatCount="indefinite"/>context</text></g>
+<g opacity="0"><animateMotion dur="2.6629s" begin="-2.9315s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4743;1" path="M670 75 L740 195"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0379;0.4363;0.4743;1" dur="2.6629s" begin="-2.9315s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/></g>
+</svg>
 
 **Answer:**
 

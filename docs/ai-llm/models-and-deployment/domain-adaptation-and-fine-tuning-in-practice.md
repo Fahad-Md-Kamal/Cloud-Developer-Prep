@@ -27,6 +27,49 @@ is the short, cheap part in the middle.
 
 ## 1. "I want the model to know my domain. Do I fine-tune?"
 
+<svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of the domain adaptation ladder: start with a better prompt, add retrieval, add tools and structured output, then fine-tune, and only last consider continued pretraining, climbing only when the cheaper step measurably fails" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<path d="M175 190 L188 178" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M353 178 L366 166" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M531 166 L544 154" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M709 154 L722 142" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="10" y="140" width="165" height="100" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="92.5" y="177" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">1. Better prompt</text>
+<text x="92.5" y="194" text-anchor="middle" font-size="11" fill="#1a1a1a">instructions, examples,</text>
+<text x="92.5" y="211" text-anchor="middle" font-size="11" fill="#1a1a1a">format</text>
+<rect x="188" y="128" width="165" height="112" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="270.5" y="171" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">2. RAG</text>
+<text x="270.5" y="188" text-anchor="middle" font-size="11" fill="#1a1a1a">missing or fresh</text>
+<text x="270.5" y="205" text-anchor="middle" font-size="11" fill="#1a1a1a">knowledge</text>
+<rect x="366" y="116" width="165" height="124" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="448.5" y="165" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">3. Tools</text>
+<text x="448.5" y="182" text-anchor="middle" font-size="11" fill="#1a1a1a">actions, exact data,</text>
+<text x="448.5" y="199" text-anchor="middle" font-size="11" fill="#1a1a1a">structured output</text>
+<rect x="544" y="104" width="165" height="136" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="626.5" y="159" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">4. Fine-tune</text>
+<text x="626.5" y="176" text-anchor="middle" font-size="11" fill="#1a1a1a">behavior, style, format,</text>
+<text x="626.5" y="193" text-anchor="middle" font-size="11" fill="#1a1a1a">latency, cost</text>
+<rect x="722" y="92" width="165" height="148" rx="8" fill="#fdecea" stroke="#d9534f"/>
+<text x="804.5" y="153" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">5. Continued pretraining</text>
+<text x="804.5" y="170" text-anchor="middle" font-size="11" fill="#1a1a1a">deep new domain</text>
+<text x="804.5" y="187" text-anchor="middle" font-size="11" fill="#1a1a1a">language</text>
+<text x="450" y="290" text-anchor="middle" font-size="13" font-weight="bold" fill="#555">effort, cost and risk grow  -&gt;</text>
+<rect x="7" y="137" width="171" height="106" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0187;0.028;0.1308;0.1402;1" dur="21.4s" repeatCount="indefinite"/></rect>
+<rect x="185" y="125" width="171" height="118" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1637;0.1731;0.2058;0.2151;1" dur="21.4s" repeatCount="indefinite"/></rect>
+<rect x="363" y="113" width="171" height="130" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3039;0.3132;0.3459;0.3553;1" dur="21.4s" repeatCount="indefinite"/></rect>
+<rect x="541" y="101" width="171" height="142" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4441;0.4534;0.4861;0.4955;1" dur="21.4s" repeatCount="indefinite"/></rect>
+<rect x="719" y="89" width="171" height="154" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5843;0.5936;0.6263;0.6357;1" dur="21.4s" repeatCount="indefinite"/></rect>
+<text x="450" y="375" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0234;0.0327;0.1542;0.1636;1" dur="21.4s" repeatCount="indefinite"/>Start here: clearer instructions, a few examples, a strict output format. Cheapest, instant to change</text>
+<text x="450" y="375" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1636;0.1729;0.2944;0.3037;1" dur="21.4s" repeatCount="indefinite"/>Missing or changing knowledge belongs in retrieval, not in the weights</text>
+<text x="450" y="375" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3037;0.3131;0.4346;0.4439;1" dur="21.4s" repeatCount="indefinite"/>Need exact lookups or actions? Add tools and structured outputs. Still no training</text>
+<text x="450" y="375" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4439;0.4533;0.5748;0.5841;1" dur="21.4s" repeatCount="indefinite"/>Fine-tune to change behavior: tone, format, a narrow skill, or to make a small model cheaper and faster</text>
+<text x="450" y="375" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5841;0.5935;0.715;0.7243;1" dur="21.4s" repeatCount="indefinite"/>Last resort: continued pretraining on a large domain corpus. Rarely the right first step</text>
+<text x="450" y="375" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7243;0.7336;0.8645;0.8738;1" dur="21.4s" repeatCount="indefinite"/>Climb only when an eval shows the cheaper step fails. Build the eval first</text>
+<g opacity="0"><animateMotion dur="21.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1589;0.1731;1" path="M175 190 L188 166"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1589;0.1659;0.166;0.1731;1" dur="21.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">not enough?</text></g>
+<g opacity="0"><animateMotion dur="21.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.2991;0.3132;1" path="M353 178 L366 154"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2991;0.3061;0.3062;0.3132;1" dur="21.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">not enough?</text></g>
+<g opacity="0"><animateMotion dur="21.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.4393;0.4534;1" path="M531 166 L544 142"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4393;0.4463;0.4464;0.4534;1" dur="21.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">not enough?</text></g>
+<g opacity="0"><animateMotion dur="21.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5794;0.5936;1" path="M709 154 L722 130"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5794;0.5864;0.5866;0.5936;1" dur="21.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">not enough?</text></g>
+</svg>
+
 **Answer:**
 
 - Fine-tuning means continuing to train a model on your own examples
@@ -221,6 +264,63 @@ is the short, cheap part in the middle.
   Full fine-tuning and DAPT are rare and need a reason you can write down.
 
 ## 5. "Show me a concrete recipe with Hugging Face."
+
+<svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of LoRA: the pretrained weights stay frozen while two small trainable matrices A and B learn a low-rank update that is added to the frozen output; after training the update can be merged into the base weights" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<circle cx="304.96" cy="388" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="437.52" cy="388" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M110 195 L200 95" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M110 200 L260 290" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M320 290 L360 290" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M480 95 L570 190" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M480 290 L570 215" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M660 200 L740 195" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M110 195 L200 95" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M480 95 L570 190" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M110 200 L260 290" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M320 290 L360 290" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M480 290 L570 215" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M660 200 L740 195" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="10" y="160" width="100" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="60" y="190.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Input x</text>
+<text x="60" y="207.5" text-anchor="middle" font-size="11" fill="#1a1a1a"></text>
+<rect x="200" y="50" width="280" height="90" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="340" y="90.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Pretrained weights W</text>
+<text x="340" y="107.5" text-anchor="middle" font-size="11" fill="#1a1a1a">frozen, billions of parameters</text>
+<rect x="200" y="250" width="120" height="80" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="260" y="277" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">A</text>
+<text x="260" y="294" text-anchor="middle" font-size="11" fill="#1a1a1a">small, trainable</text>
+<text x="260" y="311" text-anchor="middle" font-size="11" fill="#1a1a1a">d x r</text>
+<rect x="360" y="250" width="120" height="80" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="420" y="277" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">B</text>
+<text x="420" y="294" text-anchor="middle" font-size="11" fill="#1a1a1a">small, trainable</text>
+<text x="420" y="311" text-anchor="middle" font-size="11" fill="#1a1a1a">r x d</text>
+<rect x="570" y="165" width="90" height="70" rx="8" fill="#f3e8fa" stroke="#8e44ad"/>
+<text x="615" y="195.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">+</text>
+<text x="615" y="212.5" text-anchor="middle" font-size="11" fill="#1a1a1a">add</text>
+<rect x="740" y="160" width="140" height="70" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="810" y="190.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Output</text>
+<text x="810" y="207.5" text-anchor="middle" font-size="11" fill="#1a1a1a">W x + B A x</text>
+<text x="450" y="372" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Only A and B get gradients: a tiny fraction of the parameters. merge&#95;and&#95;unload() folds B A into W, so serving adds no latency.</text>
+<text x="314.96" y="392" text-anchor="start" font-size="11" fill="#1a1a1a">frozen base path</text>
+<text x="447.52" y="392" text-anchor="start" font-size="11" fill="#1a1a1a">trainable adapter path</text>
+<rect x="197" y="47" width="286" height="96" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.8344;0.9801;0.9801;1;1;1;1;1;1" dur="1.3727s" repeatCount="indefinite"/></rect>
+<rect x="567" y="162" width="96" height="76" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2279;0.3756;0.8186;0.9663;1" dur="1.3543s" repeatCount="indefinite"/></rect>
+<rect x="197" y="247" width="126" height="86" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.8569;0.9839;0.9839;1;1;1;1;1;1" dur="1.5746s" repeatCount="indefinite"/></rect>
+<rect x="357" y="247" width="126" height="86" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.4839;0.6774;0.8065;1;1;1;1;1;1" dur="1.0333s" repeatCount="indefinite"/></rect>
+<rect x="737" y="157" width="146" height="76" rx="10" fill="none" stroke="#2e9b5f" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.3662;0.5479;0.8183;1;1;1;1;1;1" dur="1.1008s" repeatCount="indefinite"/></rect>
+<g opacity="0"><animateMotion dur="2.7454s" begin="-0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.49;1" path="M110 195 L200 95"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0392;0.4508;0.49;1" dur="2.7454s" begin="-0s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0364;0.4536;0.49;1" dur="2.7454s" repeatCount="indefinite"/>x</text></g>
+<g opacity="0"><animateMotion dur="2.7454s" begin="-1.3727s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.49;1" path="M110 195 L200 95"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0392;0.4508;0.49;1" dur="2.7454s" begin="-1.3727s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="2.7086s" begin="-0.8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4831;1" path="M480 95 L570 190"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0387;0.4445;0.4831;1" dur="2.7086s" begin="-0.8s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0.8s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0369;0.4462;0.4831;1" dur="2.7086s" repeatCount="indefinite"/>frozen path</text></g>
+<g opacity="0"><animateMotion dur="2.7086s" begin="-2.1543s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4831;1" path="M480 95 L570 190"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0387;0.4445;0.4831;1" dur="2.7086s" begin="-2.1543s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="3.1493s" begin="-0.2s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5555;1" path="M110 200 L260 290"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0444;0.511;0.5555;1" dur="3.1493s" begin="-0.2s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0.2s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0318;0.5237;0.5555;1" dur="3.1493s" repeatCount="indefinite"/>x</text></g>
+<g opacity="0"><animateMotion dur="3.1493s" begin="-1.7746s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5555;1" path="M110 200 L260 290"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0444;0.511;0.5555;1" dur="3.1493s" begin="-1.7746s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="2.0667s" begin="-1s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3226;1" path="M320 290 L360 290"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0258;0.2968;0.3226;1" dur="2.0667s" begin="-1s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-1s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0484;0.2742;0.3226;1" dur="2.0667s" repeatCount="indefinite"/></text></g>
+<g opacity="0"><animateMotion dur="2.0667s" begin="-2.0333s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3226;1" path="M320 290 L360 290"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0258;0.2968;0.3226;1" dur="2.0667s" begin="-2.0333s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="2.5715s" begin="-1.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4556;1" path="M480 290 L570 215"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0364;0.4191;0.4556;1" dur="2.5715s" begin="-1.6s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-1.6s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0389;0.4167;0.4556;1" dur="2.5715s" repeatCount="indefinite"/>small update</text></g>
+<g opacity="0"><animateMotion dur="2.5715s" begin="-2.8858s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4556;1" path="M480 290 L570 215"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0364;0.4191;0.4556;1" dur="2.5715s" begin="-2.8858s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="2.2016s" begin="-2.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3641;1" path="M660 200 L740 195"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0291;0.335;0.3641;1" dur="2.2016s" begin="-2.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-2.4s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0454;0.3187;0.3641;1" dur="2.2016s" repeatCount="indefinite"/></text></g>
+<g opacity="0"><animateMotion dur="2.2016s" begin="-3.5008s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3641;1" path="M660 200 L740 195"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0291;0.335;0.3641;1" dur="2.2016s" begin="-3.5008s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+</svg>
 
 **Answer:**
 
@@ -429,6 +529,53 @@ trainer.save_model("out/clause-sft")    # saves only the small adapter
       and latency by enough to pay for the upkeep.
 
 ## 9. "Walk me through a whole project end to end."
+
+<svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a domain fine-tuning project: define the eval, build the data, train, evaluate on held-out and regression sets, deploy and monitor, with new failures feeding back into the eval and the data" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<path d="M140 125 L158 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M288 125 L306 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M436 125 L454 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M584 125 L602 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M732 125 L750 125" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M805 170 L805 260 L75 260 L75 170" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="10" y="80" width="130" height="90" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="75" y="120.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Define eval</text>
+<text x="75" y="137.5" text-anchor="middle" font-size="11" fill="#1a1a1a">held-out + regression</text>
+<rect x="158" y="80" width="130" height="90" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="223" y="120.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Build data</text>
+<text x="223" y="137.5" text-anchor="middle" font-size="11" fill="#1a1a1a">curate, split, no leaks</text>
+<rect x="306" y="80" width="130" height="90" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="371" y="120.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Train</text>
+<text x="371" y="137.5" text-anchor="middle" font-size="11" fill="#1a1a1a">LoRA SFT, maybe DPO</text>
+<rect x="454" y="80" width="130" height="90" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="519" y="120.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Evaluate</text>
+<text x="519" y="137.5" text-anchor="middle" font-size="11" fill="#1a1a1a">vs the base model</text>
+<rect x="602" y="80" width="130" height="90" rx="8" fill="#f3e8fa" stroke="#8e44ad"/>
+<text x="667" y="120.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Deploy</text>
+<text x="667" y="137.5" text-anchor="middle" font-size="11" fill="#1a1a1a">merge, quantize, serve</text>
+<rect x="750" y="80" width="130" height="90" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="815" y="120.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Monitor</text>
+<text x="815" y="137.5" text-anchor="middle" font-size="11" fill="#1a1a1a">real traffic, drift</text>
+<text x="440" y="285" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">new failures become new eval cases and new training data</text>
+<rect x="7" y="77" width="136" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.0164;0.0246;0.1148;0.123;0.916;0.9242;0.9529;0.9611;1" dur="24.4s" repeatCount="indefinite"/></rect>
+<rect x="155" y="77" width="136" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1778;0.186;0.2147;0.2229;1" dur="24.4s" repeatCount="indefinite"/></rect>
+<rect x="303" y="77" width="136" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3008;0.309;0.3376;0.3458;1" dur="24.4s" repeatCount="indefinite"/></rect>
+<rect x="451" y="77" width="136" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4237;0.4319;0.4606;0.4688;1" dur="24.4s" repeatCount="indefinite"/></rect>
+<rect x="599" y="77" width="136" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5467;0.5549;0.5835;0.5917;1" dur="24.4s" repeatCount="indefinite"/></rect>
+<rect x="747" y="77" width="136" height="96" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6696;0.6778;0.7065;0.7147;1" dur="24.4s" repeatCount="indefinite"/></rect>
+<text x="450" y="350" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0205;0.0287;0.1352;0.1434;1" dur="24.4s" repeatCount="indefinite"/>1. Write the eval first: a held-out set that matches production plus a set that catches forgetting</text>
+<text x="450" y="350" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1434;0.1516;0.2582;0.2664;1" dur="24.4s" repeatCount="indefinite"/>2. Build the training data: curated, deduplicated, split by document or client so nothing leaks</text>
+<text x="450" y="350" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2664;0.2746;0.3811;0.3893;1" dur="24.4s" repeatCount="indefinite"/>3. Train with LoRA SFT (and DPO only if you have preference pairs). Keep the config in version control</text>
+<text x="450" y="350" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3893;0.3975;0.5041;0.5123;1" dur="24.4s" repeatCount="indefinite"/>4. Compare with the base model and the best prompt-only baseline on the held-out and regression sets</text>
+<text x="450" y="350" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5123;0.5205;0.627;0.6352;1" dur="24.4s" repeatCount="indefinite"/>5. If it wins: merge the adapter, quantize if needed, and serve it behind the same API as before</text>
+<text x="450" y="350" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6352;0.6434;0.75;0.7582;1" dur="24.4s" repeatCount="indefinite"/>6. Watch real traffic. Drift and new failure types show up here</text>
+<text x="450" y="350" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7582;0.7664;0.8811;0.8893;1" dur="24.4s" repeatCount="indefinite"/>7. Feed the failures back into the eval and the data, then repeat. A new base model means retraining</text>
+<g opacity="0"><animateMotion dur="24.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1393;0.186;1" path="M75 125 L223 125"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1393;0.1455;0.1799;0.186;1" dur="24.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="24.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.2623;0.309;1" path="M223 125 L371 125"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2623;0.2684;0.3028;0.309;1" dur="24.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="24.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3852;0.4319;1" path="M371 125 L519 125"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3852;0.3914;0.4258;0.4319;1" dur="24.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="24.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5082;0.5549;1" path="M519 125 L667 125"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5082;0.5143;0.5487;0.5549;1" dur="24.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="24.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.6311;0.6778;1" path="M667 125 L815 125"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6311;0.6373;0.6717;0.6778;1" dur="24.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="24.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.7377;0.9242;1" path="M805 170 L805 260 L75 260 L75 170"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7377;0.7439;0.918;0.9242;1" dur="24.4s" repeatCount="indefinite"/><circle r="7" fill="#d9534f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">feedback</text></g>
+</svg>
 
 **Answer:**
 

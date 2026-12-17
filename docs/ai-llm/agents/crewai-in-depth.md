@@ -81,6 +81,87 @@ Three objects: Agent, Task, Crew. Learn these and the rest is options.
 
 ## 3. "What is the difference between a sequential and a hierarchical process?"
 
+<svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a hierarchical CrewAI crew: a manager agent receives the goal, assigns work to worker agents, reviews their results and decides what happens next" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<circle cx="244.84" cy="356" r="6" fill="#2f6fdd" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="321.96" cy="356" r="6" fill="#e08a1e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="491.48" cy="356" r="6" fill="#2e9b5f" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M140 75 L310 75" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M450 120 L140 250" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M450 120 L450 250" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M450 120 L760 250" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M140 75 L310 75" fill="none" stroke="#2f6fdd" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M390 120 L120 250" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M160 250 L430 120" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M430 120 L430 250" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M470 250 L470 120" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M470 120 L740 250" fill="none" stroke="#e08a1e" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M780 250 L510 120" fill="none" stroke="#2e9b5f" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="310" y="30" width="280" height="90" rx="8" fill="#f3e8fa" stroke="#8e44ad"/>
+<text x="450" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Manager agent</text>
+<text x="450" y="79" text-anchor="middle" font-size="11" fill="#1a1a1a">manager&#95;llm or manager&#95;agent</text>
+<text x="450" y="96" text-anchor="middle" font-size="11" fill="#1a1a1a">decides who does what</text>
+<rect x="10" y="45" width="130" height="60" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="75" y="70.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Goal</text>
+<text x="75" y="87.5" text-anchor="middle" font-size="11" fill="#1a1a1a">inputs</text>
+<rect x="40" y="250" width="200" height="80" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="140" y="285.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Researcher</text>
+<text x="140" y="302.5" text-anchor="middle" font-size="11" fill="#1a1a1a">finds sources</text>
+<rect x="350" y="250" width="200" height="80" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="450" y="285.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Analyst</text>
+<text x="450" y="302.5" text-anchor="middle" font-size="11" fill="#1a1a1a">checks the numbers</text>
+<rect x="660" y="250" width="200" height="80" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="760" y="285.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Writer</text>
+<text x="760" y="302.5" text-anchor="middle" font-size="11" fill="#1a1a1a">drafts the report</text>
+<text x="254.84" y="360" text-anchor="start" font-size="11" fill="#1a1a1a">goal in</text>
+<text x="331.96" y="360" text-anchor="start" font-size="11" fill="#1a1a1a">manager assigns a task</text>
+<text x="501.48" y="360" text-anchor="start" font-size="11" fill="#1a1a1a">worker returns a result</text>
+<text x="450" y="205" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Tasks are not pre-assigned. The manager adds extra model calls, so cost and variance go up.</text>
+<rect x="307" y="27" width="286" height="96" rx="10" fill="none" stroke="#2f6fdd" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4054;0.4595;0.6216;0.6757;1" dur="3.7s" repeatCount="indefinite"/></rect>
+<rect x="37" y="247" width="206" height="86" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.407;0.4441;0.5553;0.5923;1" dur="5.3967s" repeatCount="indefinite"/></rect>
+<rect x="347" y="247" width="206" height="86" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0;0.0541;0.2162;0.2703;1;1;1;1;1" dur="3.7s" repeatCount="indefinite"/></rect>
+<rect x="657" y="247" width="206" height="86" rx="10" fill="none" stroke="#e08a1e" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2217;0.2588;0.37;0.407;1" dur="5.3967s" repeatCount="indefinite"/></rect>
+<g opacity="0"><animateMotion dur="3.7s" begin="-0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4595;1" path="M140 75 L310 75"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0368;0.4227;0.4595;1" dur="3.7s" begin="-0s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.027;0.4324;0.4595;1" dur="3.7s" repeatCount="indefinite"/>goal</text></g>
+<g opacity="0"><animateMotion dur="5.3967s" begin="-0.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5553;1" path="M390 120 L120 250"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0444;0.5109;0.5553;1" dur="5.3967s" begin="-0.6s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-0.6s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0185;0.5368;0.5553;1" dur="5.3967s" repeatCount="indefinite"/></text></g>
+<g opacity="0"><animateMotion dur="5.3967s" begin="-2.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5553;1" path="M160 250 L430 120"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0444;0.5109;0.5553;1" dur="5.3967s" begin="-2.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-2.4s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0185;0.5368;0.5553;1" dur="5.3967s" repeatCount="indefinite"/></text></g>
+<g opacity="0"><animateMotion dur="3.7s" begin="-1.1s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3514;1" path="M430 120 L430 250"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0281;0.3232;0.3514;1" dur="3.7s" begin="-1.1s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-1.1s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.027;0.3243;0.3514;1" dur="3.7s" repeatCount="indefinite"/>assign</text></g>
+<g opacity="0"><animateMotion dur="3.7s" begin="-2.9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3514;1" path="M470 250 L470 120"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0281;0.3232;0.3514;1" dur="3.7s" begin="-2.9s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-2.9s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.027;0.3243;0.3514;1" dur="3.7s" repeatCount="indefinite"/>result</text></g>
+<g opacity="0"><animateMotion dur="5.3967s" begin="-1.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5553;1" path="M470 120 L740 250"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0444;0.5109;0.5553;1" dur="5.3967s" begin="-1.6s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-1.6s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0185;0.5368;0.5553;1" dur="5.3967s" repeatCount="indefinite"/></text></g>
+<g opacity="0"><animateMotion dur="5.3967s" begin="-3.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5553;1" path="M780 250 L510 120"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.0444;0.5109;0.5553;1" dur="5.3967s" begin="-3.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke" opacity="0"><animate begin="-3.4s" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.0185;0.5368;0.5553;1" dur="5.3967s" repeatCount="indefinite"/></text></g>
+</svg>
+
+<svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a sequential CrewAI crew: inputs fill the first task, the researcher agent produces notes, those notes become context for the writer's task, and the last task output is the crew result" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<path d="M130 175 L190 170" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M390 170 L460 170" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M670 170 L740 175" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="10" y="140" width="120" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="70" y="170.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Inputs</text>
+<text x="70" y="187.5" text-anchor="middle" font-size="11" fill="#1a1a1a">topic = AI agents</text>
+<rect x="190" y="110" width="200" height="120" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="290" y="148.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Task 1: research</text>
+<text x="290" y="165.5" text-anchor="middle" font-size="11" fill="#1a1a1a">agent: researcher</text>
+<text x="290" y="182.5" text-anchor="middle" font-size="11" fill="#1a1a1a">tool: web search</text>
+<text x="290" y="199.5" text-anchor="middle" font-size="11" fill="#1a1a1a">expected&#95;output: notes</text>
+<rect x="460" y="110" width="210" height="120" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="565" y="148.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Task 2: write</text>
+<text x="565" y="165.5" text-anchor="middle" font-size="11" fill="#1a1a1a">agent: writer</text>
+<text x="565" y="182.5" text-anchor="middle" font-size="11" fill="#1a1a1a">context: output of Task 1</text>
+<text x="565" y="199.5" text-anchor="middle" font-size="11" fill="#1a1a1a">expected&#95;output: report</text>
+<rect x="740" y="140" width="150" height="70" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="815" y="170.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Crew result</text>
+<text x="815" y="187.5" text-anchor="middle" font-size="11" fill="#1a1a1a">the last task output</text>
+<text x="450" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Crew with process = sequential: tasks run in the order listed</text>
+<rect x="187" y="107" width="206" height="126" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.0753;0.0883;0.1338;0.1468;0.2273;0.2403;0.3961;0.4091;1" dur="15.4s" repeatCount="indefinite"/></rect>
+<rect x="457" y="107" width="216" height="126" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4848;0.4978;0.5433;0.5563;1" dur="15.4s" repeatCount="indefinite"/></rect>
+<rect x="737" y="137" width="156" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6798;0.6928;0.7383;0.7513;1" dur="15.4s" repeatCount="indefinite"/></rect>
+<text x="450" y="335" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0325;0.0455;0.2143;0.2273;1" dur="15.4s" repeatCount="indefinite"/>1. kickoff(inputs=...) fills the {topic} placeholders in the task descriptions</text>
+<text x="450" y="335" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2273;0.2403;0.4091;0.4221;1" dur="15.4s" repeatCount="indefinite"/>2. The researcher agent runs Task 1: it thinks, calls its search tool and writes notes</text>
+<text x="450" y="335" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4221;0.4351;0.6039;0.6169;1" dur="15.4s" repeatCount="indefinite"/>3. Task 1's output is passed as context to Task 2. The writer sees the notes, not the raw search</text>
+<text x="450" y="335" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6169;0.6299;0.8117;0.8247;1" dur="15.4s" repeatCount="indefinite"/>4. The writer produces the report. The crew returns the last task's output</text>
+<g opacity="0"><animateMotion dur="15.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0325;0.0883;1" path="M130 175 L190 170"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0325;0.0422;0.0786;0.0883;1" dur="15.4s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">topic</text></g>
+<g opacity="0"><animateMotion dur="15.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.4221;0.4978;1" path="M390 170 L460 170"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4221;0.4318;0.4881;0.4978;1" dur="15.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">notes</text></g>
+<g opacity="0"><animateMotion dur="15.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.6169;0.6928;1" path="M670 170 L740 175"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6169;0.6266;0.6831;0.6928;1" dur="15.4s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">report</text></g>
+</svg>
+
 The process decides who picks the next task.
 
 **Answer:**
@@ -243,6 +324,45 @@ Three features that add power and add cost or risk.
   extra calls.
 
 ## 7. "What are CrewAI Flows, and why does the official guidance prefer them for production?"
+
+<svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live view of a CrewAI Flow: a start step loads state, a crew step does the agent work, a router returns a label, and the step listening for that label runs next, all sharing one state object" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;font-family:sans-serif">
+<path d="M140 185 L190 185" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M370 185 L420 185" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M580 170 L650 85" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M580 200 L650 285" fill="none" stroke="#8a98ab" stroke-width="2" stroke-opacity="1" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="10" y="150" width="130" height="70" rx="8" fill="#f0f0f0" stroke="#999"/>
+<text x="75" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">@start</text>
+<text x="75" y="189" text-anchor="middle" font-size="11" fill="#1a1a1a">load inputs</text>
+<text x="75" y="206" text-anchor="middle" font-size="11" fill="#1a1a1a">into state</text>
+<rect x="190" y="150" width="180" height="70" rx="8" fill="#e6f4ea" stroke="#3f8f5a"/>
+<text x="280" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Crew step</text>
+<text x="280" y="189" text-anchor="middle" font-size="11" fill="#1a1a1a">crew.kickoff(inputs)</text>
+<text x="280" y="206" text-anchor="middle" font-size="11" fill="#1a1a1a">agents do the work</text>
+<rect x="420" y="150" width="160" height="70" rx="8" fill="#f3e8fa" stroke="#8e44ad"/>
+<text x="500" y="180.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">@router</text>
+<text x="500" y="197.5" text-anchor="middle" font-size="11" fill="#1a1a1a">returns a label</text>
+<rect x="650" y="50" width="240" height="70" rx="8" fill="#fff4e0" stroke="#b9822f"/>
+<text x="770" y="80.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">@listen approved</text>
+<text x="770" y="97.5" text-anchor="middle" font-size="11" fill="#1a1a1a">publish the result</text>
+<rect x="650" y="250" width="240" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="770" y="280.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">@listen needs&#95;work</text>
+<text x="770" y="297.5" text-anchor="middle" font-size="11" fill="#1a1a1a">run a revise crew</text>
+<rect x="190" y="300" width="390" height="60" rx="8" fill="#e8f0fe" stroke="#4a6fa5"/>
+<text x="385" y="325.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a1a">Flow state</text>
+<text x="385" y="342.5" text-anchor="middle" font-size="11" fill="#1a1a1a">shared by every step, can be saved with persist</text>
+<rect x="187" y="147" width="186" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.0551;0.066;0.104;0.1149;0.1902;0.2011;0.3315;0.3424;1" dur="18.4s" repeatCount="indefinite"/></rect>
+<rect x="417" y="147" width="166" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3812;0.3921;0.4301;0.441;1" dur="18.4s" repeatCount="indefinite"/></rect>
+<rect x="647" y="47" width="246" height="76" rx="10" fill="none" stroke="#f5a623" stroke-width="4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5909;0.6018;0.6398;0.6507;1" dur="18.4s" repeatCount="indefinite"/></rect>
+<text x="450" y="380" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0272;0.038;0.1793;0.1902;1" dur="18.4s" repeatCount="indefinite"/>1. kickoff starts the flow. The start step puts the inputs into the shared state</text>
+<text x="450" y="380" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1902;0.2011;0.3424;0.3533;1" dur="18.4s" repeatCount="indefinite"/>2. A step calls a crew. Agents and tasks run inside this one step</text>
+<text x="450" y="380" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3533;0.3641;0.5054;0.5163;1" dur="18.4s" repeatCount="indefinite"/>3. The router looks at the result and returns a label such as approved</text>
+<text x="450" y="380" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5163;0.5272;0.6685;0.6793;1" dur="18.4s" repeatCount="indefinite"/>4. The step listening for that label runs next. Another label would run a different branch</text>
+<text x="450" y="380" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6793;0.6902;0.8424;0.8533;1" dur="18.4s" repeatCount="indefinite"/>Flows own the order and the state. Crews do the open-ended agent work inside a step</text>
+<g opacity="0"><animateMotion dur="18.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0272;0.066;1" path="M140 185 L190 185"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0272;0.0353;0.0578;0.066;1" dur="18.4s" repeatCount="indefinite"/><circle r="7" fill="#2f6fdd" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">inputs</text></g>
+<g opacity="0"><animateMotion dur="18.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0543;0.1268;1" path="M165 220 L165 300"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0543;0.0625;0.1187;0.1268;1" dur="18.4s" repeatCount="indefinite"/><circle r="7" fill="#17a2b8" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">state</text></g>
+<g opacity="0"><animateMotion dur="18.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3533;0.3921;1" path="M370 185 L420 185"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3533;0.3614;0.3839;0.3921;1" dur="18.4s" repeatCount="indefinite"/><circle r="7" fill="#2e9b5f" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">result</text></g>
+<g opacity="0"><animateMotion dur="18.4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5163;0.6018;1" path="M580 170 L650 85"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5163;0.5245;0.5936;0.6018;1" dur="18.4s" repeatCount="indefinite"/><circle r="7" fill="#e08a1e" stroke="#ffffff" stroke-width="2"/><text y="-13" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">approved</text></g>
+</svg>
 
 A Flow is ordinary Python code organized as event-driven steps. A Crew is
 one possible step inside it.
