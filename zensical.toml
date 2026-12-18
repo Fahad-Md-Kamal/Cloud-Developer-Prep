@@ -7,7 +7,7 @@ repo_url = "https://github.com/Fahad-Md-Kamal/Cloud-Developer-Prep"
 repo_name = "Fahad-Md-Kamal/Cloud-Developer-Prep"
 edit_uri = "edit/main/docs/"
 
-extra_javascript = ["javascripts/download-pdf.js", "javascripts/read-aloud.js", "javascripts/nav-accordion.js"]
+extra_javascript = ["javascripts/download-pdf.js", "javascripts/read-aloud.js", "javascripts/nav-accordion.js", "javascripts/translate.js"]
 extra_css = ["stylesheets/print.css", "stylesheets/read-aloud.css", "stylesheets/layout.css"]
 
 nav = [

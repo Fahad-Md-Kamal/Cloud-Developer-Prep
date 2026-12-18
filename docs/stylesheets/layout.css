@@ -17,3 +17,20 @@
   position: relative;
   z-index: 2;
 }
+
+/* Google Translate language menu (top bar) */
+#translate-menu { position: relative; display: flex; align-items: center; margin: 0 .4rem; }
+#translate-toggle { cursor: pointer; border: 1px solid rgba(255,255,255,.4); border-radius: 1rem; padding: .2rem .7rem; background: transparent; color: inherit; font-size: .7rem; white-space: nowrap; }
+#translate-toggle:hover { background: rgba(255,255,255,.15); }
+#translate-list { position: absolute; top: 100%; right: 0; z-index: 10; margin: .3rem 0 0; padding: .3rem 0; list-style: none; min-width: 11rem; max-height: 70vh; overflow-y: auto; background: var(--md-default-bg-color); color: var(--md-default-fg-color); border-radius: .3rem; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+#translate-list[hidden] { display: none; }
+#translate-list button { display: block; width: 100%; text-align: left; border: 0; background: none; color: inherit; padding: .35rem .9rem; font-size: .75rem; cursor: pointer; }
+#translate-list button:hover { background: var(--md-accent-fg-color--transparent); }
+#google_translate_element, .goog-te-banner-frame, .skiptranslate iframe { display: none !important; }
+/* Google's hover popup (shows original text, spinner at top-left) and its banner */
+#goog-gt-tt, .goog-te-balloon-frame, .goog-tooltip, .goog-tooltip:hover,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf, .VIpgJd-ZVi9od-aZ2wEe-OiiCO, .VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-yAWNEb-L7lbkb, .skiptranslate > iframe { display: none !important; visibility: hidden !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+body { top: 0 !important; }
+@media print { #translate-menu { display: none; } }
