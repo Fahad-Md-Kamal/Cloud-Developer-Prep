@@ -28,6 +28,43 @@ is built around.
     specific instance size — size (`.large`, `.2xlarge`, …) just scales
     the same ratio up or down.
 
+### Reading an instance name
+
+Take `c7g.xlarge`:
+
+- **`c`:** the family (Compute Optimized).
+- **`7`:** the generation. Newer generations usually give better
+  price-performance.
+- **`g`:** the processor or capability modifier:
+    - `g`: AWS Graviton (Arm-based) processor.
+    - `i`: Intel.
+    - `a`: AMD.
+    - `n`: enhanced networking.
+    - `d`: local NVMe (Non-Volatile Memory Express) SSD (Solid State
+      Drive) storage.
+- **`xlarge`:** the size. It scales vCPU (virtual CPU), memory and
+  network bandwidth together.
+
+Family letters beyond the table above:
+
+- **General purpose:** `T` (burstable), `M`.
+- **Compute optimized:** `C`.
+- **Memory optimized:** `R`, `X`, `Z`.
+- **Storage optimized:** `I`, `D`, `H`.
+- **Accelerated computing:** `P`, `G` (GPUs), `Inf` (inference chips),
+  `Trn` (training chips).
+
+### When to choose Compute Optimized (`C`)
+
+- **Core idea:** pick `C` when the workload is CPU-limited and memory
+  sits mostly idle, so you don't pay for RAM you don't use.
+- **Signs:** high CPU use while memory stays low.
+- **Typical uses:** batch processing, media transcoding, high-traffic web
+  servers, gaming servers, HPC (High-Performance Computing) and ad
+  serving.
+- **If it needs lots of RAM too:** that is a Memory Optimized job
+  (`R`, `X`), not `C`.
+
 ## Purchasing Options: Trading Flexibility for Discount
 
 | Option | Discount vs On-Demand | Commitment | Best for |

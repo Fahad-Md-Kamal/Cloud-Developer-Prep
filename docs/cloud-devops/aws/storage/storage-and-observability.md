@@ -19,15 +19,46 @@ This section covers the hands-on parts.
 
 ### Storage Classes
 
-| Class | Availability | Min. storage duration | Retrieval | Use for |
-|---|---|---|---|---|
-| Standard | 99.99% | None | Milliseconds | Frequently accessed, hot data |
-| Intelligent-Tiering | 99.9% | None | Milliseconds | Access pattern unknown or changing — AWS moves objects between tiers automatically based on actual access, no lifecycle rule to write |
-| Standard-IA | 99.9% | 30 days | Milliseconds | Infrequent access, but needs millisecond retrieval when it is accessed |
-| One Zone-IA | 99.5% (single AZ) | 30 days | Milliseconds | Same as Standard-IA, but the data is reproducible / non-critical enough to risk a single AZ for a lower price |
-| Glacier Instant Retrieval | 99.9% | 90 days | Milliseconds | Archive data that's rarely accessed but still needs instant reads (e.g. medical images, news archives) |
-| Glacier Flexible Retrieval | 99.99% | 90 days | Minutes to hours | Archive, retrieval isn't urgent |
-| Glacier Deep Archive | 99.99% | 180 days | Hours (up to 12) | Long-term compliance retention, cheapest option, retrieval is rare |
+| Class | Availability | Min. storage duration | Retrieval | Storage, per GB-month | Use for |
+|---|---|---|---|---|---|
+| Standard | 99.99% | None | Milliseconds | $0.023 | Frequently accessed, hot data |
+| Intelligent-Tiering | 99.9% | None | Milliseconds | $0.023 down to $0.00099 (by tier), plus a monitoring fee | Access pattern unknown or changing — AWS moves objects between tiers automatically based on actual access, no lifecycle rule to write |
+| Express One Zone | 99.95% (single AZ) | 1 hour | Single-digit milliseconds | $0.11 | Most frequently accessed, latency-sensitive data (ML training, analytics). Lives in a *directory bucket*, not a general purpose bucket, so lifecycle rules can't move objects in or out of it |
+| Standard-IA | 99.9% | 30 days | Milliseconds | $0.0125 | Infrequent access, but needs millisecond retrieval when it is accessed |
+| One Zone-IA | 99.5% (single AZ) | 30 days | Milliseconds | $0.01 | Same as Standard-IA, but the data is reproducible / non-critical enough to risk a single AZ for a lower price |
+| Glacier Instant Retrieval | 99.9% | 90 days | Milliseconds | $0.004 | Archive data that's rarely accessed but still needs instant reads (e.g. medical images, news archives) |
+| Glacier Flexible Retrieval | 99.99% | 90 days | Minutes to hours | $0.0036 | Archive, retrieval isn't urgent |
+| Glacier Deep Archive | 99.99% | 180 days | Hours (up to 12) | $0.00099 | Long-term compliance retention, cheapest option, retrieval is rare |
+
+!!! note "Cost, cheapest to dearest"
+
+    Prices are US East (N. Virginia) list prices from the AWS price list
+    (published December 2026), first pricing tier. Prices change and differ
+    by Region, so check the [S3 pricing page](https://aws.amazon.com/s3/pricing/)
+    before relying on them.
+
+    - **Storage order:** Deep Archive ($0.00099) < Glacier Flexible
+      ($0.0036) < Glacier Instant ($0.004) < One Zone-IA ($0.01) <
+      Standard-IA ($0.0125) < Standard ($0.023) < Express One Zone ($0.11).
+    - **Retrieval fee:** the cheaper the storage, the more you pay to read
+      it back:
+        - Standard, Intelligent-Tiering: none.
+        - Standard-IA, One Zone-IA: $0.01 per GB.
+        - Glacier Instant: $0.03 per GB.
+        - Glacier Flexible: $0.01 per GB (Standard), $0.03 (Expedited),
+          free (Bulk).
+        - Deep Archive: $0.02 per GB (Standard), $0.0025 (Bulk).
+        - Express One Zone: $0.0006 per GB, but storage is about 5x
+          Standard. Its saving is on request costs, not storage.
+    - **Intelligent-Tiering:** Standard-like price for hot data, then
+      $0.0125 (Infrequent Access), $0.004 (Archive Instant Access) and
+      $0.0036 / $0.00099 (optional archive tiers). It adds a small monthly
+      monitoring charge per object and has no retrieval fee.
+    - **Reduced Redundancy Storage:** about $0.024, dearer than Standard,
+      which is why it is legacy. Outposts has no public per-GB price.
+    - **Trap:** a class with a minimum storage duration charges you for
+      the full period even if you delete early. Archive classes also bill
+      per request.
 
 !!! success "The exam signal"
 
@@ -36,6 +67,22 @@ This section covers the hands-on parts.
     within 12 hours is fine, compliance retention" → Glacier Deep
     Archive. "Non-critical, reproducible data, lower cost than
     Standard-IA" → One Zone-IA.
+
+!!! tip "Memory aid: all the S3 storage classes"
+
+    **"Standard Express Intelligent, Standard-IA One-Zone; Glacier
+    Instant, Flexible, Deep; Reduced; Outposts."** (IA = Infrequent Access)
+
+    - **Everyday (S-E-I):** Standard, Express One Zone, Intelligent-Tiering
+    - **Infrequent access (S-O):** Standard-IA, One Zone-IA
+    - **Archive (I-F-D):** Glacier Instant, Flexible, Deep Archive
+    - **Special cases (R-O):** Reduced Redundancy Storage, Outposts
+
+    Short form: **S-E-I → S-O → I-F-D → R-O**
+
+    - The table above covers every class except two special cases:
+      Reduced Redundancy Storage (legacy, avoid for new data) and
+      Outposts (S3 on AWS Outposts hardware, data stays on-premises).
 
 ### Lifecycle policies
 
@@ -51,6 +98,39 @@ Day 365: Delete                        ← remove old data
 
 - Set this once on the bucket and S3 moves objects automatically — no
   scripts, no cron job, no manual re-tiering.
+
+### Changing a storage class later
+
+The storage class belongs to each object, not the bucket, so you can
+change it after the object exists.
+
+- **Lifecycle rule:** the usual way. Moves objects down automatically
+  after N days (see above).
+- **Copy the object over itself:** copy it to the same key with a new
+  storage class (console "Edit storage class", `aws s3 cp`, or
+  `CopyObject`). On a versioned bucket this creates a new version.
+- **S3 Batch Operations:** the same copy, run across thousands of
+  objects from an inventory list.
+- **Intelligent-Tiering:** S3 moves the object between its tiers by
+  itself.
+
+Limits to remember:
+
+- **Lifecycle only goes down:** it moves objects to colder classes,
+  never back up. Going back to Standard needs a copy.
+- **Lifecycle minimums:** moving into Standard-IA or One Zone-IA needs
+  the object to be at least 30 days old. Objects under 128 KB are not
+  moved by default.
+- **Cost to switch:** leaving a class early still bills its minimum
+  storage duration. Copies cost request fees, and archive restores add
+  retrieval fees.
+- **Glacier Flexible Retrieval and Deep Archive:** restore the object
+  first. A restore gives only a temporary copy, so for a permanent change
+  copy the restored object into a new class.
+- **Glacier Instant Retrieval:** needs no restore, so copy it straight to
+  another class.
+- **Express One Zone:** lives in a directory bucket, so there is no
+  in-place switch. Copy the data into a different bucket.
 
 ### Versioning
 

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam Generator</title>
+<link rel="stylesheet" href="generator.css">
+</head>
+<body>
+<div class="top"><a href="../../">&larr; Back to the study site</a></div>
+<main>
+  <h1>Exam Generator</h1>
+  <p class="sub">Practice exams for AWS certifications, deep dives on a single AWS service, or any topic. Bring your own AI API (Application Programming Interface) key.</p>
+
+  <section id="setup" class="card">
+    <details class="cfg" id="cfg" open>
+      <summary>AI provider and API key</summary>
+      <label for="provider">Provider</label>
+      <select id="provider">
+        <option value="anthropic">Anthropic (Claude)</option>
+        <option value="openai">OpenAI</option>
+        <option value="gemini">Google Gemini</option>
+        <option value="compat">OpenAI-compatible (OpenRouter, Groq, Ollama, ...)</option>
+      </select>
+      <div id="base-row" class="hidden">
+        <label for="base">Base URL</label>
+        <input type="text" id="base" placeholder="https://openrouter.ai/api/v1" autocomplete="off">
+        <div class="hint">Must serve <code>/chat/completions</code> and allow browser (CORS) requests. Local Ollama: <code>http://localhost:11434/v1</code>.</div>
+      </div>
+      <label for="model">Model</label>
+      <input type="text" id="model" autocomplete="off">
+      <div class="hint">Edit this if the default model is unavailable to your account.</div>
+      <label for="key">API key</label>
+      <input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="paste your key">
+      <label class="chk"><input type="checkbox" id="remember"><span>Remember the key in this browser<div class="hint">Off: the key is kept for this tab only. On: stored in plain text in this browser's localStorage. The key is only ever sent to the provider you picked, never to this site.</div></span></label>
+    </details>
+
+    <label>Mode</label>
+    <div class="seg" id="mode">
+      <button type="button" data-v="aws" aria-pressed="true">AWS certification</button>
+      <button type="button" data-v="service" aria-pressed="false">AWS service deep dive</button>
+      <button type="button" data-v="custom" aria-pressed="false">Custom topic</button>
+    </div>
+
+    <div id="aws-box">
+      <label for="cert">Certification</label>
+      <select id="cert"></select>
+      <label for="focus">Focus (optional)</label>
+      <select id="focus"><option value="">All domains, weighted like the real exam</option></select>
+      <div class="hint">The model writes from its own training data, which can lag behind the current exam guide. Check the official guide for the exam you sit.</div>
+    </div>
+
+    <div id="service-box" class="hidden">
+      <label for="svc">AWS service</label>
+      <select id="svc"></select>
+      <div id="svc-other-row" class="hidden">
+        <label for="svc-other">Service name</label>
+        <input type="text" id="svc-other" placeholder="e.g. AWS Step Functions" autocomplete="off">
+      </div>
+      <label for="svc-focus">Aspect to focus on (optional)</label>
+      <input type="text" id="svc-focus" placeholder="e.g. networking, limits and quotas, security, cost, troubleshooting" autocomplete="off">
+      <div class="hint">Not tied to any certification. Questions go into internals, limits, pricing model, failure modes, security, integrations and troubleshooting. Difficulty sets how deep.</div>
+    </div>
+
+    <div id="custom-box" class="hidden">
+      <label for="topic">Topic</label>
+      <input type="text" id="topic" placeholder="e.g. Kubernetes networking, SQL window functions" autocomplete="off">
+    </div>
+
+    <label>Difficulty</label>
+    <div class="seg" id="diff">
+      <button type="button" data-v="Beginner" aria-pressed="false">Beginner</button>
+      <button type="button" data-v="Intermediate" aria-pressed="true">Intermediate</button>
+      <button type="button" data-v="Advanced" aria-pressed="false">Advanced</button>
+      <button type="button" data-v="Expert" aria-pressed="false">Expert</button>
+    </div>
+    <div class="hint" id="diff-hint"></div>
+
+    <div class="row">
+      <div>
+        <label for="count">Questions</label>
+        <select id="count"><option>5</option><option>10</option><option selected>15</option><option>20</option><option>25</option></select>
+      </div>
+      <div>
+        <label for="style">Question style</label>
+        <select id="style">
+          <option value="a mix of conceptual and practical">Mixed</option>
+          <option value="scenario-based, like a real certification exam: a short business situation with requirements, then pick the best solution">Exam scenarios</option>
+          <option value="conceptual understanding">Conceptual</option>
+          <option value="hands-on, with short CLI, policy or code snippets where relevant">Hands-on</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="hist hidden" id="hist"></div>
+
+    <button class="primary" id="go" type="button">Generate exam</button>
+    <div class="err hidden" id="err" role="alert"></div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="qmeta"></span><span id="score-live"></span></div>
+    <p class="q" id="qtext"></p>
+    <p class="pick" id="pickhint"></p>
+    <div id="opts"></div>
+    <div class="exp hidden" id="exp"></div>
+    <div class="actions">
+      <button class="ghost" id="quit" type="button">Quit</button>
+      <button class="primary" id="next" type="button" style="margin:0;width:auto;padding:11px 22px" disabled>Check answer</button>
+    </div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <div class="meta"><span id="rmeta"></span></div>
+    <div class="score" id="rscore"></div>
+    <div id="rmsg" class="sub"></div>
+    <div class="actions" style="justify-content:flex-start;flex-wrap:wrap">
+      <button class="ghost" id="again" type="button">New questions, same settings</button>
+      <button class="ghost" id="retry-wrong" type="button">Retry missed ones</button>
+      <button class="ghost" id="home" type="button">Change settings</button>
+    </div>
+    <h3>By domain</h3>
+    <div id="domains"></div>
+    <h3>Review</h3>
+    <div id="review"></div>
+  </section>
+</main>
+<script src="generator.js"></script>
+</body>
+</html>
