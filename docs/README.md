@@ -16,7 +16,7 @@ Put a new file in the subdirectory matching where it belongs in the
 nav — don't drop it back at the flat root. The top-level domains
 are: Computer Science Fundamentals, Frontend, Python, Rust, Backend, Architecture, Microservices &
 Distributed Systems, Software Testing, Cyber Security, Database, Data Engineering,
-Cloud & DevOps, AI & LLM, Machine Learning, Algorithms, and Interview
+Cloud (AWS), DevOps, AI & LLM, Machine Learning, Algorithms, and Interview
 Prep (plus Home).
 
 Internal links between pages are normal relative Markdown paths from

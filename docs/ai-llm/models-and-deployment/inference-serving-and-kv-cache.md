@@ -223,8 +223,8 @@ running the big model alone, just faster.
       concurrency. See [Types of AI Models & What They Actually Cost](../fundamentals/types-of-ai-models-and-their-cost.md)
       and [LLM APIs & Providers](../apis-and-gateway/llm-apis-and-providers.md).
 - **On Kubernetes and the cloud:** serving engines run as containers on GPU
-  nodes. See [Container Orchestration: ECS & EKS](../../cloud-devops/aws/containers-and-serverless/container-orchestration-ecs-eks.md)
-  and [Scheduling & Autoscaling](../../cloud-devops/kubernetes/kubernetes-scheduling-and-autoscaling.md).
+  nodes. See [Container Orchestration: ECS & EKS](../../cloud/aws/containers-and-serverless/container-orchestration-ecs-eks.md)
+  and [Scheduling & Autoscaling](../../devops/kubernetes/kubernetes-scheduling-and-autoscaling.md).
   Autoscaling on GPU workloads is slow (large images, model loading), so
   keep warm capacity.
 

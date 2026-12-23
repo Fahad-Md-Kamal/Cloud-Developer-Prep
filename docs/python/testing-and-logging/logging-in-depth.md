@@ -141,7 +141,7 @@ logging.config.dictConfig(LOGGING)
   [Settings & Deployment](../web-frameworks/django/django-settings-and-deployment.md#7-how-do-i-log-and-monitor-a-django-app).
 - **In containers:** log to stdout/stderr and let the platform collect it.
   Do not manage log files and rotation inside the container. See
-  [Troubleshooting Docker Containers §5](../../cloud-devops/docker/troubleshooting-and-debugging-containers.md#5-how-do-logs-work-and-how-do-they-fill-a-disk).
+  [Troubleshooting Docker Containers §5](../../devops/docker/troubleshooting-and-debugging-containers.md#5-how-do-logs-work-and-how-do-they-fill-a-disk).
 
 ## 4. "What makes a good log message?"
 

@@ -8,8 +8,8 @@ How a Python project declares its dependencies, how code becomes an
 installable package, and how to make installs repeatable. Builds on
 [The Import System](python-import-system.md) (`sys.path`, site-packages).
 Containers that use this are in
-[Production Container Images](../../cloud-devops/docker/docker-production-images.md)
-and [Images, Layers & BuildKit](../../cloud-devops/docker/images-layers-and-buildkit.md).
+[Production Container Images](../../devops/docker/docker-production-images.md)
+and [Images, Layers & BuildKit](../../devops/docker/images-layers-and-buildkit.md).
 
 ## 1. "Why do virtual environments exist?"
 
@@ -218,7 +218,7 @@ python -m twine check dist/*
       build.
     - Generate an SBOM (Software Bill of Materials) so you can answer "are
       we affected?" quickly. See
-      [Container Security Hardening §8](../../cloud-devops/docker/container-security-hardening.md#8-how-do-you-secure-the-image-supply-chain).
+      [Container Security Hardening §8](../../devops/docker/container-security-hardening.md#8-how-do-you-secure-the-image-supply-chain).
     - Keep few dependencies. Each one is code you trust.
 - **AI-assisted coding:** assistants sometimes suggest packages that do not
   exist, or names close to real ones. Attackers register those names
@@ -244,7 +244,7 @@ shop-orders/
   and [pytest in Depth](../testing-and-logging/pytest-in-depth.md).
 - **Docker:** copy the dependency files first and install, then copy the
   code, so the install layer is cached. See
-  [A Small, Cacheable Dockerfile](../../cloud-devops/docker/docker-production-images.md#a-small-cacheable-dockerfile).
+  [A Small, Cacheable Dockerfile](../../devops/docker/docker-production-images.md#a-small-cacheable-dockerfile).
 - **Releasing:** tag a version, CI builds and publishes. Follow semantic
   versioning (major.minor.patch) so users know what a change means.
 - **Python versions:** declare `requires-python`, and test the oldest and

@@ -9,8 +9,8 @@ icon: lucide/house
 
 A full map of software engineering — Computer Science Fundamentals, Frontend, Python, Rust, Backend,
 Architecture, Microservices & Distributed Systems, Software Testing,
-Cyber Security, Database, Data Engineering, Cloud & DevOps, AI & LLM, Machine Learning,
-Algorithms, and Interview Prep — sixteen domains, 260+ chapters and
+Cyber Security, Database, Data Engineering, Cloud (AWS), DevOps, AI & LLM, Machine Learning,
+Algorithms, and Interview Prep — seventeen domains, 260+ chapters and
 still growing, built from real practice sessions rather than a static
 checklist.
 
@@ -613,105 +613,114 @@ and crawling.
 - [Data Cleaning, Normalization & Deduplication](data-engineering/web-crawling/data-cleaning-and-deduplication.md) —
   MinHash and LSH for near-duplicate detection at scale
 
-### Cloud & DevOps
+### Cloud (AWS)
 
-A hands-on AWS/DevOps ramp plan — real CLI commands, a real Terraform
-codebase, and a real Jenkins pipeline deploying a real application,
-mistakes and fixes kept in as teaching material.
+Amazon Web Services from the account up — IAM, networking, compute,
+databases, storage, serverless, AI/ML services and cost — with a
+memory aid and self-test on each page for the SAA-C03 certification
+path. Real CLI commands throughout.
+
+- **Security & Governance**
+    - [AWS Accounts & IAM](cloud/aws/security-and-governance/aws-accounts-and-iam.md)
+    - [Encryption, Secrets & Identity Federation](cloud/aws/security-and-governance/kms-secrets-and-cognito.md)
+    - [AWS Organizations & Control Tower](cloud/aws/security-and-governance/aws-organizations-and-control-tower.md)
+    - [Security & Compliance Services](cloud/aws/security-and-governance/aws-security-and-compliance-services.md)
+    - [AWS Systems Manager](cloud/aws/security-and-governance/aws-systems-manager.md)
+- **Networking & Edge**
+    - [VPC & Subnet Design](cloud/aws/networking/aws-networking-vpc.md)
+    - [Security Groups, Gateways & Flow Logs](cloud/aws/networking/vpc-security-groups-and-flow-logs.md)
+    - [VPC Connectivity & Hybrid Networking](cloud/aws/networking/vpc-connectivity-and-hybrid-networking.md)
+    - [CloudFront: Content Delivery & Edge Caching](cloud/aws/networking/cloudfront-cdn.md)
+    - [Caching Layers & Global Accelerator](cloud/aws/networking/caching-layers-and-global-accelerator.md)
+- **Compute & Scaling**
+    - [EC2, AMIs & Launch Templates](cloud/aws/compute/compute-and-scaling.md)
+    - [EC2 Instance Families, Purchasing Options & Placement Groups](cloud/aws/compute/ec2-instance-types-and-purchasing-options.md)
+    - [Auto Scaling Groups & Scaling Policies](cloud/aws/compute/auto-scaling-groups.md)
+    - [Load Balancing & DNS](cloud/aws/compute/load-balancing-and-dns.md) — includes ALB, NLB & Gateway Load Balancer
+    - [AWS WorkSpaces](cloud/aws/compute/aws-workspaces-desktop-as-a-service.md) — Desktop-as-a-Service: bundles, running mode, directories
+- **Databases**
+    - [RDS Operations](cloud/aws/databases/databases-rds-operations.md)
+    - [Aurora & RDS Proxy](cloud/aws/databases/aurora-and-rds-proxy.md)
+    - [DynamoDB & ElastiCache](cloud/aws/databases/dynamodb-and-elasticache.md)
+- **Storage**
+    - [EBS, EFS & S3 Fundamentals](cloud/aws/storage/storage-block-file-object-ebs-efs-s3.md) — why each exists, pros and cons, how to choose
+    - [S3, Secrets & Observability](cloud/aws/storage/storage-and-observability.md) — includes CloudWatch vs. Prometheus/Grafana/Nagios
+    - [EBS, EFS, FSx & Data Transfer](cloud/aws/storage/storage-options-ebs-efs-fsx.md)
+- **Containers & Serverless**
+    - [Container Orchestration: ECS & EKS](cloud/aws/containers-and-serverless/container-orchestration-ecs-eks.md)
+    - [Serverless & Managed Compute](cloud/aws/containers-and-serverless/serverless-and-managed-compute.md) — Lambda limits, Elastic Beanstalk, AWS Batch, Step Functions
+- **Integration & Analytics**
+    - [Messaging & Event-Driven Services](cloud/aws/integration-and-analytics/messaging-and-event-driven-services.md) — SQS, SNS, EventBridge, Kinesis, Amazon MQ
+    - [Data Analytics: Glue, Lake Formation & EMR](cloud/aws/integration-and-analytics/data-analytics-glue-lake-formation-emr.md)
+- **AI & ML Services**
+    - [AI & ML Services](cloud/aws/ai-and-ml/aws-ai-ml-services.md) — Bedrock vs SageMaker AI, Transcribe, Polly, Translate, Comprehend, Textract, Lex, Rekognition, Personalize
+- **Operations & Cost**
+    - [CloudFormation (IaC)](cloud/aws/operations-and-cost/cloudformation-infrastructure-as-code.md) — stacks, change sets, rollback, drift, StackSets, CDK/SAM, vs Terraform
+    - [Cost Management: Cost Explorer, CUR & Data Transfer](cloud/aws/operations-and-cost/cost-management-tools.md)
+    - [Support Plans & Startup Programs](cloud/aws/operations-and-cost/support-plans-and-startup-programs.md) — Basic to Unified Operations, Trusted Advisor, Activate, Free Tier, IQ, AMS
+    - [Disaster Recovery Strategies & AWS Backup](cloud/aws/operations-and-cost/disaster-recovery-strategies.md) — Backup & Restore, Pilot Light, Warm Standby, Multi-Site Active/Active
+- **Exam Prep (SAA-C03)**
+    - [How to Learn & Remember](cloud/aws/exam-prep/how-to-learn-and-remember.md) — study method for every AWS topic: recall, spacing, contrasts, memory aids
+    - [SAA-C03 Exam Prep: Domain Review Index](cloud/aws/exam-prep/saa-c03-exam-prep-index.md)
+    - [SAA-C03 Practice Quiz](cloud/aws/exam-prep/saa-c03-practice-quiz.md)
+    - [Mock Exams (Interactive)](cloud/aws/exam-prep/saa-c03-mock-exams.md) — three timed 65-question SAA-C03 exams with scoring, flagging and explanations
+
+### DevOps
+
+Delivery practice and tooling — Linux, Docker, Kubernetes, GitOps,
+Terraform, CI/CD and Ansible — with a real Terraform codebase and a
+real Jenkins pipeline deploying a real application, mistakes and fixes
+kept in as teaching material.
 
 - **DevOps Foundations**
-    - [DevOps Principles & Delivery](cloud-devops/foundations/devops-principles-and-delivery.md) —
+    - [DevOps Principles & Delivery](devops/foundations/devops-principles-and-delivery.md) —
       The Three Ways, DORA metrics, SLOs/error budgets, deployment strategies
-    - [Linux Fundamentals for DevOps](cloud-devops/foundations/linux-fundamentals-for-devops.md) —
+    - [Linux Fundamentals for DevOps](devops/foundations/linux-fundamentals-for-devops.md) —
       processes/signals, systemd, disk/filesystem and networking troubleshooting
 - **Docker**
-    - [Production Container Images](cloud-devops/docker/docker-production-images.md) — what a container is, multi-stage builds, non-root, health checks, tagging, ECR scanning
-    - [Architecture & Runtimes](cloud-devops/docker/docker-architecture-and-runtimes.md) — dockerd, containerd, runc, the OCI, live-restore
-    - [Images, Layers & BuildKit](cloud-devops/docker/images-layers-and-buildkit.md) — image anatomy, digests, build cache, cache/secret mounts, multi-platform builds
-    - [Networking](cloud-devops/docker/docker-networking.md) — bridges, veth, port publishing, container DNS
-    - [Compose in Depth](cloud-devops/docker/docker-compose-in-depth.md) — startup order, profiles, overrides, watch, limits of Compose
-    - [Security Hardening](cloud-devops/docker/container-security-hardening.md) — capabilities, seccomp, rootless, secrets, supply chain
-    - [Troubleshooting & Debugging](cloud-devops/docker/troubleshooting-and-debugging-containers.md) — exit codes, PID 1 and signals, debug containers, disk and logs
-- **AWS**
-    - **Security & Governance**
-        - [AWS Accounts & IAM](cloud-devops/aws/security-and-governance/aws-accounts-and-iam.md)
-        - [Encryption, Secrets & Identity Federation](cloud-devops/aws/security-and-governance/kms-secrets-and-cognito.md)
-        - [AWS Organizations & Control Tower](cloud-devops/aws/security-and-governance/aws-organizations-and-control-tower.md)
-        - [Security & Compliance Services](cloud-devops/aws/security-and-governance/aws-security-and-compliance-services.md)
-        - [AWS Systems Manager](cloud-devops/aws/security-and-governance/aws-systems-manager.md)
-    - **Networking & Edge**
-        - [VPC & Subnet Design](cloud-devops/aws/networking/aws-networking-vpc.md)
-        - [Security Groups, Gateways & Flow Logs](cloud-devops/aws/networking/vpc-security-groups-and-flow-logs.md)
-        - [VPC Connectivity & Hybrid Networking](cloud-devops/aws/networking/vpc-connectivity-and-hybrid-networking.md)
-        - [CloudFront: Content Delivery & Edge Caching](cloud-devops/aws/networking/cloudfront-cdn.md)
-        - [Caching Layers & Global Accelerator](cloud-devops/aws/networking/caching-layers-and-global-accelerator.md)
-    - **Compute & Scaling**
-        - [EC2, AMIs & Launch Templates](cloud-devops/aws/compute/compute-and-scaling.md)
-        - [EC2 Instance Families, Purchasing Options & Placement Groups](cloud-devops/aws/compute/ec2-instance-types-and-purchasing-options.md)
-        - [Auto Scaling Groups & Scaling Policies](cloud-devops/aws/compute/auto-scaling-groups.md)
-        - [Load Balancing & DNS](cloud-devops/aws/compute/load-balancing-and-dns.md) — includes ALB, NLB & Gateway Load Balancer
-        - [AWS WorkSpaces](cloud-devops/aws/compute/aws-workspaces-desktop-as-a-service.md) — Desktop-as-a-Service: bundles, running mode, directories
-    - **Databases**
-        - [RDS Operations](cloud-devops/aws/databases/databases-rds-operations.md)
-        - [Aurora & RDS Proxy](cloud-devops/aws/databases/aurora-and-rds-proxy.md)
-        - [DynamoDB & ElastiCache](cloud-devops/aws/databases/dynamodb-and-elasticache.md)
-    - **Storage**
-        - [EBS, EFS & S3 Fundamentals](cloud-devops/aws/storage/storage-block-file-object-ebs-efs-s3.md) — why each exists, pros and cons, how to choose
-        - [S3, Secrets & Observability](cloud-devops/aws/storage/storage-and-observability.md) — includes CloudWatch vs. Prometheus/Grafana/Nagios
-        - [EBS, EFS, FSx & Data Transfer](cloud-devops/aws/storage/storage-options-ebs-efs-fsx.md)
-    - **Containers & Serverless**
-        - [Container Orchestration: ECS & EKS](cloud-devops/aws/containers-and-serverless/container-orchestration-ecs-eks.md)
-        - [Serverless & Managed Compute](cloud-devops/aws/containers-and-serverless/serverless-and-managed-compute.md) — Lambda limits, Elastic Beanstalk, AWS Batch, Step Functions
-    - **Integration & Analytics**
-        - [Messaging & Event-Driven Services](cloud-devops/aws/integration-and-analytics/messaging-and-event-driven-services.md) — SQS, SNS, EventBridge, Kinesis, Amazon MQ
-        - [Data Analytics: Glue, Lake Formation & EMR](cloud-devops/aws/integration-and-analytics/data-analytics-glue-lake-formation-emr.md)
-    - **AI & ML Services**
-        - [AI & ML Services](cloud-devops/aws/ai-and-ml/aws-ai-ml-services.md) — Bedrock vs SageMaker AI, Transcribe, Polly, Translate, Comprehend, Textract, Lex, Rekognition, Personalize
-    - **Operations & Cost**
-        - [CloudFormation (IaC)](cloud-devops/aws/operations-and-cost/cloudformation-infrastructure-as-code.md) — stacks, change sets, rollback, drift, StackSets, CDK/SAM, vs Terraform
-        - [Cost Management: Cost Explorer, CUR & Data Transfer](cloud-devops/aws/operations-and-cost/cost-management-tools.md)
-        - [Disaster Recovery Strategies & AWS Backup](cloud-devops/aws/operations-and-cost/disaster-recovery-strategies.md) — Backup & Restore, Pilot Light, Warm Standby, Multi-Site Active/Active
-    - **Exam Prep (SAA-C03)**
-        - [How to Learn & Remember](cloud-devops/aws/exam-prep/how-to-learn-and-remember.md) — study method for every AWS topic: recall, spacing, contrasts, memory aids
-        - [SAA-C03 Exam Prep: Domain Review Index](cloud-devops/aws/exam-prep/saa-c03-exam-prep-index.md)
-        - [SAA-C03 Practice Quiz](cloud-devops/aws/exam-prep/saa-c03-practice-quiz.md)
-        - [Mock Exams (Interactive)](cloud-devops/aws/exam-prep/saa-c03-mock-exams.md) — three timed 65-question SAA-C03 exams with scoring, flagging and explanations
+    - [Production Container Images](devops/docker/docker-production-images.md) — what a container is, multi-stage builds, non-root, health checks, tagging, ECR scanning
+    - [Architecture & Runtimes](devops/docker/docker-architecture-and-runtimes.md) — dockerd, containerd, runc, the OCI, live-restore
+    - [Images, Layers & BuildKit](devops/docker/images-layers-and-buildkit.md) — image anatomy, digests, build cache, cache/secret mounts, multi-platform builds
+    - [Networking](devops/docker/docker-networking.md) — bridges, veth, port publishing, container DNS
+    - [Compose in Depth](devops/docker/docker-compose-in-depth.md) — startup order, profiles, overrides, watch, limits of Compose
+    - [Security Hardening](devops/docker/container-security-hardening.md) — capabilities, seccomp, rootless, secrets, supply chain
+    - [Troubleshooting & Debugging](devops/docker/troubleshooting-and-debugging-containers.md) — exit codes, PID 1 and signals, debug containers, disk and logs
 - **Kubernetes**
-    - [Architecture & Control Plane](cloud-devops/kubernetes/kubernetes-architecture.md) — control plane, nodes, etcd, the reconciliation loop
-    - [Workloads & Probes](cloud-devops/kubernetes/kubernetes-workloads-and-probes.md) — Pods, Deployments, StatefulSets, Jobs, probes, graceful shutdown
-    - [Services, Ingress & DNS](cloud-devops/kubernetes/kubernetes-services-ingress-and-dns.md) — Services, kube-proxy, CoreDNS, Ingress and Gateway API, NetworkPolicy
-    - [Config, Secrets & Storage](cloud-devops/kubernetes/kubernetes-config-and-storage.md) — ConfigMaps, Secrets, PV/PVC/StorageClass, CSI
-    - [Helm](cloud-devops/kubernetes/helm-packaging-kubernetes-apps.md) —
+    - [Architecture & Control Plane](devops/kubernetes/kubernetes-architecture.md) — control plane, nodes, etcd, the reconciliation loop
+    - [Workloads & Probes](devops/kubernetes/kubernetes-workloads-and-probes.md) — Pods, Deployments, StatefulSets, Jobs, probes, graceful shutdown
+    - [Services, Ingress & DNS](devops/kubernetes/kubernetes-services-ingress-and-dns.md) — Services, kube-proxy, CoreDNS, Ingress and Gateway API, NetworkPolicy
+    - [Config, Secrets & Storage](devops/kubernetes/kubernetes-config-and-storage.md) — ConfigMaps, Secrets, PV/PVC/StorageClass, CSI
+    - [Helm](devops/kubernetes/helm-packaging-kubernetes-apps.md) —
       charts, releases, rollback, chart repositories
-    - [Scheduling & Autoscaling](cloud-devops/kubernetes/kubernetes-scheduling-and-autoscaling.md) — requests and limits, taints, affinity, PDBs, HPA, Karpenter
-    - [Security & RBAC](cloud-devops/kubernetes/kubernetes-security-rbac-and-policies.md) — API request pipeline, RBAC, Pod Security, admission policy
-    - [Troubleshooting](cloud-devops/kubernetes/troubleshooting-kubernetes.md) — Pod states, events, kubectl debug, node problems, upgrades
+    - [Scheduling & Autoscaling](devops/kubernetes/kubernetes-scheduling-and-autoscaling.md) — requests and limits, taints, affinity, PDBs, HPA, Karpenter
+    - [Security & RBAC](devops/kubernetes/kubernetes-security-rbac-and-policies.md) — API request pipeline, RBAC, Pod Security, admission policy
+    - [Troubleshooting](devops/kubernetes/troubleshooting-kubernetes.md) — Pod states, events, kubectl debug, node problems, upgrades
 - **GitOps**
-    - [GitOps Fundamentals](cloud-devops/gitops/gitops-fundamentals.md) —
+    - [GitOps Fundamentals](devops/gitops/gitops-fundamentals.md) —
       pull-based deployment, secrets handling, promotion workflows
-    - [ArgoCD In Depth](cloud-devops/gitops/argocd-in-depth.md) —
+    - [ArgoCD In Depth](devops/gitops/argocd-in-depth.md) —
       architecture, the Application resource, sync waves/hooks,
       ApplicationSets, projects/RBAC, image updater
-    - [Flux In Depth](cloud-devops/gitops/flux-in-depth.md) —
+    - [Flux In Depth](devops/gitops/flux-in-depth.md) —
       the GitOps Toolkit, Kustomization & HelmRelease, image
       automation, multi-tenancy, bootstrap
 - **Terraform (IaC)**
-    - [Terraform Fundamentals](cloud-devops/terraform/terraform-fundamentals.md)
-    - [Iteration, Modules & Advanced HCL](cloud-devops/terraform/terraform-modules-and-advanced-hcl.md)
-    - [State, Environments & Regions](cloud-devops/terraform/terraform-state-environments-and-regions.md)
-    - [Building a Platform in Code](cloud-devops/terraform/terraform-building-a-platform.md)
-    - [EKS, Worked Examples & Lambda](cloud-devops/terraform/terraform-eks-and-lambda.md)
-    - [Operating Terraform in Production](cloud-devops/terraform/terraform-operating-in-production.md)
+    - [Terraform Fundamentals](devops/terraform/terraform-fundamentals.md)
+    - [Iteration, Modules & Advanced HCL](devops/terraform/terraform-modules-and-advanced-hcl.md)
+    - [State, Environments & Regions](devops/terraform/terraform-state-environments-and-regions.md)
+    - [Building a Platform in Code](devops/terraform/terraform-building-a-platform.md)
+    - [EKS, Worked Examples & Lambda](devops/terraform/terraform-eks-and-lambda.md)
+    - [Operating Terraform in Production](devops/terraform/terraform-operating-in-production.md)
 - **CI/CD & Jenkins**
-    - [Jenkins: Setup & Pipeline Configuration](cloud-devops/ci-cd/jenkins-setup-and-pipeline-configuration.md)
-    - [Jenkins: Production Deployment Pipelines](cloud-devops/ci-cd/jenkins-production-deployment-pipelines.md)
-    - [Jenkins: Security, Hardening & Production Patterns](cloud-devops/ci-cd/jenkins-security-hardening-and-production-patterns.md)
-    - [GitLab CI/CD](cloud-devops/ci-cd/gitlab-ci.md)
-    - [CI/CD & Progressive Delivery](cloud-devops/ci-cd/cicd-and-progressive-delivery.md) — includes diagnosing a green pipeline with a broken production deploy
+    - [Jenkins: Setup & Pipeline Configuration](devops/ci-cd/jenkins-setup-and-pipeline-configuration.md)
+    - [Jenkins: Production Deployment Pipelines](devops/ci-cd/jenkins-production-deployment-pipelines.md)
+    - [Jenkins: Security, Hardening & Production Patterns](devops/ci-cd/jenkins-security-hardening-and-production-patterns.md)
+    - [GitLab CI/CD](devops/ci-cd/gitlab-ci.md)
+    - [CI/CD & Progressive Delivery](devops/ci-cd/cicd-and-progressive-delivery.md) — includes diagnosing a green pipeline with a broken production deploy
 - **Ansible (Configuration Management)**
-    - [Ansible Fundamentals](cloud-devops/ansible/ansible-fundamentals.md)
-    - [Handlers, Templates, Roles & Vault](cloud-devops/ansible/ansible-handlers-templates-roles-vault.md)
-    - [Collections, Execution Environments & Automation Platform](cloud-devops/ansible/ansible-collections-and-automation-platform.md)
+    - [Ansible Fundamentals](devops/ansible/ansible-fundamentals.md)
+    - [Handlers, Templates, Roles & Vault](devops/ansible/ansible-handlers-templates-roles-vault.md)
+    - [Collections, Execution Environments & Automation Platform](devops/ansible/ansible-collections-and-automation-platform.md)
 
 ### AI & LLM
 

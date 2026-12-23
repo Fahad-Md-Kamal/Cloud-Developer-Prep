@@ -15,12 +15,13 @@ same way regardless of session.
   Computer Science Fundamentals (first: computer and networking basics
   before depth), Frontend, Python, Rust, Backend, Architecture,
   Microservices & Distributed Systems, Software Testing, Cyber Security,
-  Database, Data Engineering, Cloud & DevOps, AI & LLM, Machine Learning, Algorithms,
+  Database, Data Engineering, Cloud (AWS), DevOps, AI & LLM, Machine Learning, Algorithms,
   Interview Prep.
 - **Promote a nested group to its own top-level domain** (or fold one
   into a better-fitting parent) when its scale or scope outgrows its
   current home — precedent: Machine Learning (ex-AI & LLM),
   Microservices & Distributed Systems (ex-Backend, via Architecture),
+  Cloud (AWS) (split from the old Cloud & DevOps, which kept DevOps),
   Python itself (ex-Backend). Trigger: a nested group is bigger than
   several existing top-level domains, or its content no longer matches
   the domain it's nested under.
@@ -220,7 +221,7 @@ Applies to new site content and chat answers alike.
   `??? question` scenario items. Terms the paste names in passing (a
   service, feature or concept) that have no real section on the site
   get a short explainer subsection where they fit. The study method itself lives on
-  `cloud-devops/aws/exam-prep/how-to-learn-and-remember.md`.
+  `cloud/aws/exam-prep/how-to-learn-and-remember.md`.
 - **Keep it name-agnostic** — this repo is meant to eventually go
   public. New content uses generic placeholders (`demo`, `example.com`,
   "a legal-tech startup," "a Senior Python Developer JD") — never the

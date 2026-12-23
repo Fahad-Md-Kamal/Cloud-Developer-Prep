@@ -101,7 +101,7 @@ inside TLS.**
   [Cryptography Fundamentals](../../security/cryptography-fundamentals.md).
 - **Where TLS sits:** between TCP and HTTP. It is why "TLS termination" is a
   job for load balancers and gateways: they decrypt at the edge. See
-  [TLS Termination with ACM](../../cloud-devops/aws/compute/load-balancing-and-dns.md#tls-termination-with-acm)
+  [TLS Termination with ACM](../../cloud/aws/compute/load-balancing-and-dns.md#tls-termination-with-acm)
   and [API Gateway Request Lifecycle](../../distributed-systems/api-gateway-request-lifecycle-and-patterns.md#3-walk-me-through-what-happens-to-a-request-inside-an-api-gateway).
 - **Versions:** use TLS 1.2 or 1.3. SSL and TLS 1.0/1.1 are obsolete and
   insecure. People still say "SSL certificate", but it is TLS.

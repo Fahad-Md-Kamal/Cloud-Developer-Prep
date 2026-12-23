@@ -7,7 +7,7 @@ title: "Network Security Fundamentals"
 !!! tip "New to networking?"
     This page assumes the basics. Start with [Network Layers](../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md), [IP, Routing & NAT](../computer-science/networking-fundamentals/ip-addressing-routing-and-nat.md), [DNS Fundamentals](../computer-science/networking-fundamentals/dns-fundamentals.md) in [Networking Fundamentals](../computer-science/networking-fundamentals/network-layers-osi-and-tcp-ip.md).
 
-[VPC Connectivity & Hybrid Networking](../cloud-devops/aws/networking/vpc-connectivity-and-hybrid-networking.md)
+[VPC Connectivity & Hybrid Networking](../cloud/aws/networking/vpc-connectivity-and-hybrid-networking.md)
 already covers Site-to-Site VPN and Direct Connect from AWS's specific
 service angle. This page covers the vendor-agnostic mechanisms
 underneath network security generally — how a firewall actually decides
@@ -83,7 +83,7 @@ security in mind.
   believe it — redirecting their traffic through the attacker, a classic
   **man-in-the-middle** setup.
 - **DNS spoofing / cache poisoning** — see
-  [How DNS Resolution Actually Works](../cloud-devops/aws/compute/load-balancing-and-dns.md#how-dns-resolution-actually-works)
+  [How DNS Resolution Actually Works](../cloud/aws/compute/load-balancing-and-dns.md#how-dns-resolution-actually-works)
   for the legitimate resolution chain this attack corrupts. An attacker
   injects a forged DNS response (or poisons a resolver's cache) mapping
   a legitimate domain name to an attacker-controlled IP — a victim

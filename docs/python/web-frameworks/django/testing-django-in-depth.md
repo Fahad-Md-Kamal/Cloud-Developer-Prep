@@ -24,7 +24,7 @@ and runs each test so it leaves no trace.
 - **Same database engine as production.** Testing on SQLite while running
   PostgreSQL hides bugs (JSON fields, locking, constraints, case
   sensitivity). Run PostgreSQL in CI, for example as a container. See
-  [Compose in Depth](../../../cloud-devops/docker/docker-compose-in-depth.md).
+  [Compose in Depth](../../../devops/docker/docker-compose-in-depth.md).
 - **Settings:** tests use their own settings module (fast password
   hasher, in-memory cache, eager tasks).
 

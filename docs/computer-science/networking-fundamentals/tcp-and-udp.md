@@ -119,7 +119,7 @@ acknowledgements keep it reliable. A close exchange ends it.
       are dominated by round trips, not bandwidth.
     - A *distance* (latency) problem cannot be fixed by buying bandwidth.
       That is why CDNs put content near users. See
-      [CloudFront](../../cloud-devops/aws/networking/cloudfront-cdn.md).
+      [CloudFront](../../cloud/aws/networking/cloudfront-cdn.md).
 - **Nagle's algorithm** batches tiny writes to save packets, at the cost of
   latency. Latency-sensitive programs set `TCP_NODELAY`.
 - **Head-of-line blocking:** TCP delivers in order, so one lost segment

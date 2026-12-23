@@ -112,7 +112,7 @@ def dashboard_stats(org_id):
 - **Browser and CDN caching** also matters: `Cache-Control` headers
   (`cache_control`, `never_cache`), and `ETag`/`Last-Modified` (the
   `condition` decorator) let clients skip downloading unchanged pages. See
-  [CloudFront](../../../cloud-devops/aws/networking/cloudfront-cdn.md).
+  [CloudFront](../../../cloud/aws/networking/cloudfront-cdn.md).
 - **Do not cache errors or secrets,** and do not cache before checking
   permissions.
 
@@ -141,8 +141,8 @@ expiring can overload the database.
 - **Cache keys:** keep them predictable, namespaced and versioned
   (`KEY_PREFIX`, `VERSION`). Treat anything in the cache as disposable:
   the app must still work if the cache is empty.
-- See [Caching Layers & Global Accelerator](../../../cloud-devops/aws/networking/caching-layers-and-global-accelerator.md)
-  and [DynamoDB & ElastiCache](../../../cloud-devops/aws/databases/dynamodb-and-elasticache.md).
+- See [Caching Layers & Global Accelerator](../../../cloud/aws/networking/caching-layers-and-global-accelerator.md)
+  and [DynamoDB & ElastiCache](../../../cloud/aws/databases/dynamodb-and-elasticache.md).
 
 ## 4. "When does async Django help, and when does it not?"
 
@@ -203,7 +203,7 @@ async def order_overview(request, order_id):
 | **Celery** | The long-standing standard. Retries, schedules (beat), many brokers. Heavier to operate |
 | **RQ / Huey / Dramatiq** | Simpler alternatives, often Redis only |
 | **Django Tasks framework (6.0)** | A built-in `@task` API to define and enqueue tasks. Does **not** run workers. Built-in backends are for development and testing, so production needs a third-party backend |
-| **Cloud queues** | SQS, with your own consumers. See [Messaging & Event-Driven Services](../../../cloud-devops/aws/integration-and-analytics/messaging-and-event-driven-services.md) |
+| **Cloud queues** | SQS, with your own consumers. See [Messaging & Event-Driven Services](../../../cloud/aws/integration-and-analytics/messaging-and-event-driven-services.md) |
 
 ```python
 # Sketch of the 6.0 style (check the docs for exact settings and backends)

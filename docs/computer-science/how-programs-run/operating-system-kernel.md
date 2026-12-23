@@ -355,13 +355,13 @@ MMU translates those to real RAM addresses using tables the kernel controls.
 - **Copy-on-write:** after `fork`, parent and child share pages marked
   read-only. The first write to a page copies just that page. That is how
   starting a process is cheap. The same idea appears in
-  [Union Filesystem: copy-on-write for containers](../../cloud-devops/docker/docker-production-images.md#union-filesystem-why-layers-actually-cache-and-why-a-deleted-secret-isnt-really-gone).
+  [Union Filesystem: copy-on-write for containers](../../devops/docker/docker-production-images.md#union-filesystem-why-layers-actually-cache-and-why-a-deleted-secret-isnt-really-gone).
 - **`mmap`:** map a file into memory, so reading memory reads the file. The
   kernel loads pages on demand.
 - **Out of memory:** when memory runs out and swap is no help, Linux's
   **OOM killer** picks a process and kills it. This is exactly what
   "OOMKilled" means in containers: a limit (a *cgroup*) triggered it. See
-  [cgroups](../../cloud-devops/docker/docker-production-images.md#cgroups-how-much-the-process-is-allowed-to-use).
+  [cgroups](../../devops/docker/docker-production-images.md#cgroups-how-much-the-process-is-allowed-to-use).
 - **Why it matters to you:** memory use of a Python process is virtual
   first. See [Memory model](../../python/language-fundamentals/python-internals-and-advanced-oop.md).
 
@@ -504,19 +504,19 @@ their own.
 - **Container:** an ordinary process with a restricted view of the system
   (namespaces) and resource limits (cgroups), both features of the same
   kernel. It starts in milliseconds because nothing boots. See
-  [What a Container Actually Is](../../cloud-devops/docker/docker-production-images.md#what-a-container-actually-is)
-  and [Docker Architecture & Runtimes](../../cloud-devops/docker/docker-architecture-and-runtimes.md).
+  [What a Container Actually Is](../../devops/docker/docker-production-images.md#what-a-container-actually-is)
+  and [Docker Architecture & Runtimes](../../devops/docker/docker-architecture-and-runtimes.md).
 - **Virtual machine (VM):** a hypervisor pretends to be hardware, and each VM
   boots its own full kernel. Stronger isolation, heavier, slower to start.
   This is the EC2 model. See
-  [EC2, AMIs & Launch Templates](../../cloud-devops/aws/compute/compute-and-scaling.md).
+  [EC2, AMIs & Launch Templates](../../cloud/aws/compute/compute-and-scaling.md).
 - **Security consequence:** because containers share one kernel, a kernel
   bug can let a process escape. Cloud services therefore often wrap
   containers in microVMs (AWS Fargate does). See
-  [Container Security Hardening](../../cloud-devops/docker/container-security-hardening.md).
+  [Container Security Hardening](../../devops/docker/container-security-hardening.md).
 - **Linux fundamentals for operators:** processes, signals, services, disks
   and permissions in practice are in
-  [Linux Fundamentals for DevOps](../../cloud-devops/foundations/linux-fundamentals-for-devops.md).
+  [Linux Fundamentals for DevOps](../../devops/foundations/linux-fundamentals-for-devops.md).
 
 ## 9. Interview Questions You're Likely to Get Asked
 

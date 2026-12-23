@@ -202,7 +202,7 @@ class is defined. They are evaluated lazily, when something asks.
 - **Upgrade in steps,** one minor version at a time, rather than jumping
   several.
 - **Containers:** change the base image tag, rebuild, run the suite. See
-  [Production Container Images](../../cloud-devops/docker/docker-production-images.md).
+  [Production Container Images](../../devops/docker/docker-production-images.md).
 - **Do not adopt free-threading by accident.** It is a separate build.
   Test your whole dependency set on it before relying on it.
 - **AI-assisted code:** assistants trained before a release know little

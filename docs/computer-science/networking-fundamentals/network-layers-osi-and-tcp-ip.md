@@ -164,16 +164,16 @@ what information it can see.
   reading the content. It is very fast. An **L7** load balancer reads the
   request and can route by path or header, terminate TLS, and rewrite
   things, at a higher cost. See
-  [Load Balancing & DNS](../../cloud-devops/aws/compute/load-balancing-and-dns.md)
+  [Load Balancing & DNS](../../cloud/aws/compute/load-balancing-and-dns.md)
   and [API Gateway Request Lifecycle](../../distributed-systems/api-gateway-request-lifecycle-and-patterns.md#2-what-is-the-difference-between-north-south-and-east-west-traffic-and-which-tool-handles-each).
 - **A firewall's power depends on its layer:** it cannot block "this URL"
   at L4 because it never sees URLs. See
   [Network Security Fundamentals](../../security/network-security-fundamentals.md)
-  and [Security Groups, Gateways & Flow Logs](../../cloud-devops/aws/networking/vpc-security-groups-and-flow-logs.md).
+  and [Security Groups, Gateways & Flow Logs](../../cloud/aws/networking/vpc-security-groups-and-flow-logs.md).
 - **Containers and clusters reuse the same layers:** a Docker bridge is L2,
   a Kubernetes Service is L4, an Ingress is L7. See
-  [Docker Networking](../../cloud-devops/docker/docker-networking.md) and
-  [Kubernetes Services, Ingress & DNS](../../cloud-devops/kubernetes/kubernetes-services-ingress-and-dns.md).
+  [Docker Networking](../../devops/docker/docker-networking.md) and
+  [Kubernetes Services, Ingress & DNS](../../devops/kubernetes/kubernetes-services-ingress-and-dns.md).
 
 ## 5. "How do I use the layers to troubleshoot?"
 
@@ -193,7 +193,7 @@ problem.
 - **`ping` works but the website does not:** the port is blocked (L4), or
   the app is down (L7). Check the security group or firewall, then the app.
 - **Cloud networking works the same way,** just with managed parts. See
-  [VPC & Subnet Design](../../cloud-devops/aws/networking/aws-networking-vpc.md).
+  [VPC & Subnet Design](../../cloud/aws/networking/aws-networking-vpc.md).
 
 ## 6. Interview Questions You're Likely to Get Asked
 

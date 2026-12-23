@@ -36,7 +36,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "VPC Connectivity & Hybrid Networking",
-    "url": "cloud-devops/aws/networking/vpc-connectivity-and-hybrid-networking/"
+    "url": "cloud/aws/networking/vpc-connectivity-and-hybrid-networking/"
    },
    "note": ""
   },
@@ -71,7 +71,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "RDS Operations",
-    "url": "cloud-devops/aws/databases/databases-rds-operations/"
+    "url": "cloud/aws/databases/databases-rds-operations/"
    },
    "note": ""
   },
@@ -106,7 +106,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "KMS, Secrets Manager & Cognito",
-    "url": "cloud-devops/aws/security-and-governance/kms-secrets-and-cognito/"
+    "url": "cloud/aws/security-and-governance/kms-secrets-and-cognito/"
    },
    "note": ""
   },
@@ -173,7 +173,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "CloudFront CDN",
-    "url": "cloud-devops/aws/networking/cloudfront-cdn/"
+    "url": "cloud/aws/networking/cloudfront-cdn/"
    },
    "note": ""
   },
@@ -214,7 +214,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "CloudFront CDN",
-    "url": "cloud-devops/aws/networking/cloudfront-cdn/"
+    "url": "cloud/aws/networking/cloudfront-cdn/"
    },
    "note": ""
   },
@@ -249,7 +249,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Container Orchestration: ECS & EKS",
-    "url": "cloud-devops/aws/containers-and-serverless/container-orchestration-ecs-eks/"
+    "url": "cloud/aws/containers-and-serverless/container-orchestration-ecs-eks/"
    },
    "note": ""
   },
@@ -284,7 +284,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Data Analytics: Glue, Lake Formation & EMR",
-    "url": "cloud-devops/aws/integration-and-analytics/data-analytics-glue-lake-formation-emr/"
+    "url": "cloud/aws/integration-and-analytics/data-analytics-glue-lake-formation-emr/"
    },
    "note": ""
   },
@@ -319,7 +319,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Security & Compliance Services",
-    "url": "cloud-devops/aws/security-and-governance/aws-security-and-compliance-services/"
+    "url": "cloud/aws/security-and-governance/aws-security-and-compliance-services/"
    },
    "note": ""
   },
@@ -354,7 +354,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "AWS Systems Manager",
-    "url": "cloud-devops/aws/security-and-governance/aws-systems-manager/"
+    "url": "cloud/aws/security-and-governance/aws-systems-manager/"
    },
    "note": ""
   },
@@ -389,7 +389,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "AWS Systems Manager",
-    "url": "cloud-devops/aws/security-and-governance/aws-systems-manager/"
+    "url": "cloud/aws/security-and-governance/aws-systems-manager/"
    },
    "note": ""
   },
@@ -424,7 +424,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "KMS, Secrets Manager & Cognito",
-    "url": "cloud-devops/aws/security-and-governance/kms-secrets-and-cognito/"
+    "url": "cloud/aws/security-and-governance/kms-secrets-and-cognito/"
    },
    "note": ""
   },
@@ -491,7 +491,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Security & Compliance Services",
-    "url": "cloud-devops/aws/security-and-governance/aws-security-and-compliance-services/"
+    "url": "cloud/aws/security-and-governance/aws-security-and-compliance-services/"
    },
    "note": ""
   },
@@ -526,7 +526,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "KMS, Secrets Manager & Cognito",
-    "url": "cloud-devops/aws/security-and-governance/kms-secrets-and-cognito/"
+    "url": "cloud/aws/security-and-governance/kms-secrets-and-cognito/"
    },
    "note": ""
   },
@@ -567,7 +567,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "AWS Organizations & Control Tower",
-    "url": "cloud-devops/aws/security-and-governance/aws-organizations-and-control-tower/"
+    "url": "cloud/aws/security-and-governance/aws-organizations-and-control-tower/"
    },
    "note": ""
   },
@@ -602,7 +602,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Container Orchestration: ECS & EKS",
-    "url": "cloud-devops/aws/containers-and-serverless/container-orchestration-ecs-eks/"
+    "url": "cloud/aws/containers-and-serverless/container-orchestration-ecs-eks/"
    },
    "note": ""
   },
@@ -637,7 +637,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "VPC Security Groups & Flow Logs",
-    "url": "cloud-devops/aws/networking/vpc-security-groups-and-flow-logs/"
+    "url": "cloud/aws/networking/vpc-security-groups-and-flow-logs/"
    },
    "note": ""
   },
@@ -672,7 +672,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Aurora & RDS Proxy",
-    "url": "cloud-devops/aws/databases/aurora-and-rds-proxy/"
+    "url": "cloud/aws/databases/aurora-and-rds-proxy/"
    },
    "note": ""
   },
@@ -707,7 +707,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "AWS Organizations & Control Tower",
-    "url": "cloud-devops/aws/security-and-governance/aws-organizations-and-control-tower/"
+    "url": "cloud/aws/security-and-governance/aws-organizations-and-control-tower/"
    },
    "note": ""
   },
@@ -742,7 +742,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Disaster Recovery Strategies",
-    "url": "cloud-devops/aws/operations-and-cost/disaster-recovery-strategies/"
+    "url": "cloud/aws/operations-and-cost/disaster-recovery-strategies/"
    },
    "note": ""
   },
@@ -777,7 +777,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Disaster Recovery Strategies",
-    "url": "cloud-devops/aws/operations-and-cost/disaster-recovery-strategies/"
+    "url": "cloud/aws/operations-and-cost/disaster-recovery-strategies/"
    },
    "note": ""
   },
@@ -812,7 +812,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Load Balancing & DNS",
-    "url": "cloud-devops/aws/compute/load-balancing-and-dns/"
+    "url": "cloud/aws/compute/load-balancing-and-dns/"
    },
    "note": ""
   },
@@ -847,7 +847,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Load Balancing & DNS",
-    "url": "cloud-devops/aws/compute/load-balancing-and-dns/"
+    "url": "cloud/aws/compute/load-balancing-and-dns/"
    },
    "note": ""
   },
@@ -882,7 +882,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Load Balancing & DNS",
-    "url": "cloud-devops/aws/compute/load-balancing-and-dns/"
+    "url": "cloud/aws/compute/load-balancing-and-dns/"
    },
    "note": ""
   },
@@ -917,7 +917,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Load Balancing & DNS",
-    "url": "cloud-devops/aws/compute/load-balancing-and-dns/"
+    "url": "cloud/aws/compute/load-balancing-and-dns/"
    },
    "note": ""
   },
@@ -952,7 +952,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Load Balancing & DNS",
-    "url": "cloud-devops/aws/compute/load-balancing-and-dns/"
+    "url": "cloud/aws/compute/load-balancing-and-dns/"
    },
    "note": ""
   },
@@ -993,7 +993,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Auto Scaling Groups",
-    "url": "cloud-devops/aws/compute/auto-scaling-groups/"
+    "url": "cloud/aws/compute/auto-scaling-groups/"
    },
    "note": ""
   },
@@ -1028,7 +1028,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Aurora & RDS Proxy",
-    "url": "cloud-devops/aws/databases/aurora-and-rds-proxy/"
+    "url": "cloud/aws/databases/aurora-and-rds-proxy/"
    },
    "note": ""
   },
@@ -1063,7 +1063,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "DynamoDB & ElastiCache",
-    "url": "cloud-devops/aws/databases/dynamodb-and-elasticache/"
+    "url": "cloud/aws/databases/dynamodb-and-elasticache/"
    },
    "note": ""
   },
@@ -1098,7 +1098,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Block, File & Object Storage",
-    "url": "cloud-devops/aws/storage/storage-block-file-object-ebs-efs-s3/"
+    "url": "cloud/aws/storage/storage-block-file-object-ebs-efs-s3/"
    },
    "note": ""
   },
@@ -1133,7 +1133,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Disaster Recovery Strategies",
-    "url": "cloud-devops/aws/operations-and-cost/disaster-recovery-strategies/"
+    "url": "cloud/aws/operations-and-cost/disaster-recovery-strategies/"
    },
    "note": ""
   },
@@ -1232,7 +1232,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Auto Scaling Groups",
-    "url": "cloud-devops/aws/compute/auto-scaling-groups/"
+    "url": "cloud/aws/compute/auto-scaling-groups/"
    },
    "note": ""
   },
@@ -1267,7 +1267,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Serverless & Managed Compute",
-    "url": "cloud-devops/aws/containers-and-serverless/serverless-and-managed-compute/"
+    "url": "cloud/aws/containers-and-serverless/serverless-and-managed-compute/"
    },
    "note": ""
   },
@@ -1302,7 +1302,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Aurora & RDS Proxy",
-    "url": "cloud-devops/aws/databases/aurora-and-rds-proxy/"
+    "url": "cloud/aws/databases/aurora-and-rds-proxy/"
    },
    "note": ""
   },
@@ -1337,7 +1337,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Caching Layers & Global Accelerator",
-    "url": "cloud-devops/aws/networking/caching-layers-and-global-accelerator/"
+    "url": "cloud/aws/networking/caching-layers-and-global-accelerator/"
    },
    "note": ""
   },
@@ -1372,7 +1372,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "CloudFront CDN",
-    "url": "cloud-devops/aws/networking/cloudfront-cdn/"
+    "url": "cloud/aws/networking/cloudfront-cdn/"
    },
    "note": ""
   },
@@ -1407,7 +1407,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Serverless & Managed Compute",
-    "url": "cloud-devops/aws/containers-and-serverless/serverless-and-managed-compute/"
+    "url": "cloud/aws/containers-and-serverless/serverless-and-managed-compute/"
    },
    "note": ""
   },
@@ -1442,7 +1442,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "DynamoDB & ElastiCache",
-    "url": "cloud-devops/aws/databases/dynamodb-and-elasticache/"
+    "url": "cloud/aws/databases/dynamodb-and-elasticache/"
    },
    "note": ""
   },
@@ -1477,7 +1477,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "DynamoDB & ElastiCache",
-    "url": "cloud-devops/aws/databases/dynamodb-and-elasticache/"
+    "url": "cloud/aws/databases/dynamodb-and-elasticache/"
    },
    "note": ""
   },
@@ -1512,7 +1512,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Storage Options: EBS, EFS & FSx",
-    "url": "cloud-devops/aws/storage/storage-options-ebs-efs-fsx/"
+    "url": "cloud/aws/storage/storage-options-ebs-efs-fsx/"
    },
    "note": ""
   },
@@ -1547,7 +1547,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Storage Options: EBS, EFS & FSx",
-    "url": "cloud-devops/aws/storage/storage-options-ebs-efs-fsx/"
+    "url": "cloud/aws/storage/storage-options-ebs-efs-fsx/"
    },
    "note": ""
   },
@@ -1588,7 +1588,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Storage Options: EBS, EFS & FSx",
-    "url": "cloud-devops/aws/storage/storage-options-ebs-efs-fsx/"
+    "url": "cloud/aws/storage/storage-options-ebs-efs-fsx/"
    },
    "note": ""
   },
@@ -1623,7 +1623,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Storage Options: EBS, EFS & FSx",
-    "url": "cloud-devops/aws/storage/storage-options-ebs-efs-fsx/"
+    "url": "cloud/aws/storage/storage-options-ebs-efs-fsx/"
    },
    "note": ""
   },
@@ -1658,7 +1658,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Storage Options: EBS, EFS & FSx",
-    "url": "cloud-devops/aws/storage/storage-options-ebs-efs-fsx/"
+    "url": "cloud/aws/storage/storage-options-ebs-efs-fsx/"
    },
    "note": ""
   },
@@ -1693,7 +1693,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Messaging & Event-Driven Services",
-    "url": "cloud-devops/aws/integration-and-analytics/messaging-and-event-driven-services/"
+    "url": "cloud/aws/integration-and-analytics/messaging-and-event-driven-services/"
    },
    "note": ""
   },
@@ -1728,7 +1728,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Messaging & Event-Driven Services",
-    "url": "cloud-devops/aws/integration-and-analytics/messaging-and-event-driven-services/"
+    "url": "cloud/aws/integration-and-analytics/messaging-and-event-driven-services/"
    },
    "note": ""
   },
@@ -1763,7 +1763,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Data Analytics: Glue, Lake Formation & EMR",
-    "url": "cloud-devops/aws/integration-and-analytics/data-analytics-glue-lake-formation-emr/"
+    "url": "cloud/aws/integration-and-analytics/data-analytics-glue-lake-formation-emr/"
    },
    "note": ""
   },
@@ -1798,7 +1798,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Data Analytics: Glue, Lake Formation & EMR",
-    "url": "cloud-devops/aws/integration-and-analytics/data-analytics-glue-lake-formation-emr/"
+    "url": "cloud/aws/integration-and-analytics/data-analytics-glue-lake-formation-emr/"
    },
    "note": ""
   },
@@ -1865,7 +1865,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Container Orchestration: ECS & EKS",
-    "url": "cloud-devops/aws/containers-and-serverless/container-orchestration-ecs-eks/"
+    "url": "cloud/aws/containers-and-serverless/container-orchestration-ecs-eks/"
    },
    "note": ""
   },
@@ -1900,7 +1900,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Cost Management Tools",
-    "url": "cloud-devops/aws/operations-and-cost/cost-management-tools/"
+    "url": "cloud/aws/operations-and-cost/cost-management-tools/"
    },
    "note": ""
   },
@@ -1935,7 +1935,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Cost Management Tools",
-    "url": "cloud-devops/aws/operations-and-cost/cost-management-tools/"
+    "url": "cloud/aws/operations-and-cost/cost-management-tools/"
    },
    "note": ""
   },
@@ -1970,7 +1970,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "EC2 Instance Types & Purchasing Options",
-    "url": "cloud-devops/aws/compute/ec2-instance-types-and-purchasing-options/"
+    "url": "cloud/aws/compute/ec2-instance-types-and-purchasing-options/"
    },
    "note": ""
   },
@@ -2069,7 +2069,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Storage Options: EBS, EFS & FSx",
-    "url": "cloud-devops/aws/storage/storage-options-ebs-efs-fsx/"
+    "url": "cloud/aws/storage/storage-options-ebs-efs-fsx/"
    },
    "note": ""
   },
@@ -2110,7 +2110,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Block, File & Object Storage",
-    "url": "cloud-devops/aws/storage/storage-block-file-object-ebs-efs-s3/"
+    "url": "cloud/aws/storage/storage-block-file-object-ebs-efs-s3/"
    },
    "note": ""
   },
@@ -2145,7 +2145,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "RDS Operations",
-    "url": "cloud-devops/aws/databases/databases-rds-operations/"
+    "url": "cloud/aws/databases/databases-rds-operations/"
    },
    "note": ""
   },
@@ -2180,7 +2180,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Block, File & Object Storage",
-    "url": "cloud-devops/aws/storage/storage-block-file-object-ebs-efs-s3/"
+    "url": "cloud/aws/storage/storage-block-file-object-ebs-efs-s3/"
    },
    "note": ""
   },
@@ -2215,7 +2215,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Cost Management Tools",
-    "url": "cloud-devops/aws/operations-and-cost/cost-management-tools/"
+    "url": "cloud/aws/operations-and-cost/cost-management-tools/"
    },
    "note": ""
   },
@@ -2250,7 +2250,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "Cost Management Tools",
-    "url": "cloud-devops/aws/operations-and-cost/cost-management-tools/"
+    "url": "cloud/aws/operations-and-cost/cost-management-tools/"
    },
    "note": ""
   },
@@ -2285,7 +2285,7 @@ window.EXAMS["saa-c03-mock-3"] = {
    ],
    "see": {
     "label": "EC2 Instance Types & Purchasing Options",
-    "url": "cloud-devops/aws/compute/ec2-instance-types-and-purchasing-options/"
+    "url": "cloud/aws/compute/ec2-instance-types-and-purchasing-options/"
    },
    "note": ""
   }

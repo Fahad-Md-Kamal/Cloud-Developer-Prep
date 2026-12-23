@@ -8,7 +8,7 @@ What an IP address is, how a packet crosses many networks to reach one
 machine, and why your laptop's address is not the one the internet sees.
 Builds on [Network Layers](network-layers-osi-and-tcp-ip.md) (the Internet
 layer). The bit-level subnet arithmetic is practiced in
-[VPC & Subnet Design](../../cloud-devops/aws/networking/aws-networking-vpc.md).
+[VPC & Subnet Design](../../cloud/aws/networking/aws-networking-vpc.md).
 Next: [TCP & UDP](tcp-and-udp.md).
 
 ## 1. "What is an IP address?"
@@ -25,7 +25,7 @@ packets can be delivered to it across networks.
   Inter-Domain Routing) suffix says where the split is: `192.168.1.0/24`
   means the first 24 bits name the network, leaving 8 bits (256 addresses)
   for hosts. The bit arithmetic is in
-  [The `/` number](../../cloud-devops/aws/networking/aws-networking-vpc.md#the-number-how-many-bits-are-locked).
+  [The `/` number](../../cloud/aws/networking/aws-networking-vpc.md#the-number-how-many-bits-are-locked).
 - **Special ranges to know:**
 
 | Range | Meaning |
@@ -121,7 +121,7 @@ passes the packet to the next router closer to it.
   such as path MTU discovery.
 - **Cloud route tables work the same way:** longest prefix match, with the
   default route pointing at an internet gateway or a NAT gateway. See
-  [Route Tables](../../cloud-devops/aws/networking/aws-networking-vpc.md#route-tables).
+  [Route Tables](../../cloud/aws/networking/aws-networking-vpc.md#route-tables).
 
 ## 3. "What is NAT, and why does my laptop not have a public address?"
 
@@ -151,12 +151,12 @@ through a router.
 - **The same idea is everywhere:**
     - **AWS NAT Gateway:** lets private subnets reach the internet but not
       be reached. See
-      [Subnet Types: Public vs Private](../../cloud-devops/aws/networking/aws-networking-vpc.md#subnet-types-public-vs-private).
+      [Subnet Types: Public vs Private](../../cloud/aws/networking/aws-networking-vpc.md#subnet-types-public-vs-private).
     - **Docker's published ports** and **Kubernetes Services** use NAT rules
       (DNAT, destination NAT). See
-      [Docker Networking](../../cloud-devops/docker/docker-networking.md)
+      [Docker Networking](../../devops/docker/docker-networking.md)
       and
-      [How a Service Actually Reaches a Pod](../../cloud-devops/aws/containers-and-serverless/container-orchestration-ecs-eks.md#how-a-service-actually-reaches-a-pod).
+      [How a Service Actually Reaches a Pod](../../cloud/aws/containers-and-serverless/container-orchestration-ecs-eks.md#how-a-service-actually-reaches-a-pod).
 - **Limits:** a NAT device has a finite number of ports to hand out, and a
   finite translation table. Very many connections to one destination can
   exhaust them ("port exhaustion"), causing intermittent timeouts.
@@ -178,10 +178,10 @@ to 65,535) finds the program on it.
 - **Binding to `0.0.0.0` vs `127.0.0.1`:** a server bound to `127.0.0.1`
   accepts only local connections. This is the cause of "works on the
   machine, not from outside", also seen in containers. See
-  [Why can I not reach my app](../../cloud-devops/docker/docker-networking.md#5-why-can-i-not-reach-my-app-even-though-the-container-is-running).
+  [Why can I not reach my app](../../devops/docker/docker-networking.md#5-why-can-i-not-reach-my-app-even-though-the-container-is-running).
 - **A firewall or security group rule** is usually "allow protocol X from
   address range Y to port Z". See
-  [Security Groups](../../cloud-devops/aws/networking/vpc-security-groups-and-flow-logs.md).
+  [Security Groups](../../cloud/aws/networking/vpc-security-groups-and-flow-logs.md).
 - **How the kernel hands data to the right program:** the kernel keeps a
   table of open sockets. See
   [The OS Kernel](../how-programs-run/operating-system-kernel.md).

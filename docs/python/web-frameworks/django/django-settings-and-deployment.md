@@ -27,8 +27,8 @@ secrets in Git.
   value is missing, so mistakes appear early.
 - **Secrets** come from a secrets manager or the platform, injected as
   environment variables or mounted files. See
-  [Encryption, Secrets & Identity Federation](../../../cloud-devops/aws/security-and-governance/kms-secrets-and-cognito.md)
-  and [Config & Storage (Kubernetes)](../../../cloud-devops/kubernetes/kubernetes-config-and-storage.md).
+  [Encryption, Secrets & Identity Federation](../../../cloud/aws/security-and-governance/kms-secrets-and-cognito.md)
+  and [Config & Storage (Kubernetes)](../../../devops/kubernetes/kubernetes-config-and-storage.md).
 - **The settings that bite most often:**
 
 | Setting | Why it matters |
@@ -118,7 +118,7 @@ running several workers, and a database behind them.
 - **Reverse proxy or load balancer** (nginx, ALB, ingress): ends TLS,
   buffers slow clients, spreads traffic, and serves static files.
   Behind it Django needs `SECURE_PROXY_SSL_HEADER` and a correct
-  `ALLOWED_HOSTS`. See [Load Balancing & DNS](../../../cloud-devops/aws/compute/load-balancing-and-dns.md).
+  `ALLOWED_HOSTS`. See [Load Balancing & DNS](../../../cloud/aws/compute/load-balancing-and-dns.md).
 - **Gunicorn (WSGI)**, the common choice:
 
 ```bash
@@ -159,7 +159,7 @@ only allow a limited number.
   Django.
 - **External poolers:** PgBouncer or **RDS Proxy** share a small number of
   real database connections among many clients. See
-  [Aurora & RDS Proxy](../../../cloud-devops/aws/databases/aurora-and-rds-proxy.md).
+  [Aurora & RDS Proxy](../../../cloud/aws/databases/aurora-and-rds-proxy.md).
   In PgBouncer transaction mode, disable server-side cursors.
 - **Timeouts:** set a statement timeout and a connect timeout so a slow
   query cannot hold a worker forever.
@@ -180,11 +180,11 @@ serve them from something other than Django.
     - **WhiteNoise:** the app serves its own static files efficiently. A
       simple option for small deployments.
     - **CDN or S3 + CloudFront:** best at scale. See
-      [CloudFront](../../../cloud-devops/aws/networking/cloudfront-cdn.md).
+      [CloudFront](../../../cloud/aws/networking/cloudfront-cdn.md).
 - **Media files** (user uploads) **must not live on the app server's
   disk** when you run several instances or containers. The disk is
   temporary and not shared. Use object storage (S3 with `django-storages`).
-  See [Block, File & Object Storage](../../../cloud-devops/aws/storage/storage-block-file-object-ebs-efs-s3.md).
+  See [Block, File & Object Storage](../../../cloud/aws/storage/storage-block-file-object-ebs-efs-s3.md).
 - **Configure with `STORAGES`** (4.2+): separate backends for the default
   file storage and for `staticfiles`.
 
@@ -231,20 +231,20 @@ CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers
 
 - **Image practices:** multi-stage build, non-root user, no secrets baked
   in, cache-friendly order. See
-  [Images, Layers & BuildKit](../../../cloud-devops/docker/images-layers-and-buildkit.md)
-  and [Production Container Images](../../../cloud-devops/docker/docker-production-images.md).
+  [Images, Layers & BuildKit](../../../devops/docker/images-layers-and-buildkit.md)
+  and [Production Container Images](../../../devops/docker/docker-production-images.md).
 - **One process per container:** gunicorn only. Run Celery workers and
   beat as separate containers or Deployments from the same image.
 - **Health endpoints:** a cheap `/healthz` (process is up) for liveness,
   and a `/ready` that checks the database for readiness. Keep liveness
   independent of the database. See
-  [Probes](../../../cloud-devops/kubernetes/kubernetes-workloads-and-probes.md#5-what-are-liveness-readiness-and-startup-probes).
+  [Probes](../../../devops/kubernetes/kubernetes-workloads-and-probes.md#5-what-are-liveness-readiness-and-startup-probes).
 - **Graceful shutdown:** gunicorn handles `SIGTERM` and finishes
   in-flight requests within `--graceful-timeout`. Keep that below the
   platform's grace period.
 - **Local stack:** Docker Compose with a database and Redis. See
-  [Compose in Depth](../../../cloud-devops/docker/docker-compose-in-depth.md).
-- **Where to run it:** [ECS & EKS](../../../cloud-devops/aws/containers-and-serverless/container-orchestration-ecs-eks.md#ecs-vs-eks-the-decision),
+  [Compose in Depth](../../../devops/docker/docker-compose-in-depth.md).
+- **Where to run it:** [ECS & EKS](../../../cloud/aws/containers-and-serverless/container-orchestration-ecs-eks.md#ecs-vs-eks-the-decision),
   Elastic Beanstalk, or a platform service.
 
 ## 7. "How do I log and monitor a Django app?"

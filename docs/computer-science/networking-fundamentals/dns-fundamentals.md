@@ -8,7 +8,7 @@ How a name like `example.com` becomes an IP address, who answers at each
 step, and why "it's always DNS" is a joke with a real basis. This is the
 vendor-neutral foundation. The AWS service (Route 53 records and routing
 policies) is in
-[Load Balancing & DNS](../../cloud-devops/aws/compute/load-balancing-and-dns.md#how-dns-resolution-actually-works).
+[Load Balancing & DNS](../../cloud/aws/compute/load-balancing-and-dns.md#how-dns-resolution-actually-works).
 Builds on [TCP & UDP](tcp-and-udp.md) (DNS mostly uses UDP). Next:
 [HTTP & TLS](http-and-tls.md).
 
@@ -129,7 +129,7 @@ answer, then caches the result.
 - **CNAME rules:** a CNAME cannot sit at the bare domain (`example.com`),
   because that name must also hold NS and SOA records. Providers offer an
   "alias" record type for this case (Route 53 has Alias records). See
-  [Route 53 records](../../cloud-devops/aws/compute/load-balancing-and-dns.md#route-53-dns-records-routing).
+  [Route 53 records](../../cloud/aws/compute/load-balancing-and-dns.md#route-53-dns-records-routing).
 - **Negative answers are cached too:** `NXDOMAIN` ("this name does not
   exist") is remembered for a while.
 - **One name, several A records:** the resolver returns them in rotating
@@ -151,7 +151,7 @@ their TTL runs out.
   process, a connection pool, a misconfigured proxy). A service that
   resolves a name once at startup will keep using the old address. This
   matters with load balancers that change IPs. See
-  [Load Balancing & DNS](../../cloud-devops/aws/compute/load-balancing-and-dns.md).
+  [Load Balancing & DNS](../../cloud/aws/compute/load-balancing-and-dns.md).
 - **DNS-based failover and routing** (health-checked records, geographic or
   weighted answers) depend on TTLs being short enough to matter.
 
@@ -181,7 +181,7 @@ cat /etc/resolv.conf            # which resolver this machine uses
   hidden cause of "wrong server" mysteries.
 - **Kubernetes:** names like `orders.shop.svc.cluster.local` are answered by
   CoreDNS inside the cluster. See
-  [DNS in Kubernetes](../../cloud-devops/kubernetes/kubernetes-services-ingress-and-dns.md#3-how-does-service-discovery-and-dns-work).
+  [DNS in Kubernetes](../../devops/kubernetes/kubernetes-services-ingress-and-dns.md#3-how-does-service-discovery-and-dns-work).
 - **Never assume DNS is "just working."** Set timeouts on lookups, and
   consider what your service does when DNS is slow.
 
