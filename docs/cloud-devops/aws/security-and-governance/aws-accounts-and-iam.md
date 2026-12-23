@@ -4,7 +4,7 @@ title: "AWS Accounts & IAM"
 
 # AWS Accounts & IAM
 
-AWS's global infrastructure model, the shared responsibility model, service quotas and tagging/budget hygiene, and IAM in depth — policy documents, roles vs users, trust policies, permission boundaries, ARNs, and condition keys, with three real least-privilege IAM roles worked through end to end. This is account-and-access-layer material, distinct from what runs inside the account (see load-balancing-and-dns.md and databases-rds-operations.md for the compute/data side).
+AWS's global infrastructure model, the shared responsibility model, service quotas and tagging/budget hygiene, and IAM in depth — policy documents, roles vs users, trust policies, permission boundaries, safe third-party and partner access, ARNs, and condition keys, with three real least-privilege IAM roles worked through end to end. This is account-and-access-layer material, distinct from what runs inside the account (see load-balancing-and-dns.md and databases-rds-operations.md for the compute/data side).
 
 ## AWS Global Infrastructure
 
@@ -295,6 +295,138 @@ Always enforce IMDSv2: `--metadata-options "HttpTokens=required,HttpEndpoint=ena
     - Does the resource policy (if any) allow my principal?
     - Is there an explicit Deny anywhere overriding the Allow?
     - Am I failing a Condition? (wrong region, no MFA, wrong tag, wrong source IP)
+
+## Third-Party and Partner Access
+
+The rule: **give an outside party (a partner, Systems Integrator (SI) or
+SaaS vendor) temporary, narrowly scoped access, and log everything it
+does.** Never give it IAM users, long-lived access keys or admin rights.
+Trust the contract, but verify every API call.
+
+This follows the *zero trust* idea: no identity is trusted only because
+it is "a partner" or "inside the network". Every request must
+authenticate, be authorized and leave a log entry. It also matches the
+Well-Architected Security Pillar's principles *implement a strong
+identity foundation* (least privilege) and *maintain traceability* (log
+and audit every action).
+
+### The pattern: cross-account role + External ID
+
+1. **You create a role in your account.**
+    - Its permission policy allows only what the partner's task needs:
+      least privilege.
+    - Its [trust policy](#trust-policies-vs-permission-policies) names
+      the partner's AWS account as the principal.
+2. **The partner calls `sts:AssumeRole`** from its own account and
+   receives **temporary credentials**.
+    - These last 1 hour by default. You can set the role's maximum
+      session duration anywhere from 1 to 12 hours.
+    - They expire on their own, so there is no key to rotate or revoke
+      later.
+3. **The trust policy requires an External ID**, so the partner must
+   send the agreed value:
+
+    ```json
+    {
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::111122223333:root" },
+      "Action": "sts:AssumeRole",
+      "Condition": { "StringEquals": { "sts:ExternalId": "a1b2c3-partner-generated" } }
+    }
+    ```
+
+### Why the External ID exists: the confused deputy
+
+A **confused deputy** is a privileged service that is tricked into acting
+for someone who has no right to ask.
+
+- **The attack:**
+    - A vendor's account has permission to assume roles in many
+      customers' accounts.
+    - A role ARN is not a secret.
+    - A different customer of the same vendor enters *your* role ARN
+      into the vendor's tool. Without an External ID, the vendor assumes
+      your role on that customer's behalf.
+- **The fix:**
+    - The vendor generates a **unique External ID for each customer**
+      and sends it with every `AssumeRole` call.
+    - Your trust policy accepts only your ID.
+    - The other customer can't choose which ID the vendor sends, so the
+      attack fails.
+- **The External ID is not a password.** AWS documents that it is not
+  treated as a secret: anyone who can view the role can read it. Its
+  only purpose is to stop a confused deputy.
+
+### Human partner staff: IAM Identity Center
+
+**IAM Identity Center** (formerly AWS SSO) is AWS's central sign-in for
+workforce users across all accounts in an Organization.
+
+- A **permission set** is a named bundle of permissions, for example
+  "ReadOnly" or "DeployAppX". You assign it to a user or group for
+  specific accounts.
+- Partner staff sign in through the access portal, with their own
+  identity provider if you connect it. They get short-term credentials,
+  never keys.
+- To end their access, remove the assignment. No credentials are left
+  behind in their laptops or scripts.
+- Use this for **people**. Use a cross-account role + External ID for a
+  partner's **software** calling your account.
+
+### Auditing what the partner does
+
+| Service | What it answers about the partner |
+|---|---|
+| [CloudTrail](../security-and-governance/aws-security-and-compliance-services.md#aws-config-resource-configuration-compliance) | Which API calls the assumed role made, when, and from which IP address. The session shows up as the role's ARN plus a session name. |
+| [AWS Config](../security-and-governance/aws-security-and-compliance-services.md#aws-config-resource-configuration-compliance) | Whether the partner's changes broke your compliance rules, and what each resource looked like before |
+| [GuardDuty](../security-and-governance/aws-security-and-compliance-services.md#guardduty-continuous-threat-detection) | Unusual behaviour: odd API calls, an unusual location, credential misuse. It reads CloudTrail management events, VPC Flow Logs and Route 53 Resolver DNS query logs automatically. |
+
+- **Protect the data the partner can reach:**
+    - Encrypt it at rest with
+      [KMS](kms-secrets-and-cognito.md#kms-keys-not-the-secrets-themselves).
+      The key policy controls whether the partner's role can decrypt.
+    - Encrypt it in transit with TLS (Transport Layer Security).
+    - Never hand over unencrypted customer data. Regulations such as
+      GDPR, HIPAA and PCI DSS make that a compliance failure, not just a
+      bad practice.
+
+### Gotchas
+
+- **Role chaining caps sessions at 1 hour.** If the partner assumes
+  role A and then uses it to assume role B, the second session can't
+  exceed 1 hour, whatever the role's maximum session duration is.
+- **Trusting `:root` trusts the whole partner account.** It means any
+  principal there whose own policies allow `sts:AssumeRole` on your
+  role, not literally the root user. To narrow it, name the partner's
+  specific role ARN.
+- **Credentials already issued stay valid until they expire.** Removing
+  a policy from the role doesn't revoke a session that is already in
+  progress. To cut access immediately, use the console's "Revoke active
+  sessions" on the role. It adds a deny for sessions issued before that
+  moment.
+- **The audit trail must outlive the access.** Send CloudTrail logs to
+  an S3 bucket in a separate log-archive account that the partner can't
+  reach.
+
+!!! success "The exam signal"
+
+    "A partner, consultant or SaaS vendor needs access to our AWS
+    account" → **cross-account IAM role + External ID**, least privilege,
+    temporary STS credentials. "How to keep it safe *over time*" →
+    **continuous monitoring and auditing** with CloudTrail, Config and
+    GuardDuty. Every distractor that says *trust* ("partners are
+    trusted, share privileged access"), *permanent* ("long-term IAM
+    keys", "full access") or *unencrypted* is wrong.
+
+!!! tip "Memory aid: a hotel key card"
+
+    A partner gets a **hotel key card**, not a house key.
+
+    - **Role** = the card opens only their room (least privilege).
+    - **STS** = it stops working at checkout (temporary).
+    - **External ID** = the front desk checks the booking name, so
+      another guest can't claim your room (confused deputy).
+    - **CloudTrail** = the door logs every swipe (audit).
 
 ## The Three IAM Roles for Assignment A1
 
@@ -607,3 +739,52 @@ Every distinct `Action` string used across the three IAM roles above, grouped by
 !!! note "Reading tip"
 
     A trailing `*` is a wildcard within that action namespace — `ec2:Describe*` covers `DescribeInstances`, `DescribeVolumes`, every Describe call EC2 has, present or future. `iam:*` is the widest wildcard here: every action in the entire IAM service.
+
+## Self-test
+
+Answer each one from memory before opening it. The method is explained in
+[How to Learn & Remember](../exam-prep/how-to-learn-and-remember.md).
+
+??? question "Which is a security best practice when working with AWS Partner Network (APN) consulting partners? (a) trust all partner employees with sensitive data (b) give partners permanent IAM access to all resources (c) continuously monitor and audit partner access and activity (d) share unencrypted customer data with partners"
+
+    **(c).** Give the partner temporary, least-privilege access through
+    a cross-account role, then audit it with CloudTrail, Config and
+    GuardDuty.
+
+    - (a) breaks zero trust: partner accounts can be compromised too.
+    - (b) breaks least privilege and creates long-lived credentials.
+    - (d) breaks data protection, and usually regulations as well.
+
+??? question "A SaaS monitoring vendor needs read access to 500 customers' AWS accounts. How should each customer grant it, and why the extra condition?"
+
+    Each customer creates a read-only role that trusts the vendor's
+    account, with an `sts:ExternalId` condition. The vendor generates a
+    unique External ID for each customer. Without it, one customer could
+    enter another customer's role ARN and the vendor would access the
+    wrong account (the confused deputy problem).
+
+??? question "Is the External ID a secret that must be rotated like a password?"
+
+    No. AWS documents that it is not treated as a secret: anyone who can
+    view the role can see it. It exists only to stop a confused deputy.
+    The real security comes from the trust policy and short-lived STS
+    credentials.
+
+??? question "A contractor's team of five people needs console access to three of your accounts for two months. Cross-account role or IAM Identity Center?"
+
+    IAM Identity Center. Assign a permission set to their group for
+    those three accounts. They sign in through the access portal and get
+    short-term credentials. When the contract ends, remove the
+    assignment.
+
+??? question "You remove all permissions from a partner's role, but the partner still has an active session. What happens?"
+
+    Credentials already issued stay valid until they expire. Use "Revoke
+    active sessions" on the role, which denies sessions issued before
+    that moment. Keep sessions short so this window stays small.
+
+## Code Samples
+
+No dedicated code samples for this page. The IAM policy JSON in each
+section is what you would deploy. For practice questions, use the
+[Exam Generator](../../../exams/generator/index.html).

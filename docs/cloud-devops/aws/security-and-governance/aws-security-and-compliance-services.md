@@ -90,17 +90,49 @@ what the exam actually tests, more than any single service's feature list.
   [Control Tower's detective guardrails](aws-organizations-and-control-tower.md#control-tower)
   are built from.
 
-!!! danger "Config vs CloudTrail — the exam's other favorite pairing"
+!!! danger "CloudWatch vs CloudTrail vs Config — the exam's observability trio"
 
+    - **CloudWatch** answers "is it healthy right now?" — metrics, logs
+      and alarms about *performance*, with actions such as Auto Scaling
+      or an SNS (Simple Notification Service) alert. See
+      [CloudWatch — Metrics, Alarms & Logs](../storage/storage-and-observability.md#cloudwatch-metrics-alarms-logs).
     - **CloudTrail** answers "who made this API call, and when" — an
       audit log of *actions*, already covered for
       [debugging AccessDenied](aws-accounts-and-iam.md#debugging-accessdenied-with-cloudtrail).
     - **AWS Config** answers "what did this resource's *configuration*
       look like at a given point in time" — a history of *state*, not
-      actions.
+      actions, plus rules that flag non-compliance.
     - A question about "who deleted this S3 bucket" is CloudTrail. A
       question about "show me every time this security group's rules
-      changed, and what they changed to" is Config.
+      changed, and what they changed to" is Config. "Alert when CPU
+      stays above 80%" is CloudWatch.
+
+!!! tip "Memory aid: Watch, Trail, Config"
+
+    - **Cloud*Watch*** = a heart-rate monitor: how is it doing *now*?
+    - **Cloud*Trail*** = footprints: *who* went where and did what?
+    - **Config** = a photo album: what did it *look like* then, and is it
+      allowed to look like that?
+
+### Gotchas that turn into exam questions
+
+- **CloudWatch can't see inside the OS by default:** EC2 memory and disk
+  use need the **CloudWatch agent**. CPU, network and disk I/O are
+  measured from outside the instance, so they come for free.
+- **Basic vs detailed monitoring:** EC2 sends metrics every 5 minutes by
+  default. Detailed monitoring (paid) sends them every 1 minute.
+- **CloudTrail keeps 90 days of management events for free** in Event
+  history. To keep more, or to query it later, create a trail that
+  writes to S3.
+- **CloudTrail data events are off by default:** S3 object reads and
+  writes or Lambda invokes are high-volume and cost extra, so you must
+  turn them on.
+- **Alarm on an API call:** send CloudTrail to CloudWatch Logs, add a
+  metric filter, then a CloudWatch alarm. This is the usual "notify us
+  when someone changes a security group" answer. EventBridge rules on
+  CloudTrail events are the other common answer.
+- **Config only records what you enable:** it runs per Region, and
+  nothing is recorded before you turn it on.
 
 ## Quick Reference: Which Service, Which Question
 
@@ -113,3 +145,44 @@ what the exam actually tests, more than any single service's feature list.
 | "Find out if sensitive data is sitting in a public S3 bucket" | Macie |
 | "Track every configuration change to this resource over time" | AWS Config |
 | "Find out who made this API call" | CloudTrail |
+| "Alarm when CPU or error rate crosses a threshold" | CloudWatch |
+
+## Self-test
+
+Answer each one from memory before opening it. The method is explained in
+[How to Learn & Remember](../exam-prep/how-to-learn-and-remember.md).
+
+??? question "Which service monitors AWS resources and applications in real time? (a) Amazon CloudFront (b) AWS Config (c) AWS CloudTrail (d) Amazon CloudWatch"
+
+    **(d) CloudWatch** — metrics, logs, alarms and automated actions.
+
+    - (a) CloudFront is a CDN (Content Delivery Network), not monitoring.
+    - (b) Config records configuration state and compliance over time.
+    - (c) CloudTrail records API calls: who did what, and when.
+
+??? question "An EC2 instance's memory use must trigger an alarm above 90%. The alarm never fires because there is no memory metric. Why?"
+
+    Memory is measured inside the operating system. Install the
+    CloudWatch agent to publish it as a custom metric, then alarm on it.
+
+??? question "Security wants an email within minutes whenever anyone changes a security group. Which services?"
+
+    CloudTrail records the API call (for example
+    `AuthorizeSecurityGroupIngress`). Send it to CloudWatch Logs with a
+    metric filter and alarm, or match it with an EventBridge rule. Then
+    notify through SNS.
+
+??? question "An auditor asks what a security group's rules were last Tuesday and whether every EBS volume is encrypted. Which service?"
+
+    AWS Config. It keeps a configuration history per resource, and
+    Config Rules check compliance such as encryption.
+
+??? question "A security team needs to know who read a sensitive S3 object last week, but CloudTrail shows nothing. Why?"
+
+    S3 object-level reads are **data events**, which are off by default.
+    They must be enabled on a trail before the access happens.
+
+## Code Samples
+
+No dedicated code samples for this page. For practice questions, use the
+[Exam Generator](../../../exams/generator/index.html).

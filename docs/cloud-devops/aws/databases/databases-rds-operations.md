@@ -6,6 +6,47 @@ title: "Databases: RDS Operations"
 
 AWS RDS operations — Multi-AZ failover vs read replicas, automated backups and point-in-time recovery, parameter groups, and safe patterns for running destructive SQL and EXPLAIN-driven query diagnosis against a production RDS instance. This complements the site's separate PostgreSQL for Scale page, which covers indexing, partitioning, and replication at the database-engine level — this page stays at the AWS operations layer: what you configure and run through the `aws rds` CLI and the AWS side of failover, backup, and connectivity.
 
+## Managed (RDS) vs Self-Managed (Database on EC2)
+
+**RDS (Relational Database Service)** runs the database engine for you,
+on servers AWS manages. The alternative is installing the engine
+yourself on an EC2 instance. The real difference is **who does the
+operational work**: patching, backups and failover.
+
+| Task | RDS / Aurora | Database on EC2 |
+|---|---|---|
+| OS (operating system) patching | AWS | You |
+| Engine patching | AWS, in your maintenance window (minor versions automatic if enabled; major upgrades you start) | You |
+| Backups and point-in-time restore | Automated, you set retention | You script and test it |
+| High availability | Turn on Multi-AZ, AWS handles failover | You build replication and failover |
+| Failed host replacement | AWS | You |
+| OS access (SSH, kernel, file system) | None | Full |
+| Engines and extensions | Supported list only | Anything you can install |
+| Schema, queries, indexes, users | You | You |
+
+- **Choose RDS / Aurora by default:** less operational work, built-in
+  backups and Multi-AZ. Usually cheaper in TCO (Total Cost of
+  Ownership) once engineer time is counted.
+- **Choose EC2 when RDS can't do it:** an engine or version RDS doesn't
+  offer, an extension not on RDS's supported list, or software that
+  needs OS-level access.
+- **Middle ground: RDS Custom** (Oracle and SQL Server) gives OS and
+  database access while AWS still automates backups and host
+  management.
+- **Always yours, even on RDS:** schema design, query tuning, indexes,
+  users and data security. Managed does not mean "no DBA (Database
+  Administrator) work".
+
+!!! tip "Memory aid: control vs chores"
+
+    **EC2 database = full control, all the chores. RDS = fewer knobs,
+    AWS does the chores.**
+
+    - "Least operational overhead", "automatic patching / backups" →
+      RDS or Aurora.
+    - "Needs OS access", "unsupported engine or extension" → EC2 (or RDS
+      Custom for Oracle / SQL Server).
+
 ## Multi-AZ & Read Replicas
 
 Two different features that solve different problems:
@@ -423,3 +464,45 @@ LIMIT 10;
 ```
 
 Sort by `total_exec_time` to find what's costing the most aggregate time (a cheap query called 100,000 times can outweigh a slow query called twice) — that's usually a better place to start than guessing from user complaints.
+
+## Self-test
+
+Answer each one from memory before opening it. The method is explained in
+[How to Learn & Remember](../exam-prep/how-to-learn-and-remember.md).
+
+??? question "What is the main difference between a managed database and one installed on EC2? (a) EC2 gives better performance and scalability (b) managed databases offer more customization (c) managed databases patch and upgrade automatically, EC2 needs manual updates (d) EC2 is always cheaper"
+
+    **(c).** AWS patches the OS and engine, runs backups and replaces
+    failed hosts. On EC2, you do all of that.
+
+    - (a) RDS and Aurora scale well. EC2 gives control, not automatic
+      speed.
+    - (b) The reverse: EC2 allows the most customization.
+    - (d) Not once engineer time, HA (high availability) work and
+      licensing are counted.
+
+??? question "A team needs a PostgreSQL extension that is not on RDS's supported list. What are the options?"
+
+    Run PostgreSQL on EC2, where you can install anything, and accept the
+    patching, backup and failover work. Or check whether Aurora
+    PostgreSQL supports it.
+
+??? question "A legacy app on Oracle needs OS-level access for a third-party agent, but the team wants automated backups. What fits?"
+
+    RDS Custom for Oracle. It allows OS access while AWS automates
+    backups and host management.
+
+??? question "On RDS, who is responsible for slow queries caused by a missing index?"
+
+    You. AWS manages the infrastructure, but schema, indexes and query
+    tuning stay with the customer.
+
+??? question "Multi-AZ or a read replica to survive an AZ failure with automatic failover?"
+
+    Multi-AZ. A read replica scales reads, and promoting it is a separate
+    step. See [Multi-AZ & Read Replicas](#multi-az-read-replicas).
+
+## Code Samples
+
+No dedicated code samples for this page. For practice questions, use the
+[Exam Generator](../../../exams/generator/index.html).

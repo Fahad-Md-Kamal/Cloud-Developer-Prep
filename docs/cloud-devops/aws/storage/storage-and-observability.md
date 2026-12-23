@@ -348,6 +348,14 @@ for rotation is a common pattern worth knowing alongside Aurora itself.
   CPU utilization, RDS connections, ALB request count, S3 bucket size,
   and more.
 - Custom metrics can also be published directly from an app.
+- **Memory and disk use are not included for EC2.** They are measured
+  inside the operating system, so install the CloudWatch agent to send
+  them.
+- **Basic monitoring** sends EC2 metrics every 5 minutes for free.
+  **Detailed monitoring** (paid) sends them every 1 minute.
+- CloudWatch is about *health and performance*. For "who did it" use
+  CloudTrail, and for "what did it look like" use AWS Config. See
+  [CloudWatch vs CloudTrail vs Config](../security-and-governance/aws-security-and-compliance-services.md#aws-config-resource-configuration-compliance).
 
 ### Alarms
 

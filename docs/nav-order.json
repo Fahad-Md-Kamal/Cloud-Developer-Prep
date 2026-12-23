@@ -1032,12 +1032,24 @@
     "url": "cloud-devops/aws/integration-and-analytics/data-analytics-glue-lake-formation-emr/"
   },
   {
+    "title": "AI & ML Services",
+    "url": "cloud-devops/aws/ai-and-ml/aws-ai-ml-services/"
+  },
+  {
+    "title": "CloudFormation (IaC)",
+    "url": "cloud-devops/aws/operations-and-cost/cloudformation-infrastructure-as-code/"
+  },
+  {
     "title": "Cost Management: Cost Explorer, CUR & Data Transfer",
     "url": "cloud-devops/aws/operations-and-cost/cost-management-tools/"
   },
   {
     "title": "Disaster Recovery Strategies & AWS Backup",
     "url": "cloud-devops/aws/operations-and-cost/disaster-recovery-strategies/"
+  },
+  {
+    "title": "How to Learn & Remember",
+    "url": "cloud-devops/aws/exam-prep/how-to-learn-and-remember/"
   },
   {
     "title": "SAA-C03 Exam Prep: Domain Review Index",

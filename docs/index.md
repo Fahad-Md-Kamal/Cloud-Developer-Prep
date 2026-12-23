@@ -665,10 +665,14 @@ mistakes and fixes kept in as teaching material.
     - **Integration & Analytics**
         - [Messaging & Event-Driven Services](cloud-devops/aws/integration-and-analytics/messaging-and-event-driven-services.md) — SQS, SNS, EventBridge, Kinesis, Amazon MQ
         - [Data Analytics: Glue, Lake Formation & EMR](cloud-devops/aws/integration-and-analytics/data-analytics-glue-lake-formation-emr.md)
+    - **AI & ML Services**
+        - [AI & ML Services](cloud-devops/aws/ai-and-ml/aws-ai-ml-services.md) — Bedrock vs SageMaker AI, Transcribe, Polly, Translate, Comprehend, Textract, Lex, Rekognition, Personalize
     - **Operations & Cost**
+        - [CloudFormation (IaC)](cloud-devops/aws/operations-and-cost/cloudformation-infrastructure-as-code.md) — stacks, change sets, rollback, drift, StackSets, CDK/SAM, vs Terraform
         - [Cost Management: Cost Explorer, CUR & Data Transfer](cloud-devops/aws/operations-and-cost/cost-management-tools.md)
         - [Disaster Recovery Strategies & AWS Backup](cloud-devops/aws/operations-and-cost/disaster-recovery-strategies.md) — Backup & Restore, Pilot Light, Warm Standby, Multi-Site Active/Active
     - **Exam Prep (SAA-C03)**
+        - [How to Learn & Remember](cloud-devops/aws/exam-prep/how-to-learn-and-remember.md) — study method for every AWS topic: recall, spacing, contrasts, memory aids
         - [SAA-C03 Exam Prep: Domain Review Index](cloud-devops/aws/exam-prep/saa-c03-exam-prep-index.md)
         - [SAA-C03 Practice Quiz](cloud-devops/aws/exam-prep/saa-c03-practice-quiz.md)
         - [Mock Exams (Interactive)](cloud-devops/aws/exam-prep/saa-c03-mock-exams.md) — three timed 65-question SAA-C03 exams with scoring, flagging and explanations

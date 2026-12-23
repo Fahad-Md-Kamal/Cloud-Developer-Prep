@@ -44,6 +44,8 @@ for what follows.
 
 - Terraform itself is cloud-agnostic — the same tool manages AWS, GitHub,
   Datadog, or a Kubernetes cluster.
+- AWS's own IaC service is CloudFormation. For how the two compare, see
+  [CloudFormation or Terraform?](../aws/operations-and-cost/cloudformation-infrastructure-as-code.md#8-cloudformation-or-terraform)
 - What connects it to a specific system is a **provider**: a plugin that
   translates Terraform's generic "create this resource" into that
   system's actual API calls.

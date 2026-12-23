@@ -211,6 +211,16 @@ Applies to new site content and chat answers alike.
   the app unless asked. If asked: put it in
   `code_samples/odoo/service_desk/`, one commit per step, and test each
   step in Docker (Odoo 20 + PostgreSQL).
+- **A pasted research note becomes improved study content.** The owner
+  researches topics with other AI tools and pastes the result, often
+  with no instruction. Merge it into the existing page for that topic.
+  Do not create a notes page. Verify each claim (§6 above), drop what
+  can't be confirmed and say so, and add what the paste lacks: cost,
+  missing gotchas, a short memory aid, and a `### Self-test` of
+  `??? question` scenario items. Terms the paste names in passing (a
+  service, feature or concept) that have no real section on the site
+  get a short explainer subsection where they fit. The study method itself lives on
+  `cloud-devops/aws/exam-prep/how-to-learn-and-remember.md`.
 - **Keep it name-agnostic** — this repo is meant to eventually go
   public. New content uses generic placeholders (`demo`, `example.com`,
   "a legal-tech startup," "a Senior Python Developer JD") — never the
